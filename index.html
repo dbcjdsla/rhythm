@@ -2986,13 +2986,16 @@ addEventListener('popstate',()=>{gd=Math.max(0,gd-1);
   onBack();guard();
 });
 /* 2026-12-13 설치한 앱(크롬)에서는 뒤로 단추가 기록을 건너뛰어 곧장 꺼짐 → CloseWatcher가 있으면 뒤로 단추를 먼저 받아 처리한다 */
-let cw=null;const HASCW=typeof CloseWatcher==='function';
+const D0=document;let cw=null;const HASCW=typeof CloseWatcher==='function';
 function arm(){if(!HASCW||leaving||cw)return;try{cw=new CloseWatcher();cw.onclose=()=>{cw=null;if(leaving)return;onBack();setTimeout(arm,0)}}catch{cw=null}}
 arm();addEventListener('pointerup',()=>setTimeout(arm,0),true);
 $('exitq-no').onclick=()=>{$('exitq').hidden=true;arm()};
-$('exitq-yes').onclick=()=>{$('exitq').hidden=true;leaving=true;if(cw){const c=cw;cw=null;try{c.destroy()}catch{}}try{window.close()}catch{}
-  const n=history.length-1;if(n>0&&!HASCW)history.back();else if(n>0){try{history.go(-n)}catch{}}
-  setTimeout(()=>{if(!leaving)return;leaving=false;gd=0;toast('뒤로 단추를 한 번 더 누르면 닫혀요')},900)};
+// 2026-12-13 선생님: '종료'를 누르면 바로 꺼지게 → 설치한 앱(홈 화면 앱)에서는 window.close()로 바로 닫힌다. 바로 뒤에 기록을 되돌리면 닫기가 취소될 수 있어, 닫히지 않았을 때만 되돌린다
+$('exitq-yes').onclick=()=>{$('exitq').hidden=true;leaving=true;if(cw){const c=cw;cw=null;try{c.destroy()}catch{}}
+  try{if(D0.fullscreenElement||D0.webkitFullscreenElement)(D0.exitFullscreen||D0.webkitExitFullscreen).call(D0)}catch{}
+  try{window.close()}catch{}
+  setTimeout(()=>{if(!leaving||window.closed)return;const n=history.length-1;if(n>0&&!HASCW)history.back();else if(n>0){try{history.go(-n)}catch{}}
+    setTimeout(()=>{if(!leaving)return;leaving=false;gd=0;toast('뒤로 단추를 한 번 더 누르면 닫혀요')},800)},350)};
 const COMPACT={rc:'r',mc:'m',osti:'o',mel:'l',song:'s',free:'f'};
 const TPW='1111';
 const GPW='0000',GAMES=['rope','tet','simon','spot','mole','write','boss'];let pwFor='test',pwNext=null,gOk=true; // 2026-12-13 게임 비밀번호 없앰(선생님 요청) // 게임 잠금: 처음 화면에서 들어올 때마다 묻고, 게임 화면 안에서는 다시 묻지 않는다
