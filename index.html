@@ -53,6 +53,7 @@ h1,h2,p{margin:0}
   <p class="err" id="who-err" aria-live="polite"></p>
   <button class="big" id="who-ok">들어가기</button>
 </div></div>
+<div class="cpop" id="cpop" hidden></div>
 <div class="over" id="csheet" hidden><div class="card csheet"><h2>⚙️ 설정</h2><div id="cs-rows"></div><button class="big" id="cs-close" style="width:100%;margin-top:14px">다 됐어요</button></div></div>
 <div class="over" id="olist" hidden><div class="card">
   <h2>📂 저장한 오스티나토</h2><p id="ol-info"></p>
@@ -257,7 +258,7 @@ h1,h2,p{margin:0}
 .epal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;max-height:34vh;overflow:auto;padding:2px}.etile{background:#fff;border-radius:16px;min-height:62px;padding:8px 12px;text-align:left;display:grid;gap:2px;border:3px solid transparent}.etile b{font:400 19px/1.15 var(--disp);color:#121B52}.etile small{font-size:13px;color:#5a6290}.etile.on{border-color:#2340D9;background:#E5EBFF}.etile.on b::before{content:'✔ '}.etile.off{opacity:.4}.enone{margin:8px;text-align:center}.ehelp{margin:0;text-align:center;font-size:14px;color:#3b4270}
 @media(max-height:560px){.epal{max-height:none}}
 #c-lrow{display:grid;gap:8px}
-.csum{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.csum button{background:#fff;border:2px solid #121B52;border-radius:999px;padding:0 14px;min-height:40px;font:400 17px var(--disp);color:#121B52;cursor:pointer}.csum .gear{margin-left:auto;background:#121B52;color:#fff}
+.csum{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.csum button{background:#fff;border:2px solid #121B52;border-radius:999px;padding:0 14px;min-height:40px;font:400 17px var(--disp);color:#121B52;cursor:pointer}.csum button i{font-style:normal;font-size:12px;margin-left:6px;opacity:.6}.csum button.open{background:#121B52;color:#fff}.cpop{position:fixed;z-index:30;background:#fff;border:3px solid #121B52;border-radius:16px;padding:6px;display:grid;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-height:60vh;overflow:auto;min-width:150px}.cpop button{font:400 19px var(--disp);text-align:left;padding:10px 16px;border-radius:10px;background:#FFF3B0;border:0;color:#121B52;cursor:pointer;white-space:nowrap}.cpop button.on{background:#121B52;color:#fff}
 #cpal{display:flex!important;flex-wrap:wrap;gap:6px}#cpal[hidden]{display:none!important}.pg{display:flex;gap:6px;flex:var(--n) 1 0;min-width:0}.pg .tile{flex:1 1 0;min-width:0}.pl{writing-mode:vertical-rl;background:#FFE58A;border-radius:10px;display:grid;place-items:center;font-size:13px;padding:2px;color:#121B52;letter-spacing:2px}
 .krow{display:flex;gap:8px;margin-bottom:8px}.krow .ud{display:grid;gap:4px;flex:0 0 74px}.krow .ud button{min-height:0;padding:0;font-size:14px;border-radius:10px;border:2px solid #121B52;background:#fff}.krow .lkeys{flex:1}
 .cact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cact .big{min-height:52px;margin:0;flex:0 1 auto;width:auto;padding:0 18px;font-size:19px}.cact #c-play{flex:1 1 200px}.cact .sp{flex:1 1 0}.cact .mini{min-height:52px;border-radius:14px;padding:0 16px;font-size:18px}
@@ -2321,9 +2322,19 @@ const SHEET=[['마디 수','c-obars','ol'],['노래 모양','c-spat','s'],['악�
 function sheetOpen(){if(!comp||!APK[comp.kind])return;const k=comp.kind;
   $('cs-rows').replaceChildren(...SHEET.filter(r=>r[2].includes(k)).map(([t,id])=>{const d=document.createElement('div'),h=document.createElement('h4');h.textContent=t;d.append(h,movEl(id));return d}));$('csheet').hidden=false}
 let sumKey='';
-function sumDraw(){if(!comp||!APK[comp.kind]||phase!=='comp')return;const k=comp.kind,nm=(L,v)=>(L.find(x=>String(x[0])===String(v))||L[0])[1],bpm=nm(BPM,opt.bpm);
-  const c=k==='r'?['🎼 '+nm(VIEWL,opt.view),pB()+'마디',bpm]:k==='m'?[pB()+'마디',bpm]:k==='f'?['🎼 '+nm(FVIEW,opt.fview),`${+opt.fmeter||4}/4박자`,`${+opt.fbars||2}마디`,'글자 · '+nm(FLAB,opt.flab),fInst()[1],bpm]:k==='o'?[oB()+'마디','글자 · '+nm(OLAB,opt.olab),bpm]:k==='s'?['🎼 '+nm(SPAT,opt.spat),'글자 · '+nm(LLAB,opt.llab),nm(LRANGE,opt.lrange),bpm]:[oB()+'마디','글자 · '+nm(LLAB,opt.llab),nm(LRANGE,opt.lrange),bpm];
-  const h=c.map(t=>`<button>${esc(t)}</button>`).join('')+'<button class="gear">⚙️<span class="gl"> 설정 바꾸기</span></button>';if(h!==sumKey){sumKey=h;$('c-sum').innerHTML=h}}
+function sumDraw(){if(!comp||!APK[comp.kind]||phase!=='comp')return;const k=comp.kind,nm=(L,v)=>(L.find(x=>String(x[0])===String(v))||L[0])[1],bpm=['c-bpm',nm(BPM,opt.bpm)];
+  // 칩마다 [설정 요소 id, 지금 값]. 칩을 누르면 그 자리에서 목록이 펼쳐진다 (선생님 요청 2026-12-12: 화면 전환 없이)
+  const c=k==='r'?[['c-view','🎼 '+nm(VIEWL,opt.view)],['c-pbars',pB()+'마디'],bpm]:k==='m'?[['c-pbars',pB()+'마디'],bpm]:k==='f'?[['c-fview','🎼 '+nm(FVIEW,opt.fview)],['c-fmeter',`${+opt.fmeter||4}/4박자`],['c-fbars',`${+opt.fbars||2}마디`],['c-flab',(opt.flab||'none')==='none'?'글자 없음':'글자 · '+nm(FLAB,opt.flab)],['finst',fInst()[1]],bpm]:k==='o'?[['c-obars',oB()+'마디'],['c-olab','글자 · '+nm(OLAB,opt.olab)],bpm]:k==='s'?[['c-spat','🎼 '+nm(SPAT,opt.spat)],['c-llab','글자 · '+nm(LLAB,opt.llab)],['c-lrange',nm(LRANGE,opt.lrange)],bpm]:[['c-obars',oB()+'마디'],['c-llab','글자 · '+nm(LLAB,opt.llab)],['c-lrange',nm(LRANGE,opt.lrange)],bpm];
+  const h=c.map(([id,t])=>`<button data-chip="${id}"${popId===id?' class="open"':''}>${esc(t)}<i>▾</i></button>`).join('');if(h!==sumKey){sumKey=h;$('c-sum').innerHTML=h}}
+let popId=null;
+const popOpts=id=>id==='finst'?[...$('c-finst').options].map(o=>[o.value,o.textContent,o.value===$('c-finst').value]):[...$(id).querySelectorAll('button')].map((b,i)=>[i,b.textContent,b.getAttribute('aria-pressed')==='true']);
+function popClose(){if(popId===null)return;popId=null;$('cpop').hidden=true;sumDraw()}
+function popOpen(id,chip){if(popId===id){popClose();return}popId=id;const P=$('cpop');
+  P.innerHTML=popOpts(id).map(([v,t,on])=>`<button data-v="${esc(String(v))}"${on?' class="on"':''}>${esc(t)}</button>`).join('');P.hidden=false;P.style.visibility='hidden';P.style.left='0px';P.style.top='0px';
+  const r=chip.getBoundingClientRect(),w=P.offsetWidth,h=P.offsetHeight;P.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';P.style.top=(r.top-h-6>8?r.top-h-6:Math.min(r.bottom+6,innerHeight-h-8))+'px';P.style.visibility='';sumDraw()}
+function popPick(v){const id=popId;if(id===null)return;
+  if(id==='finst'){const sel=$('c-finst');sel.value=v;sel.dispatchEvent(new Event('change'))}else{const b=$(id+'-'+v);if(b)b.click()}
+  popClose();draw()}
 const LMODE=[['pitch','🎹 음높이'],['rhy','✏️ 리듬']];
 function lModeApply(){ // 12번: 🎹 음높이(건반) / ✏️ 리듬(음표판에서 직접 놓기) (선생님 요청 2026-12-12)
   if(!comp||comp.kind!=='l')return;const r=opt.lmode==='rhy';press('c-lmode',LMODE,'lmode');$('cpal').hidden=!r;$('lkeys').hidden=r;$('c-del').hidden=$('c-clear').hidden=!r;
@@ -2595,7 +2606,7 @@ const xCount=(l,m)=>{let b=0,n=0;for(const e of l){if(Math.floor(b/m+1e-9)!==Mat
 function compAdd(i,at,p){
   if(phase!=='comp')return;const e=CPAL[i],c=comp;unlock();
   if(e.ts){if(c.kind==='f')return;c.meter=e.ts;compSave();compStatus();draw();return}
-  const m=c.meter||4;if(compTotal()+e.d>mb()*m+1e-9){setCue(comp.kind==='o'||comp.kind==='l'?`${oW()}가 꽉 찼어요 (⚙️ 설정에서 마디 수를 바꿀 수 있어요)`:comp.kind==='f'||pK()?`${mb()}마디가 꽉 찼어요. ⚙️ 설정에서 마디 수를 늘리거나, 지우고 놓아요`:`${MAXBARS}마디까지 만들 수 있어요`);return}
+  const m=c.meter||4;if(compTotal()+e.d>mb()*m+1e-9){setCue(comp.kind==='o'||comp.kind==='l'?`${oW()}가 꽉 찼어요 (위 '마디' 칸을 눌러 바꿀 수 있어요)`:comp.kind==='f'||pK()?`${mb()}마디가 꽉 찼어요. 위 '마디' 칸을 눌러 마디 수를 늘리거나, 지우고 놓아요`:`${MAXBARS}마디까지 만들 수 있어요`);return}
   const it={k:e.k,d:e.d,p:c.kind==='l'?lClamp(p??c.lastP):p??c.lastP};if(at==null||at>c.items.length)at=c.items.length;
   if(c.kind==='f'){const t=c.items.slice();t.splice(at,0,it);if(xCount(t,m)>xCount(c.items,m)){const before=eqSum(c.items.slice(0,at)),rem=m-before%m;
     const msg=before%m+it.d>m+1e-9?`이 마디에는 ${beatWord(rem)}만 남았어요. 더 짧은 음표나 쉼표를 놓아요`:'여기에 넣으면 뒤의 음표가 마디 줄을 넘어가요. 맨 끝에 놓거나 뒤를 먼저 지워요';setCue(msg);toast(msg);return}}c.items.splice(at,0,it);c.sel=at;c.lastP=it.p;
@@ -2728,6 +2739,7 @@ let backAt=0;
 function guard(){try{history.pushState({g:1},'','#'+(phase==='hub'||!ACT[act]?'all':act))}catch{}}
 function toast(t){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';document.body.append(d)}d.textContent=t;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),1900)}
 function appBack(){ // 앞 화면으로 갔으면 true
+  if(popId!==null){popClose();return true}
   if(!$('csheet').hidden){$('csheet').hidden=true;sumDraw();draw();return true}
   if(!$('olist').hidden){$('olist').hidden=true;return true}
   if(!$('share').hidden){$('share').hidden=true;return true}
@@ -3018,7 +3030,7 @@ $('b-solo').onclick=()=>{unlock();solo={try:0,ok:0,score:0};act==='test'?testSta
 $('eq-go').onclick=eqCheck;$('sp-again').onclick=()=>{if(phase==='spot'&&spot&&spot.q&&!spot.q.res){unlock();spotPlay(spot)}};$('t-left').onclick=()=>tetMove(-1);$('t-right').onclick=()=>tetMove(1);$('t-drop').onclick=tetDrop;addEventListener('keydown',e=>{if(phase!=='tet'||!tet)return;if(e.key==='ArrowLeft')tetMove(-1);else if(e.key==='ArrowRight')tetMove(1);else if(e.key==='ArrowDown'||e.key===' '){e.preventDefault();tetDrop()}});
 $('c-play').onclick=compPlay;
 const cmove=d=>{const c=comp,e=c.items[c.sel];if(c.kind==='f'&&!fStaff()){setCue('오선보에서만 높이를 바꿀 수 있어요');return}if(!e||e.k!=='n'||c.play){setCue('음표를 눌러 고른 뒤 높이를 바꿔요');return}e.p=c.kind==='l'||c.kind==='s'?lClamp(e.p+d):Math.max(-6,Math.min(4,e.p+d));sSync(e);c.lastP=e.p;compSave();compPreview(e);draw()};
-$('c-up').onclick=$('f-up').onclick=()=>cmove(1);$('c-down').onclick=$('f-down').onclick=()=>cmove(-1);$('c-sum').addEventListener('click',e=>{if(e.target.closest('button'))sheetOpen()});$('cs-close').onclick=()=>{$('csheet').hidden=true;sumDraw();draw()};
+$('c-up').onclick=$('f-up').onclick=()=>cmove(1);$('c-down').onclick=$('f-down').onclick=()=>cmove(-1);$('c-sum').addEventListener('click',e=>{const b=e.target.closest('button[data-chip]');if(b)popOpen(b.dataset.chip,b)});$('cpop').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)popPick(b.dataset.v)});addEventListener('pointerdown',e=>{if(popId!==null&&!e.target.closest('#cpop,#c-sum'))popClose()},true);addEventListener('resize',()=>popClose());$('cs-close').onclick=()=>{$('csheet').hidden=true;sumDraw();draw()};
 $('c-del').onclick=()=>{const c=comp;if(c.play||!c.items.length)return;const k=c.sel>=0?c.sel:c.items.length-1;
   if(c.kind==='f'&&k<c.items.length-1){const m=c.meter||4,t=c.items.slice();t.splice(k,1);if(xCount(t,m)>xCount(c.items,m)){const e=c.items[k];
     if(e.k==='r'){toast('이 쉼표를 빼면 뒤의 음표가 마디 줄을 넘어가요. 맨 뒤부터 지워요');return}
