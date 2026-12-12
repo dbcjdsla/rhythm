@@ -2866,7 +2866,7 @@ addEventListener('popstate',()=>{
   backAt=Date.now();guard();toast('뒤로 단추를 한 번 더 누르면 나가요');
 });
 const COMPACT={rc:'r',mc:'m',osti:'o',mel:'l',song:'s',free:'f'};
-const TPW='1190';
+const TPW='1111';
 const GPW='0000',GAMES=['rope','tet','simon','spot','mole','write','boss'];let pwFor='test',pwNext=null,gOk=false; // 게임 잠금: 처음 화면에서 들어올 때마다 묻고, 게임 화면 안에서는 다시 묻지 않는다
 const XPW='1190'; // 선생님 전용
 function pwAsk(k='test'){pwFor=k;$('pw-h').textContent=k==='game'?'🎮 리듬 게임':k==='tea'?'👩‍🏫 선생님 전용':'📝 리듬 수행평가';$('pw-p').textContent=k==='tea'?'선생님 비밀번호를 써요.':'선생님이 알려 준 비밀번호를 써요.';$('pw-in').value='';$('pw-err').textContent='';$('pw').hidden=false;setTimeout(()=>$('pw-in').focus(),50)}
