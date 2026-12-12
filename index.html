@@ -67,6 +67,21 @@ h1,h2,p{margin:0}
   <p class="shurl" id="sh-url"></p>
   <div class="two"><button class="big alt" id="sh-copy">주소 복사</button><button class="big" id="sh-close">닫기</button></div>
 </div></div>
+<div class="over" id="wzoom" hidden><div class="card wzc">
+  <div class="wh"><span class="wteam" id="wz-team"></span><b class="wtitle" id="wz-title"></b></div>
+  <div class="wzs" id="wz-svg"></div><p class="wzm" id="wz-meta"></p>
+  <div class="wzb"><button class="big" id="wz-play">▶ 재생</button><button class="big alt" id="wz-del" hidden>🗑 지우기</button><button class="big alt" id="wz-close">닫기</button></div>
+</div></div>
+<div class="over" id="wpick" hidden><div class="card wpc">
+  <h2>📂 불러와 올리기</h2>
+  <div class="wpl" id="wp-list"></div>
+  <div id="wp-form" hidden><div class="wzs" id="wp-prev"></div>
+    <p class="wlh">몇 모둠의 작품인가요?</p><div class="seg wteams" id="wp-team"></div>
+    <p class="wlh">제목</p><input id="wp-title" maxlength="24" placeholder="제목을 써요 (예: 바나나 우유 리듬)" autocomplete="off">
+    <p class="err" id="wp-err"></p>
+    <div class="wzb"><button class="big" id="wp-send">🧱 담벼락에 올리기</button><button class="big alt" id="wp-back">다른 작품 고르기</button></div></div>
+  <button class="big alt" id="wp-close">닫기</button>
+</div></div>
 <div class="over" id="fsh" hidden><div class="card" style="width:min(100%,520px)">
   <h2>⛶ 아이폰·아이패드 전체 화면</h2>
   <p>아이폰과 아이패드는 이 단추로 전체 화면을 켤 수 없어요. 대신 홈 화면에 앱처럼 넣으면 주소창 없이 꽉 찬 화면으로 열려요.</p>
@@ -94,8 +109,8 @@ h1,h2,p{margin:0}
   <div class="cbar"><button class="big alt" id="xrep-csv">표 파일(CSV)</button><button class="big alt" id="xrep-clear">모두 지우기</button><button class="big" id="xrep-close">닫기</button></div>
 </div></div>
 <div class="over" id="teao" hidden><div class="card" style="width:min(100%,560px)">
-  <h2>👩‍🏫 선생님 전용</h2><p>평가 결과를 보고, 평가 방을 열고, 우리 반 리포트를 봐요.</p>
-  <div class="teag"><button class="big" data-tea="room">🏫 평가 방 만들기</button><button class="big alt" data-tea="rep">📊 우리 반 평가 리포트</button><button class="big alt" data-tea="res">📋 평가 결과 보기 (이 태블릿)</button><button class="big alt" id="tea-close">닫기</button></div>
+  <h2>👩‍🏫 선생님 전용</h2><p>평가 방을 열고, 우리 반 리포트와 결과를 보고, 작품 공유 담벼락을 열어요.</p>
+  <div class="teag"><button class="big" data-tea="room">🏫 평가 방 만들기</button><button class="big alt" data-tea="rep">📊 우리 반 평가 리포트</button><button class="big alt" data-tea="res">📋 평가 결과 보기 (이 태블릿)</button><button class="big alt" data-tea="wall">🧱 우리 반 담벼락 (작품 공유방)</button><button class="big alt" id="tea-close">닫기</button></div>
 </div></div>
 <div class="over" id="tres" hidden><div class="card" style="width:min(100%,900px)">
   <h2>리듬 수행평가 결과</h2><p>이 태블릿에서 본 평가 결과예요. 모두에게 같은 문제가 같은 순서로 나와요.</p>
@@ -165,6 +180,23 @@ h1,h2,p{margin:0}
 @media(max-width:700px){.hubt h2.brand{padding:16px 4px 14px}}
 #hub[data-view=game] .c5,#hub .hubtop{grid-auto-rows:minmax(min-content,1fr)}.tcard{min-height:clamp(110px,19vh,150px)} /* 2026-12-12 낮은 화면(태블릿)에서 카드가 겹치지 않게: 줄이 카드보다 작아지지 않고, 넘치면 화면이 스크롤된다 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* 🧱 우리 반 담벼락 */
+.app.wallon .stage,.app.wallon .strip,.app.wallon .desk{display:none}
+.wall{grid-row:2/5;min-height:0;display:flex;flex-direction:column;background:var(--stage);color:#fff;padding:10px 14px 8px}
+.wstart{flex:1;display:grid;place-items:center;overflow:auto}.wstart .card{width:min(100%,620px);background:#FFD326;color:#121B52;border-radius:26px;padding:22px 22px 16px;box-shadow:0 6px 0 rgba(0,0,0,.18)}.wstart .err{color:#B4231A}.wlist{display:grid;gap:8px;margin-top:6px}.wlist .mini{min-height:48px;font-size:18px}.wlh{margin:12px 0 4px;font-weight:700}
+.wmain{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}.wtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.wtt{font:400 22px var(--disp)}.wtt b{font-size:34px;color:#FFD326;letter-spacing:.08em;margin-left:4px}.wtt small{font-size:15px;opacity:.85;margin-left:6px}.wbt{display:flex;gap:8px;flex-wrap:wrap}.wbt .mini{min-height:46px;font-size:18px}
+.wboard{flex:1;min-height:0;overflow:auto;position:relative;border-radius:18px;background:#1B2A9E}.wcanvas{position:relative;min-height:100%}.wempty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font:400 20px var(--disp);opacity:.75;margin:0}
+.wcard{position:absolute;background:#fff;color:#121B52;border-radius:16px;padding:8px;box-shadow:0 4px 0 rgba(0,0,0,.22);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.wcard.drag{z-index:5;box-shadow:0 12px 24px rgba(0,0,0,.35);cursor:grabbing;transform:rotate(-1.5deg)}.wcard.new{animation:wpop .9s}.wcard.playing{outline:4px solid #FFD326}
+@keyframes wpop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:none}}
+.wh{display:flex;align-items:center;gap:6px;min-width:0}.wteam{flex:none;background:#FFD326;color:#121B52;border-radius:999px;padding:2px 10px;font:400 16px var(--disp)}.wtitle{font:400 19px/1.2 var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wsv svg,.wzs svg,.wpi svg{width:100%;height:auto;display:block;background:#2340D8;border-radius:10px;margin-top:6px}
+.wf{display:flex;align-items:center;gap:6px;margin-top:6px}.wf small{flex:1;min-width:0;font-size:13px;color:#3b4270;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wplay,.wdel{border:0;border-radius:12px;min-width:44px;min-height:40px;font-size:18px;background:#2340D8;color:#fff;cursor:pointer}.wdel{background:#FFE1DC;color:#B4231A;min-width:auto;padding:0 10px;font-size:15px}
+.wnote{margin:0;font-size:14px;opacity:.8;text-align:center}
+.wzc{width:min(96vw,1100px)}.wzc .wtitle{font-size:28px;white-space:normal}.wzc .wteam{font-size:20px}.wzm{margin:8px 0 0;color:#3b4270}.wzb{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.wzb .big{flex:1 1 160px;margin:0}
+.wpc{width:min(96vw,900px);max-height:92vh;overflow:auto}.wpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0 10px}.wpi{border:3px solid transparent;border-radius:14px;background:#F2F4FF;color:#121B52;padding:8px;text-align:left;display:grid;gap:4px;cursor:pointer;font:inherit}.wpi small{font-size:13px;color:#3b4270}.wps{font:400 15px var(--disp);color:#2340D8}
+.wteams{display:flex;flex-wrap:wrap;gap:6px}.wteams button{min-height:44px;padding:0 14px}#wp-title{width:100%;min-height:50px;font-size:20px;border-radius:12px;border:2px solid #121B52;padding:0 12px}
+@media(max-width:600px){.wtt{font-size:18px}.wtt b{font-size:26px}.wbt .mini{min-height:40px;font-size:15px;padding:0 10px}.wtitle{font-size:16px}.wteam{font-size:14px}}
 /* 2026-12-13 휴대폰 처음 화면: 스크롤 없이 한 화면에(삼성 '글자 크기'로 화면이 확대돼도) — 카드가 남은 높이를 나눠 쓰고 글자·그림이 높이에 맞춰 줄어든다 */
 @media(max-width:700px){.app.hubon .top{padding-block:4px}.app.hubon .top .mini{min-height:36px}
 #hub[data-view=top]{padding-block:6px 8px}#hub[data-view=top] .hubg{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
@@ -177,6 +209,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* 2026-12-12 만들기·연주기 화면: 아래 노란 칸이 내용만큼 자라고 위 악보 칸이 남는 높이를 쓴다(태블릿에서 노란 칸을 스크롤하지 않게) */
 @media(min-width:701px) and (min-height:561px){.app.fitb{grid-template-rows:auto minmax(150px,1fr) auto auto!important}.app.fitb #p-comp,.app.fitb #p-ens{position:relative;inset:auto;overflow:visible;align-content:start;padding-block:8px 10px}} /* 안드로이드 글자 자동 확대 막기 */
 </style>
+<section class="wall" id="wall" aria-label="우리 반 담벼락" hidden>
+  <div class="wstart" id="w-start"><div class="card">
+    <h2>🧱 우리 반 담벼락</h2>
+    <p>선생님이 담벼락을 열면 네 자리 번호가 생겨요. 학생은 처음 화면 <b>'방 들어가기'</b>에 그 번호를 넣고, <b>📂 불러와 올리기</b>로 자기 기기에 저장한 오스티나토나 자유 만들기 작품을 올려요. 담벼락은 일주일 동안 열려 있어요.</p>
+    <button class="big" id="w-new">🧱 새 담벼락 열기</button>
+    <p class="wlh" id="w-listh" hidden>이 기기에서 연 담벼락</p><div class="wlist" id="w-list"></div><p class="err" id="w-err"></p>
+  </div></div>
+  <div class="wmain" id="w-main" hidden>
+    <div class="wtop"><div class="wtt">🧱 방 번호 <b id="w-code"></b><small id="w-host" hidden>· 내가 연 담벼락 (✕로 지울 수 있어요)</small></div>
+      <div class="wbt"><button class="mini" id="w-up">📂 불러와 올리기</button><button class="mini" id="w-sort">↺ 줄 맞추기</button><button class="mini" id="w-out">나가기</button></div></div>
+    <div class="wboard" id="w-board"><p class="wempty" id="w-empty">아직 올라온 작품이 없어요. 각자 기기에서 '방 들어가기'로 이 번호에 들어와 📂 불러와 올리기를 눌러요.</p><div class="wcanvas" id="w-canvas"></div></div>
+    <p class="wnote">카드를 누르면 크게 보여요. ▶ 재생과 카드 옮기기는 이 기기에서만 바뀌어요.</p>
+  </div>
+</section>
 <section class="hub" id="hub" aria-label="활동 고르기" hidden><div class="hubg" id="hubg">
   <div class="hubt"><h2 class="brand" aria-label="청쌤의 리듬놀이터"><span class="st" aria-hidden="true"></span><span class="t1">청쌤의</span><span class="t2" aria-hidden="true"><i style="--y:-.16em">리</i><i style="--y:.08em">듬</i><i style="--y:-.06em">놀</i><i style="--y:.12em">이</i><i style="--y:-.03em">터</i><i class="q8" style="--y:-.1em"><svg viewBox="0 0 40 64" aria-hidden="true"><path d="M27 4v38.5a10.5 8.4 -22 1 1 -5.4 -7.2V4z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M25.5 4c1 8 6 11 9.5 15.5c3.8 4.8 3 12-1 17c1.6-6.4-.2-11.6-8.5-15z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></i></span></h2>
 </div>
@@ -518,7 +564,7 @@ const STAGES=[['느끼기',[[1,'일정박과 리듬 치기','하나씩 골라 �
  ['만들기',[[11,'리듬 오스티나토','한두 마디 리듬을 만들어 반복해요','osti'],[12,'가락 오스티나토','리듬에 음높이를 얹어 반복해요','mel'],[13,'오스티나토 합주','리듬·가락을 겹쳐 함께 연주해요','ens'],[14,'여덟 마디 노래 만들기','가락을 이어 노래를 지어요','song'],[15,'리듬 수행평가','같은 문제로 실력을 재요','test']]],
  ['연주기',[[16,'리듬 연주기','내 리듬을 만들어 들어요','rc'],[17,'가락 연주기','오선보에 가락을 만들어요','mc'],[18,'자유 만들기','악보부터 마음대로 만들어요','free']]],
  ['리듬 게임',[[19,'리듬 줄넘기','줄이 바닥에 닿을 때 톡!','rope'],[20,'리듬 테트리스','음표 블록으로 마디를 채워요','tet'],[21,'리듬 사이먼','앵무새 리듬을 기억해요','simon'],[22,'틀린 소리 찾기','악보와 다른 박을 찾아요','spot'],[23,'말리듬 두더지','들은 리듬의 두더지를 잡아요','mole'],[24,'내 연주가 악보로','친 리듬이 바로 악보로 적혀요','write'],[25,'리듬 몬스터 보스전','리듬으로 몬스터를 물리쳐요','boss']]]];
-const ACT={boss:{name:'리듬 몬스터 보스전',cue:'몬스터의 리듬 공격을 똑같이 쳐서 되받아쳐요'},write:{name:'내 연주가 악보로',cue:'치는 대로 악보에 적혀요. 카드와 똑같이 적히게 쳐요'},mole:{name:'말리듬 두더지',cue:'리듬을 듣고, 같은 리듬 카드를 든 두더지를 잡아요'},spot:{name:'틀린 소리 찾기',cue:'악보를 보며 듣고, 다르게 들린 박을 찾아 눌러요'},simon:{name:'리듬 사이먼',cue:'앵무새가 친 리듬을 기억해서 똑같이! 맞히면 한 조각씩 길어져요'},tet:{name:'리듬 테트리스',cue:'음표 블록으로 4박 마디를 꽉 채우면 연주되며 사라져요'},rope:{name:'리듬 줄넘기',cue:'줄이 바닥에 닿는 소리에 맞춰 톡! 빠르기가 바뀌어도 따라가요'},keep:{name:'박 이어가기',cue:'소리가 사라져도 같은 빠르기로 계속 쳐요'},echo:{name:'메아리 리듬',cue:'북소리를 듣고 바로 똑같이 돌려줘요'},test:{name:'리듬 수행평가',cue:'말리듬 · 음표 길이 · 박자 · 듣고 쓰기 · 연주를 차례로 해요'},free:{name:'자유 만들기',cue:''},song:{name:'여덟 마디 노래 만들기',cue:''},mel:{name:'가락 오스티나토',cue:''},ens:{name:'오스티나토 합주',cue:''},osti:{name:'리듬 오스티나토',cue:''},say:{name:'말리듬 익히기',cue:'타·티·탐·쉼으로 리듬을 말해요'},rc:{name:'리듬 연주기',cue:''},mc:{name:'가락 연주기',cue:''},dict:{name:'리듬 맞추기',cue:'잘 듣고 들은 리듬을 똑같이 놓아요'},bar:{name:'박자에 맞는 리듬 만들기',cue:'박자표에 맞게 두 마디를 채워요'},eq:{name:'음표·쉼표 등식 만들기',cue:'위와 길이가 같게 아래 상자를 채워요'},hold:{name:'음표 길이감 익히기',cue:'1에 맞춰 누르고, 길이가 끝나면 떼요'},beat:{name:'일정박과 리듬 치기',cue:''},play:{name:'리듬 수행하기',cue:'듣고, 예비박에 맞춰 똑같이 연주해요'},sight:{name:'악보만 보고 치기',cue:'악보를 읽고, 예비박에 맞춰 연주해요'}};
+const ACT={wall:{name:'우리 반 담벼락',cue:''},boss:{name:'리듬 몬스터 보스전',cue:'몬스터의 리듬 공격을 똑같이 쳐서 되받아쳐요'},write:{name:'내 연주가 악보로',cue:'치는 대로 악보에 적혀요. 카드와 똑같이 적히게 쳐요'},mole:{name:'말리듬 두더지',cue:'리듬을 듣고, 같은 리듬 카드를 든 두더지를 잡아요'},spot:{name:'틀린 소리 찾기',cue:'악보를 보며 듣고, 다르게 들린 박을 찾아 눌러요'},simon:{name:'리듬 사이먼',cue:'앵무새가 친 리듬을 기억해서 똑같이! 맞히면 한 조각씩 길어져요'},tet:{name:'리듬 테트리스',cue:'음표 블록으로 4박 마디를 꽉 채우면 연주되며 사라져요'},rope:{name:'리듬 줄넘기',cue:'줄이 바닥에 닿는 소리에 맞춰 톡! 빠르기가 바뀌어도 따라가요'},keep:{name:'박 이어가기',cue:'소리가 사라져도 같은 빠르기로 계속 쳐요'},echo:{name:'메아리 리듬',cue:'북소리를 듣고 바로 똑같이 돌려줘요'},test:{name:'리듬 수행평가',cue:'말리듬 · 음표 길이 · 박자 · 듣고 쓰기 · 연주를 차례로 해요'},free:{name:'자유 만들기',cue:''},song:{name:'여덟 마디 노래 만들기',cue:''},mel:{name:'가락 오스티나토',cue:''},ens:{name:'오스티나토 합주',cue:''},osti:{name:'리듬 오스티나토',cue:''},say:{name:'말리듬 익히기',cue:'타·티·탐·쉼으로 리듬을 말해요'},rc:{name:'리듬 연주기',cue:''},mc:{name:'가락 연주기',cue:''},dict:{name:'리듬 맞추기',cue:'잘 듣고 들은 리듬을 똑같이 놓아요'},bar:{name:'박자에 맞는 리듬 만들기',cue:'박자표에 맞게 두 마디를 채워요'},eq:{name:'음표·쉼표 등식 만들기',cue:'위와 길이가 같게 아래 상자를 채워요'},hold:{name:'음표 길이감 익히기',cue:'1에 맞춰 누르고, 길이가 끝나면 떼요'},beat:{name:'일정박과 리듬 치기',cue:''},play:{name:'리듬 수행하기',cue:'듣고, 예비박에 맞춰 똑같이 연주해요'},sight:{name:'악보만 보고 치기',cue:'악보를 읽고, 예비박에 맞춰 연주해요'}};
 let act='play';
 /* 오래된 외국 민요 가락에 새로 지은 노랫말을 붙였다. 글자는 음이름, 숫자는 박.
    노랫말을 바꾸려면 띄어쓰기를 뺀 글자 수를 음의 수와 같게 맞춘다(나비야 27, 비행기 25, 작은 별 14). */
@@ -731,7 +777,7 @@ const setCue=(t,num,go)=>{if($('cueText').textContent!==t)$('cueText').textConte
 function show(id){
   for(const p of document.querySelectorAll('.pane'))p.hidden=p.id!==id;
   $('pad').hidden=id!=='pad';
-  $('hub').hidden=true;$('app').classList.remove('hubon');
+  $('hub').hidden=true;$('app').classList.remove('hubon');$('wall').hidden=true;$('app').classList.remove('wallon');
   $('app').classList.toggle('molem',id==='p-mole');$('app').classList.toggle('fitb',id==='p-comp'||id==='p-ens');$('app').classList.toggle('fk',id==='p-comp'&&(fStaff()||!!comp&&['m','s'].includes(comp.kind)));$('app').classList.toggle('eqm',id==='p-tet'||id==='p-spot'||id==='p-eq'||id==='p-comp'||id==='p-ens');$('app').classList.toggle('setup',['p-home','p-battle','p-join','p-lobby','p-final'].includes(id));
   $('back').hidden=id!=='p-home';$('app').classList.toggle('song',(act==='beat'||(act==='play'||act==='sight'||act==='test')&&opt2().bars>1)&&id==='pad');
   if(id==='pad'){$('pad').dataset.inst=tool();$('pad').focus({preventScroll:true})}
@@ -2600,7 +2646,7 @@ function xSave(v){const all=store.get('exams',[]),have=new Set(all.map(r=>r.k));
 async function xImport(){const code=$('xrep-code').value.trim();if(!/^\d{4}$/.test(code)){toast('방 번호 네 자리를 써요');return}
   try{await net.ready();const v=await net.get(code);if(!v||v.kind!=='exam'){toast('그 번호의 평가 방이 없어요');return}v.code=code;const n=xSave(v);toast(n?`${n}명의 결과를 받았어요`:'새로 받을 결과가 없어요');xRepDraw()}catch{toast(ERR.net)}}
 let xPick=null;
-function teaGo(k){$('teao').hidden=true;if(k==='res')testTable();else if(k==='rep')xRepOpen();else if(k==='room')xSetOpen()} // 평가하기 안 '선생님 전용'의 세 단추
+function teaGo(k){$('teao').hidden=true;if(k==='wall'){wOk=true;openAct('wall');return}if(k==='res')testTable();else if(k==='rep')xRepOpen();else if(k==='room')xSetOpen()} // 평가하기 안 '선생님 전용'의 세 단추
 function xRepOpen(){xPick=null;xRepDraw();$('xrep').hidden=false}
 function xRepDraw(){const R=store.get('exams',[]),pct=r=>r.max?Math.round(r.total/r.max*100):0,d=t=>{const x=new Date(t);return`${x.getMonth()+1}/${x.getDate()}`},tn=k=>(TNAME.find(x=>x[0]===k)||TNAME[0])[1];
   if(!R.length){$('xrep-body').innerHTML='<p>아직 모인 결과가 없어요. 15번에서 \'👩‍🏫 평가 방 만들기\'로 평가하면 여기에 모여요.</p>';return}
@@ -2879,6 +2925,8 @@ function appBack(){ // 앞 화면으로 갔으면 true
   if(!$('xrep').hidden){$('xrep').hidden=true;return true}
   if(!$('xset').hidden){$('xset').hidden=true;return true}
   if(!$('fsh').hidden){$('fsh').hidden=true;return true}
+  if(!$('wpick').hidden){$('wpick').hidden=true;return true}
+  if(!$('wzoom').hidden){wZoomClose();return true}
   if(!$('teao').hidden){$('teao').hidden=true;return true}
   if(!$('pw').hidden){$('pw').hidden=true;return true}
   if(!$('who').hidden){if(myName)$('who').hidden=true;return true}
@@ -2901,7 +2949,7 @@ function pwAsk(k='test'){pwFor=k;$('pw-h').textContent=k==='game'?'🎮 리듬 �
 function pwCheck(){const v=$('pw-in').value.trim();if(pwFor==='tea'&&v===XPW){$('pw').hidden=true;$('teao').hidden=false;return}if(pwFor==='game'&&v===GPW){$('pw').hidden=true;gOk=true;const n=pwNext;pwNext=null;if(n)openAct(n);else hub('game');return}
   if(pwFor==='test'&&v===TPW){$('pw').hidden=true;pwOk=true;openAct('test');pwOk=false}else{$('pw-err').textContent='비밀번호가 달라요';$('pw-in').value='';$('pw-in').focus()}}
 let pwOk=false;
-function openAct(a){if(a==='test'&&!pwOk){if(phase!=='hub')hub();pwAsk();return}if(GAMES.includes(a)&&!gOk){if(phase!=='hub')hub('top');pwNext=a;pwAsk('game');return}setAct(a);go(a);phase='home';if(a==='ens'){ensOpen();return}if(COMPACT[a]){compOpen(COMPACT[a]);return}home();hint()}
+function openAct(a){if(a==='test'&&!pwOk){if(phase!=='hub')hub();pwAsk();return}if(GAMES.includes(a)&&!gOk){if(phase!=='hub')hub('top');pwNext=a;pwAsk('game');return}setAct(a);go(a);phase='home';if(a==='ens'){ensOpen();return}if(a==='wall'){if(!wOk){hub();return}wOk=false;wallHome();return}if(COMPACT[a]){compOpen(COMPACT[a]);return}home();hint()}
 let hubView='top';
 function hub(v){if(typeof v==='string')hubView=v;if(hubView==='top')gOk=false;$('hub').dataset.view=hubView;$('h-home').hidden=hubView==='top';if(ens&&ens.play)ensStop();if(comp&&comp.play&&phase==='comp')compPlay();home();phase='hub';paintName();go('all');$('title').textContent='리듬 놀이터';$('back').hidden=true;$('h-cal').classList.toggle('done',off!==null);markNext();$('hub').hidden=false;$('app').classList.add('hubon')}
 let from='home';const goBack=()=>from==='hub'?hub():home();
@@ -2950,7 +2998,7 @@ const localNet={
   write(c,v){localStorage.setItem(this.key(c),JSON.stringify(v));this.cb&&this.cb(v)},
   async ready(){},now:()=>Date.now(),async get(c){return this.read(c)},
   async create(data){const c=newCode();this.write(c,data);return c},
-  async join(c){const v=this.read(c);if(!v||v.at<Date.now()-108e5)return'none';if(v.status!=='lobby'&&v.kind!=='exam')return'busy';const i=takeSlot(v.players,v.max);if(i<0)return'full';v.players['s'+i]={id:me,score:0,rd:0,nm:myName};this.write(c,v);return i},
+  async join(c){const v=this.read(c);if(!v||v.at<Date.now()-(v.kind==='wall'?WLIFE:108e5))return'none';if(v.status!=='lobby'&&v.kind!=='exam'&&v.kind!=='wall')return'busy';const i=takeSlot(v.players,v.max);if(i<0)return'full';v.players['s'+i]={id:me,score:0,rd:0,nm:myName};this.write(c,v);return i},
   watch(c,cb){this.cb=cb;this.ev=e=>{if(e.key===this.key(c))cb(this.read(c))};addEventListener('storage',this.ev);cb(this.read(c))},
   async patch(c,p,again){const v=this.read(c);if(!v)return;for(const k in p){const a=k.split('/'),l=a.pop();let o=v;for(const s of a)o=o[s]??={};o[l]=p[k]}this.write(c,v);if(!again&&!p.status)setTimeout(()=>this.patch(c,p,1),250+Math.random()*400)}, // 두 창이 동시에 쓰면 한쪽이 지워질 수 있어 한 번 더 쓴다
   async leave(c,i){removeEventListener('storage',this.ev);this.cb=null;const v=this.read(c);if(v&&v.players['s'+i]){v.players['s'+i].off=true;this.write(c,v)}}
@@ -2969,9 +3017,9 @@ const fireNet={
   now(){return Date.now()+this.off},
   async get(c){return(await slow(this.ref(c).once('value'))).val()},
   ref(c,p=''){return this.db.ref('rooms/'+c+(p?'/'+p:''))},
-  async create(data){for(let k=0;k<12;k++){const c=newCode(),s=await slow(this.ref(c).once('value'));if(!s.exists()||s.val().at<this.now()-108e5){await slow(this.ref(c).set(data));this.guard(c,0);return c}}throw new Error('code')},
+  async create(data){for(let k=0;k<12;k++){const c=newCode(),s=await slow(this.ref(c).once('value'));if(!s.exists()||s.val().at<this.now()-(s.val().kind==='wall'?WLIFE:108e5)){await slow(this.ref(c).set(data));this.guard(c,0);return c}}throw new Error('code')},
   async join(c){
-    const s=await slow(this.ref(c).once('value')),v=s.val();if(!v||v.at<this.now()-108e5)return'none';if(v.status!=='lobby'&&v.kind!=='exam')return'busy';
+    const s=await slow(this.ref(c).once('value')),v=s.val();if(!v||v.at<this.now()-(v.kind==='wall'?WLIFE:108e5))return'none';if(v.status!=='lobby'&&v.kind!=='exam'&&v.kind!=='wall')return'busy';
     let got=-1;const t=await slow(this.ref(c,'players').transaction(p=>{if(p===null)return p;got=takeSlot(p,v.max);if(got<0)return;p['s'+got]={id:me,score:0,rd:0,nm:myName};return p}));
     if(!t.committed||got<0)return'full';this.guard(c,got);return got},
   guard(c,i){const o=this.ref(c,`players/s${i}/off`);this.back=()=>{o.onDisconnect().set(true);o.set(false)};this.back()},
@@ -3008,7 +3056,7 @@ async function key(k){
 }
 const meterTxt=()=>GSTAGE[act]&&GAMES.includes(act)?`${room.cfg.gst+1}단계 '${GSTAGE[act][room.cfg.gst].name}' · ${GBT}초 동안 누가 더 많이 ${GDO[act]}`:act==='say'?`${STYPE.find(x=>x[0]===room.cfg.stype)[1]}, ${room.cfg.bmeter?room.cfg.bmeter+'/4박자':'여러 박자'}, ${EQSEC}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:act==='dict'?`${room.cfg.bmeter?room.cfg.bmeter+'/4박자':'여러 박자'} ${room.cfg.dbars}마디, ${eqSec()}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:act==='bar'?`${BTYPE.find(x=>x[0]===room.cfg.btype)[1]}, ${room.cfg.bmeter?room.cfg.bmeter+'/4박자':'여러 박자'}, ${EQSEC}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:act==='eq'?`${EQTYPE.find(x=>x[0]===room.cfg.etype)[1]} ${EQSEC}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:`${act==='hold'?'4/4박자':act==='beat'?SONGS[room.cfg.song].name+' '+GOAL.find(g=>g[0]===room.cfg.goal)[1]:room.cfg.meter+'/4박자 '+room.cfg.bars+'마디'}, ${BPM.find(b=>b[0]===room.cfg.bpm)?.[1]??''}, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}, ${TOOL.find(t=>t[0]===tool())[1]}`;
 function onRoom(){
-  const v=room.data;if(v.kind==='exam'){xRoom();return}
+  const v=room.data;if(v.kind==='exam'){xRoom();return}if(v.kind==='wall'){wallRoom();return}
   if(v.status==='play'){if(room.started!==v.startAt){room.started=v.startAt;runBattle(v)}strip();if(phase==='final')final();return}
   const cnt=here().length,host=room.slot===0,h0=seats()[0].p;
   if(phase!=='lobby')pose(room.cfg);
@@ -3137,7 +3185,7 @@ const PICA={beat:PIC[1],hold:PIC[2],say:PIC[3],eq:PIC[4],bar:PIC[5],play:PIC[6],
   write:`<rect x="14" y="6" width="132" height="40" rx="7" fill="#162A9C" stroke="#fff" stroke-width="3"/><path d="M47 8v36M80 8v36M113 8v36" stroke="#fff" stroke-width="1.5"/>${[30,63].map(x=>`<ellipse cx="${x}" cy="36" rx="6" ry="4.4" fill="#fff" transform="rotate(-22 ${x} 36)"/><path d="M${x+5} 35V16" stroke="#fff" stroke-width="2"/>`).join('')}<text x="122" y="64" font-size="26" text-anchor="middle">✍️</text><circle cx="44" cy="60" r="8" fill="#FFD326" stroke="${K}" stroke-width="2.5"/>`,
   mole:`<ellipse cx="80" cy="54" rx="46" ry="6" fill="#121B52"/><rect x="62" y="22" width="36" height="36" rx="17" fill="#8A5A34" stroke="#3E2414" stroke-width="3"/><circle cx="74" cy="32" r="2.6" fill="#121B52"/><circle cx="86" cy="32" r="2.6" fill="#121B52"/><ellipse cx="80" cy="38" rx="4" ry="3" fill="#FF8FA3"/><rect x="48" y="2" width="64" height="18" rx="5" fill="#fff" stroke="${K}" stroke-width="2.5"/><text x="80" y="16" font-size="13" text-anchor="middle" fill="${K}" font-family="'Do Hyeon',sans-serif">타 티티</text><text x="128" y="34" font-size="24" text-anchor="middle">🔨</text>`,
  spot:`<g stroke="#fff" stroke-width="3"><rect x="16" y="10" width="128" height="40" rx="7" fill="#162A9C"/><path d="M48 12v36M80 12v36M112 12v36" stroke-width="1.5"/></g><rect x="84" y="13" width="24" height="34" rx="5" fill="#FFD326" fill-opacity=".35" stroke="#FFD326" stroke-width="3"/><text x="132" y="58" font-size="26" text-anchor="middle">🔍</text>`,
- rope:`<path d="M18 14Q80 76 142 14" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><text x="80" y="44" font-size="30" text-anchor="middle">🐰</text>`};
+ rope:`<path d="M18 14Q80 76 142 14" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><text x="80" y="44" font-size="30" text-anchor="middle">🐰</text>`};PICA.wall=`<g fill="#fff" stroke="#121B52" stroke-width="2.5"><rect x="22" y="8" width="34" height="26" rx="5" transform="rotate(-6 39 21)"/><rect x="64" y="14" width="34" height="26" rx="5"/><rect x="106" y="6" width="34" height="26" rx="5" transform="rotate(5 123 19)"/></g><g fill="#121B52"><circle cx="34" cy="25" r="3.4"/><circle cx="44" cy="24" r="3.4"/><circle cx="78" cy="31" r="3.4"/><circle cx="118" cy="23" r="3.4"/><circle cx="128" cy="24" r="3.4"/></g><path d="M36 24V14M46 23V13M80 30V20M120 22V12M130 23V13" stroke="#121B52" stroke-width="2"/><path d="M14 50H146" stroke="#121B52" stroke-width="3" stroke-linecap="round" opacity=".35"/>`;
 const STEMO={'리듬 게임':'🎮',느끼기:'💓',알기:'💡',연주하기:'🥁',연주기:'🎹',만들기:'✏️'};
 $('hubg').insertAdjacentHTML('beforeend',STAGES.map(([t,l],i)=>l.some(x=>x[3])?`<div class="col c${i}"><h3>${STEMO[t]||''} ${t}</h3>${l.filter(x=>x[3]).map(([n,name,sub,k])=>`<button class="act" id="act-${n}" data-act="${k}"><svg viewBox="0 0 160 60" aria-hidden="true">${PICA[k]}</svg><i>${n}</i><span>${name}<small>${sub}</small></span></button>`).join('')}</div>`:'').join(''));
 $('hub').classList.toggle('has3',!!document.querySelector('#hub .c3'));
@@ -3164,7 +3212,121 @@ if(HOSTED){for(const[r,h,z]of[['apple-touch-icon','icon-180.png'],['icon','icon-
  $('sh-close').onclick=()=>{$('share').hidden=true};
  $('sh-copy').onclick=async()=>{try{await navigator.clipboard.writeText(URL0);toast('주소를 복사했어요')}catch{const r=document.createRange();r.selectNodeContents($('sh-url'));const g=getSelection();g.removeAllRanges();g.addRange(r);toast('주소를 길게 눌러 복사해요')}}}
 try{document.documentElement.style.zoom='';if('zoom' in opt){delete opt.zoom;store.set('opt',opt)}}catch{} // 화면 크기 기능은 선생님 요청으로 없앰(2026-12-12). 예전에 바꾼 크기도 되돌린다
-$('back').onclick=hub;$('pw-ok').onclick=pwCheck;$('pw-no').onclick=()=>{$('pw').hidden=true};$('pw-in').addEventListener('keydown',e=>{if(e.key==='Enter')pwCheck()});for(const[id,d]of[['nudge-m',-.02],['nudge-p',.02]])$(id).onclick=()=>{off=Math.max(-.08,Math.min(.5,(off??offNow())+d));store.set('off',off);nudgeShow();$('calTitle').textContent=`이 태블릿의 보정값은 ${Math.round(off*1000)}밀리초예요`;toast(d>0?'늦게 친 것도 맞게 봐요 (+20ms)':'빠르게 친 것도 맞게 봐요 (−20ms)')};$('b-tres').onclick=testTable;$('tres-close').onclick=()=>$('tres').hidden=true;$('tres-csv').onclick=testCSV;$('who-btn').onclick=askName;$('who-ok').onclick=setName;$('who-in').addEventListener('keydown',e=>{if(e.key==='Enter')setName()});$('h-rec').onclick=showRecs;$('rec-close').onclick=()=>{$('recs').hidden=true};$('h-cal').onclick=()=>{unlock();from='hub';calOpen()};$('h-join').onclick=()=>{unlock();from='hub';openJoin()};
+/* ===== 🧱 우리 반 담벼락 (2026-12-13) =====
+   선생님이 담벼락을 열고, 각 기기에서 방 번호로 들어와 저장한 오스티나토·자유 만들기 작품을 올린다.
+   올리기와 지우기(연 사람만)는 모두에게 반영되고, 재생과 카드 위치 옮기기는 그 기기에서만 된다. */
+const WLIFE=6048e5,WTEAM=['1모둠','2모둠','3모둠','4모둠','5모둠','6모둠','7모둠','8모둠','개인'];
+let wOk=false; // 담벼락 열기 화면은 선생님 전용에서만 (주소 #wall로 바로 열리지 않게)
+let W={pos:{},drag:null,play:null,pick:null,zoom:null,pending:false,seen:new Set};
+const wMine=()=>store.get('walls',[]).filter(w=>w&&w.at>Date.now()-WLIFE);
+const wHost=()=>!!room&&wMine().some(w=>w.c===room.code);
+const wPosts=()=>{const v=room&&room.data;return Object.entries(v&&v.posts||{}).filter(([,p])=>p&&Array.isArray(p.items)&&p.items.length).map(([id,p])=>({...p,id})).sort((a,b)=>(a.at||0)-(b.at||0))};
+function wShow(start){show('p-home');$('wall').hidden=false;$('app').classList.add('wallon');$('w-start').hidden=!start;$('w-main').hidden=!!start;$('title').textContent=ACT.wall.name;$('quit').hidden=true;$('back').hidden=false}
+function wallHome(){phase='wallhome';wShow(true);$('w-err').textContent='';
+  const l=wMine();$('w-list').innerHTML=l.length?l.slice().reverse().map(w=>`<button class="mini" data-wc="${w.c}">🧱 ${w.c} · ${new Date(w.at).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})} 연 담벼락 다시 열기</button>`).join(''):'';
+  $('w-listh').hidden=!l.length}
+async function wallCreate(){$('w-err').textContent='';$('w-new').disabled=true;
+  try{await net.ready();const at=net.now(),code=await net.create({at,kind:'wall',act:'wall',status:'lobby',max:60,players:{s0:{id:me,score:0,rd:0,nm:myName}}});
+    store.set('walls',wMine().concat([{c:code,at:Date.now()}]).slice(-10));enter(code,0)}
+  catch{$('w-err').textContent=ERR.net}
+  $('w-new').disabled=false}
+async function wallReopen(c){$('w-err').textContent='';
+  try{await net.ready();const g=await net.join(c);if(typeof g==='string'){$('w-err').textContent=g==='none'?'기간(일주일)이 지나 닫힌 담벼락이에요.':ERR[g];if(g==='none'){store.set('walls',wMine().filter(w=>w.c!==c));wallHome()}return}enter(c,g)}
+  catch{$('w-err').textContent=ERR.net}}
+function wallRoom(){ // 방 자료가 바뀔 때마다 부른다
+  if(phase!=='wall'){phase='wall';W.pos=store.get('wallpos.'+room.code,{});W.seen=new Set(wPosts().map(p=>p.id));wShow(false)}
+  $('w-code').textContent=room.code;$('w-host').hidden=!wHost();
+  if(W.drag){W.pending=true;return}wallDraw()}
+function wCols(bw){return bw>=1300?5:bw>=980?4:bw>=640?3:2}
+function wallDraw(){
+  const posts=wPosts(),cv=$('w-canvas'),bw=$('w-board').clientWidth||800,cols=wCols(bw),gap=12,cw=Math.floor((bw-gap*(cols+1))/cols),host=wHost();
+  if(W.zoom&&!posts.some(p=>p.id===W.zoom))wZoomClose();
+  if(W.play&&!posts.some(p=>p.id===W.play.id))wStop();
+  $('w-empty').hidden=posts.length>0;
+  cv.innerHTML=posts.map(p=>`<div class="wcard${W.seen.has(p.id)?'':' new'}${W.play&&W.play.id===p.id?' playing':''}" data-id="${p.id}" style="width:${cw}px">
+    <div class="wh"><span class="wteam">${esc(p.team||'')}</span><b class="wtitle">${esc(p.title||'제목 없음')}</b></div>
+    <div class="wsv">${postSvg(p,240,W.play&&W.play.id===p.id?W.play.k:-1)}</div>
+    <div class="wf"><small>${esc((p.who||'').slice(0,10))} · ${p.meter}/4 · ${p.mel?'가락':'리듬'}</small><button class="wplay" data-play="${p.id}">${W.play&&W.play.id===p.id?'■':'▶'}</button>${host?`<button class="wdel" data-del="${p.id}">✕</button>`:''}</div></div>`).join('');
+  posts.forEach(p=>W.seen.add(p.id));
+  const colY=Array(cols).fill(gap);let maxB=0;
+  for(const el of cv.children){const id=el.dataset.id,h=el.offsetHeight,q=W.pos[id];let x,y;
+    if(q){x=Math.max(0,Math.min(bw-cw,q.x));y=Math.max(0,q.y)}else{let c=0;for(let i=1;i<cols;i++)if(colY[i]<colY[c]-1)c=i;x=gap+c*(cw+gap);y=colY[c];colY[c]+=h+gap}
+    el.style.left=x+'px';el.style.top=y+'px';maxB=Math.max(maxB,y+h)}
+  cv.style.height=(maxB+gap)+'px';
+}
+function postSvg(p,Wd,cur){ // 카드·확대 화면의 작은 악보: 리듬상자 + 아래 글자(가락은 계이름, 리듬은 가사나 말리듬)
+  const m=p.meter||4,its=p.items,tot=its.reduce((a,e)=>a+e.d,0),bars=Math.max(1,Math.ceil(tot/m-1e-9)),per=Math.min(Wd>=600?4:2,bars),rows=Math.ceil(bars/per),
+    pad=6,bw=(Wd-2*pad-(per-1)*6)/(per*m),bh=Math.min(bw*1.25,Wd>=600?110:70),fs=Math.max(10,Math.min(bw*.42,Wd>=600?26:15)),rowH=bh+fs*1.5+8,H=rows*rowH+4,s=Math.min(bh*.2,bw*.22,22);
+  let h='';
+  for(let k=0;k<bars;k++){const r=Math.floor(k/per),c=k%per;h+=rhythmBox(pad+c*(m*bw+6),4+r*rowH,bw,bh,m)}
+  let b=0,ni=0;const ws=oWordsOf(p.words);
+  its.forEach((e,k)=>{const bar=Math.floor(b/m+1e-9),r=Math.floor(bar/per),c=bar%per,top=4+r*rowH,X=pad+c*(m*bw+6)+(b-bar*m)*bw,x=X+Math.min(e.d,1)*bw/2-s*.8,col=k===cur?'#FFD326':'#fff',y=e.k==='n'?top+bh*.42+s*1.45:top+bh*.42;
+    h+=glyph(e,x,y,s,col);
+    const wd=p.mel?(e.k==='n'&&PITCH[e.p]?PITCH[e.p][0].replace('높은 ',''):''):ws.length?(e.k==='n'?ws[ni++]||'':''):sylOf(e),tx=X+Math.min(e.d,1)*bw/2;
+    if(wd)h+=`<text x="${tx}" y="${top+bh+fs*1.1}" text-anchor="middle" font-size="${fs}" fill="${col}">${esc(wd)}</text>`;
+    if(p.mel&&e.k==='n'&&e.p>0&&PITCH[e.p]&&/높은/.test(PITCH[e.p][0]))h+=`<circle cx="${tx}" cy="${top+bh+fs*.08}" r="${Math.max(1.6,fs*.11)}" fill="${col}"/>`;
+    b+=e.d});
+  return`<svg viewBox="0 0 ${Wd} ${H}" aria-hidden="true">${h}</svg>`}
+/* 재생: 그 기기에서만 */
+function wStop(){if(!W.play)return;const id=W.play.id;clearTimeout(W.play.end);cancelAnimationFrame(W.play.raf);hush();W.play=null;wRepaint(id)}
+function wRepaint(id){const p=wPosts().find(x=>x.id===id),k=W.play&&W.play.id===id?W.play.k:-1;
+  const el=document.querySelector(`.wcard[data-id="${id}"]`);if(el&&p){el.querySelector('.wsv').innerHTML=postSvg(p,240,k);el.classList.toggle('playing',k>-2&&!!W.play&&W.play.id===id);el.querySelector('.wplay').textContent=W.play&&W.play.id===id?'■':'▶'}
+  if(W.zoom===id&&p){$('wz-svg').innerHTML=postSvg(p,1000,k);$('wz-play').textContent=W.play&&W.play.id===id?'■ 멈춤':'▶ 재생'}}
+function wPlay(id){
+  if(W.play&&W.play.id===id){wStop();return}wStop();const p=wPosts().find(x=>x.id===id);if(!p)return;
+  unlock().then(async()=>{await settle();const m=p.meter||4,spb=60/opt.bpm,t0=ac.currentTime+.25,S=t0+m*spb,tot=p.items.reduce((a,e)=>a+e.d,0),reps=tot<=2*m+1e-9?2:1,
+      G=einstG(p.mel),inst=(G.find(x=>x[0]===p.inst)||G[p.mel?2:0])[0],starts=[];
+    for(let k=0;k<m;k++)clickS(t0+k*spb,k===0,.9);
+    for(let r=0;r<reps;r++){let b=0;p.items.forEach((e,i)=>{const t=S+(r*tot+b)*spb;starts.push([t,i]);if(e.k==='n')einstS(inst,t,e.d*spb,p.mel&&PITCH[e.p]?PITCH[e.p][1]:392);b+=e.d})}
+    const P=W.play={id,k:-1,raf:0,end:0};wRepaint(id);
+    const end=S+reps*tot*spb;P.end=setTimeout(()=>{if(W.play===P)wStop()},(end-ac.currentTime)*1000+400);
+    const loop=()=>{if(W.play!==P)return;const t=heardAt(performance.now());let k=-1;for(const[st,i]of starts)if(t>=st-.02)k=i;if(t>=end)k=-1;if(k!==P.k){P.k=k;wRepaint(id)}P.raf=requestAnimationFrame(loop)};loop()})}
+/* 확대 */
+function wZoom(id){const p=wPosts().find(x=>x.id===id);if(!p)return;W.zoom=id;
+  $('wz-team').textContent=p.team||'';$('wz-title').textContent=p.title||'제목 없음';$('wz-meta').textContent=`${(p.who||'').slice(0,10)} · ${p.meter}/4박자 · ${p.mel?'가락':'리듬'}${p.words&&!p.mel?' · '+p.words:''}`;
+  $('wz-del').hidden=!wHost();delete $('wz-del').dataset.sure;$('wz-del').textContent='🗑 지우기';$('wzoom').hidden=false;wRepaint(id)}
+function wZoomClose(){W.zoom=null;$('wzoom').hidden=true}
+function wDel(id,btn){if(!wHost())return;if(!btn.dataset.sure){btn.dataset.sure=1;const t=btn.textContent;btn.textContent=btn.id==='wz-del'?'한 번 더 누르면 지워요':'지울까요?';setTimeout(()=>{if(btn.isConnected&&btn.dataset.sure){delete btn.dataset.sure;btn.textContent=t}},2600);return}
+  if(W.play&&W.play.id===id)wStop();if(W.zoom===id)wZoomClose();delete W.pos[id];store.set('wallpos.'+room.code,W.pos);
+  Promise.resolve(net.patch(room.code,{['posts/'+id]:null})).catch(()=>toast(ERR.net))}
+/* 옮기기: 그 기기에서만 (위치는 이 기기에 저장) */
+function wDown(e){const el=e.target.closest('.wcard');if(!el||e.target.closest('button'))return;const r=el.getBoundingClientRect();
+  W.drag={id:el.dataset.id,el,sx:e.clientX,sy:e.clientY,ox:parseFloat(el.style.left)||0,oy:parseFloat(el.style.top)||0,moved:false,pid:e.pointerId};try{el.setPointerCapture(e.pointerId)}catch{}}
+function wMove(e){const d=W.drag;if(!d||e.pointerId!==d.pid)return;const dx=e.clientX-d.sx,dy=e.clientY-d.sy;if(!d.moved&&Math.hypot(dx,dy)<7)return;
+  if(!d.moved){d.moved=true;d.el.classList.add('drag')}e.preventDefault();
+  const bw=$('w-board').clientWidth;d.x=Math.max(0,Math.min(bw-d.el.offsetWidth,d.ox+dx));d.y=Math.max(0,d.oy+dy);d.el.style.left=d.x+'px';d.el.style.top=d.y+'px';
+  const cv=$('w-canvas');cv.style.height=Math.max(parseFloat(cv.style.height)||0,d.y+d.el.offsetHeight+12)+'px'}
+function wUp(e){const d=W.drag;if(!d||e.pointerId!==d.pid)return;W.drag=null;d.el.classList.remove('drag');
+  if(d.moved){W.pos[d.id]={x:d.x,y:d.y};store.set('wallpos.'+room.code,W.pos)}else wZoom(d.id);
+  if(W.pending){W.pending=false;wallDraw()}}
+/* 불러와 올리기 */
+function wSources(){const ok=o=>o&&[2,3,4].includes(o.meter)&&Array.isArray(o.items)&&o.items.length&&o.items.every(e=>e&&(e.k==='n'||e.k==='r')&&e.d>0);
+  const L=[];
+  for(const o of store.get('osti',[]).slice().reverse())if(oOk(o))L.push({src:'리듬 오스티나토',n:o.n,meter:o.meter,items:o.items.map(e=>({k:e.k,d:e.d})),words:o.words||'',mel:false,t:o.t});
+  for(const o of store.get('mel',[]).slice().reverse())if(ok(o)&&o.items.every(e=>e.k!=='n'||PITCH[e.p]))L.push({src:'가락 오스티나토',n:o.n,meter:o.meter,items:o.items.map(e=>e.k==='n'?{k:'n',d:e.d,p:e.p}:{k:'r',d:e.d}),words:o.words||'',mel:true,t:o.t});
+  for(const o of store.get('free',[]).slice().reverse())if(ok(o)){const mel=o.view==='staff'&&o.items.every(e=>e.k!=='n'||PITCH[e.p]);L.push({src:'자유 만들기',n:o.n,meter:o.meter,items:o.items.map(e=>mel&&e.k==='n'?{k:'n',d:e.d,p:e.p}:{k:e.k,d:e.d}),words:o.words||'',mel,inst:o.inst,t:o.t})}
+  return L.slice(0,120)}
+function wPickOpen(){W.pick={list:wSources(),sel:null};$('wp-form').hidden=true;$('wp-list').hidden=false;
+  const L=W.pick.list;$('wp-list').innerHTML=L.length?L.map((o,i)=>`<button class="wpi" data-i="${i}"><span class="wps">${o.src}</span>${postSvg(o,240,-1)}<small>${esc((o.n||'').slice(0,10))} · ${o.meter}/4박자${o.words&&!o.mel?' · '+esc(o.words.slice(0,14)):''}</small></button>`).join(''):'<p class="enone">이 기기에 저장한 작품이 없어요. 11·12번 오스티나토나 18번 자유 만들기에서 💾 저장한 뒤 올려요.</p>';
+  $('wpick').hidden=false}
+function wPickSel(i){const o=W.pick.list[i];if(!o)return;W.pick.sel=o;$('wp-list').hidden=true;$('wp-form').hidden=false;$('wp-prev').innerHTML=postSvg(o,600,-1);
+  const t=store.get('wteam','1모둠');$('wp-team').innerHTML=WTEAM.map(x=>`<button aria-pressed="${x===t}" data-t="${x}">${x}</button>`).join('');$('wp-title').value='';$('wp-err').textContent=''}
+async function wPost(){const o=W.pick&&W.pick.sel;if(!o||!room)return;const tb=document.querySelector('#wp-team [aria-pressed="true"]'),team=tb?tb.dataset.t:'개인',title=$('wp-title').value.trim().slice(0,24);
+  if(!title){$('wp-err').textContent='제목을 써요';$('wp-title').focus();return}store.set('wteam',team);
+  const id=(Date.now().toString(36)+Math.random().toString(36).slice(2,6)),post={at:net.now(),team,title,who:myName,meter:o.meter,mel:o.mel,items:o.items,words:o.words||'',src:o.src};if(o.inst)post.inst=o.inst;
+  $('wp-send').disabled=true;try{await net.patch(room.code,{['posts/'+id]:post});$('wpick').hidden=true;toast('담벼락에 올렸어요 🧱')}catch{$('wp-err').textContent=ERR.net}$('wp-send').disabled=false}
+function wallLeave(){wStop();wZoomClose();$('wpick').hidden=true;hub()}
+
+$('w-new').onclick=wallCreate;$('w-list').addEventListener('click',e=>{const b=e.target.closest('[data-wc]');if(b)wallReopen(b.dataset.wc)});
+$('w-up').onclick=wPickOpen;$('w-out').onclick=wallLeave;$('w-sort').onclick=()=>{W.pos={};if(room)store.set('wallpos.'+room.code,W.pos);wallDraw();toast('이 기기에서 카드를 다시 줄 맞췄어요')};
+$('w-canvas').addEventListener('click',e=>{const pl=e.target.closest('[data-play]');if(pl){wPlay(pl.dataset.play);return}const d=e.target.closest('[data-del]');if(d)wDel(d.dataset.del,d)});
+$('w-canvas').addEventListener('pointerdown',wDown);$('w-canvas').addEventListener('pointermove',wMove);$('w-canvas').addEventListener('pointerup',wUp);$('w-canvas').addEventListener('pointercancel',wUp);
+new ResizeObserver(()=>{if(phase==='wall'&&!W.drag)wallDraw()}).observe($('w-board'));
+$('wz-play').onclick=()=>W.zoom&&wPlay(W.zoom);$('wz-del').onclick=e=>W.zoom&&wDel(W.zoom,e.currentTarget);$('wz-close').onclick=wZoomClose;
+$('wp-list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)wPickSel(+b.dataset.i)});
+$('wp-team').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;for(const x of $('wp-team').children)x.setAttribute('aria-pressed',x===b)});
+$('wp-back').onclick=()=>{$('wp-form').hidden=true;$('wp-list').hidden=false};$('wp-send').onclick=wPost;$('wp-close').onclick=()=>{$('wpick').hidden=true};
+$('back').onclick=()=>{if(phase==='wall'||phase==='wallhome'){wallLeave();return}hub()};$('pw-ok').onclick=pwCheck;$('pw-no').onclick=()=>{$('pw').hidden=true};$('pw-in').addEventListener('keydown',e=>{if(e.key==='Enter')pwCheck()});for(const[id,d]of[['nudge-m',-.02],['nudge-p',.02]])$(id).onclick=()=>{off=Math.max(-.08,Math.min(.5,(off??offNow())+d));store.set('off',off);nudgeShow();$('calTitle').textContent=`이 태블릿의 보정값은 ${Math.round(off*1000)}밀리초예요`;toast(d>0?'늦게 친 것도 맞게 봐요 (+20ms)':'빠르게 친 것도 맞게 봐요 (−20ms)')};$('b-tres').onclick=testTable;$('tres-close').onclick=()=>$('tres').hidden=true;$('tres-csv').onclick=testCSV;$('who-btn').onclick=askName;$('who-ok').onclick=setName;$('who-in').addEventListener('keydown',e=>{if(e.key==='Enter')setName()});$('h-rec').onclick=showRecs;$('rec-close').onclick=()=>{$('recs').hidden=true};$('h-cal').onclick=()=>{unlock();from='hub';calOpen()};$('h-join').onclick=()=>{unlock();from='hub';openJoin()};
 $('keyboard').innerHTML='<rect x="14" y="26" width="932" height="270" rx="18" fill="#E0A500"/><rect x="8" y="4" width="944" height="44" rx="12" fill="#2340D9"/>'+SCALE.map(([t],i)=>`<rect class="wk" x="${18+i*116}" y="40" width="112" height="246" rx="12" fill="#fff" stroke="#121B52" stroke-width="3"/><text x="${74+i*116}" y="264" text-anchor="middle" font-size="32" fill="#121B52" font-family="'Do Hyeon',sans-serif">${t}</text>`).join('')+[0,1,3,4,5].map(i=>`<rect x="${98+i*116}" y="40" width="66" height="142" rx="8" fill="#121B52"/>`).join('');seg('s-max',[2,3,4,5].map(x=>[x,x+'명']),'max');
 $('keys').innerHTML=['1','2','3','4','5','지움','6','7','8','9','0','뒤로'].map((k,i)=>`<button id="key-${i}">${k}</button>`).join('');
 $('keys').onclick=e=>{const b=e.target.closest('button');if(b)key(b.textContent)};
@@ -3195,7 +3357,7 @@ seg('x-tname',TNAME,'tname');$('b-xroom').onclick=xSetOpen;$('b-xrep').onclick=x
 $('x-start').onclick=()=>{if(room&&room.slot===0)net.patch(room.code,{status:'play',startAt:Math.round(net.now())})};$('x-rep').onclick=xRepOpen;$('x-close').onclick=()=>{const b=$('x-close');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 닫을까요?';setTimeout(()=>{delete b.dataset.sure;b.textContent='방 닫기'},3000);return}delete b.dataset.sure;b.textContent='방 닫기';if(room&&room.data)xSave(room.data);home()};
 $('xrep-close').onclick=()=>{$('xrep').hidden=true};$('xrep-csv').onclick=xRepCSV;$('xrep-get').onclick=xImport;$('xrep-body').addEventListener('click',e=>{const t=e.target.closest('tr[data-n]');if(t){xPick=xPick===t.dataset.n?null:t.dataset.n;xRepDraw()}});
 $('xrep-clear').onclick=()=>{const b=$('xrep-clear');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 지울까요?';setTimeout(()=>{delete b.dataset.sure;b.textContent='모두 지우기'},3000);return}delete b.dataset.sure;b.textContent='모두 지우기';store.set('exams',[]);xRepDraw();toast('리포트 결과를 지웠어요')};
-$('b-start').onclick=startBattle;$('b-rematch').onclick=startBattle;$('quit').onclick=()=>COMPACT[act]||act==='ens'?hub():home();
+$('b-start').onclick=startBattle;$('b-rematch').onclick=startBattle;$('quit').onclick=()=>COMPACT[act]||act==='ens'||act==='wall'?hub():home();
 $('epal').addEventListener('click',e=>{const t=e.target.closest('.etile');if(t&&phase==='ens')ensPick(+t.dataset.i)});$('e-play').onclick=()=>{if(phase==='ens')ensPlay()};$('c-load').onclick=()=>olistOpen('o');$('e-list').onclick=()=>olistOpen('e');$('ol-close').onclick=()=>{$('olist').hidden=true};$('ol-list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)olistAct(b.dataset.a,b.dataset.s,+b.dataset.i,b)});
 $('e-clear').onclick=()=>{if(phase!=='ens')return;ensStop();ens.parts=[];ensTiles();ensStatus();draw()};
 seg('e-bpm',BPM,'bpm',()=>{if(ens&&ens.play){ensStop();toast('빠르기를 바꿨어요. 다시 재생해요')}});seg('e-tick',[['on','박 소리 켜기'],['off','박 소리 끄기']],'etick',()=>{if(ens&&ens.play)ens.play.tick=opt.etick!=='off'});
