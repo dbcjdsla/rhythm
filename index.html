@@ -82,6 +82,14 @@ h1,h2,p{margin:0}
     <div class="wzb"><button class="big" id="wp-send">🧱 담벼락에 올리기</button><button class="big alt" id="wp-back">다른 작품 고르기</button></div></div>
   <button class="big alt" id="wp-close">닫기</button>
 </div></div>
+<div class="over" id="fsa" hidden><div class="card" style="width:min(100%,540px)">
+  <h2>⛶ 꽉 찬 화면으로 쓰기</h2>
+  <p>브라우저의 전체 화면은 켤 때마다 '전체 화면을 종료하려면…' 안내가 잠깐 떠요(브라우저가 띄우는 것이라 앱에서 막을 수 없어요). <b>홈 화면 앱</b>으로 열면 안내 없이 처음부터 꽉 찬 화면이에요.</p>
+  <button class="big" id="fsa-inst" hidden>📲 홈 화면 앱으로 설치하기</button>
+  <ol style="text-align:left;line-height:1.6;margin:10px 0 6px 1.2em;font-size:17px"><li>크롬 오른쪽 위 <b>⋮</b> → <b>'홈 화면에 추가'</b>(또는 '앱 설치')</li><li>홈 화면에 생긴 <b>'리듬 놀이터'</b> 아이콘으로 열어요.</li></ol>
+  <p style="font-size:14px;opacity:.8">예전에 만든 아이콘은 지우고 다시 추가해야 꽉 찬 화면이 돼요. 앱으로 연 기록은 브라우저와 따로 저장돼요.</p>
+  <div class="two"><button class="big alt" id="fsa-no">닫기</button><button class="big alt" id="fsa-now">지금은 브라우저 전체 화면</button></div>
+</div></div>
 <div class="over" id="fsh" hidden><div class="card" style="width:min(100%,520px)">
   <h2>⛶ 아이폰·아이패드 전체 화면</h2>
   <p>아이폰과 아이패드는 이 단추로 전체 화면을 켤 수 없어요. 대신 홈 화면에 앱처럼 넣으면 주소창 없이 꽉 찬 화면으로 열려요.</p>
@@ -212,7 +220,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #hub[data-view=act] .hubt,#hub[data-view=game] .hubt{display:none}
 #hub[data-view=act] .hubg,#hub[data-view=game] .hubg{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0}
 #hub[data-view=act] .col.c0,#hub[data-view=act] .col.c1,#hub[data-view=act] .col.c2,#hub[data-view=act] .col.c3{flex:1 1 0;min-height:0;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr)}
-#hub[data-view=act] .col .act{min-height:0;padding-block:2px}#hub[data-view=act] .col .act span{font-size:min(16px,3.9vw);line-height:1.05}#hub[data-view=act] .col .act i{font-size:min(22px,5.4vw)}#hub[data-view=act] .col h3{margin:0;font-size:15px;line-height:1.1}#hub[data-view=act] .col{padding:6px 8px!important;gap:5px!important;margin:0!important}#hub[data-view=act],#hub[data-view=game]{padding-block:10px 8px}#hub[data-view=act] .hubg{gap:6px}#hub[data-view=act] .col .act{padding-inline:4px}#hub[data-view=act] .col .act span{font-size:min(15px,3.8vw)!important;line-height:1.02}
+#hub[data-view=act] .col .act{min-height:0;padding-block:2px}#hub[data-view=act] .col .act span{font-size:min(16px,3.9vw);line-height:1.05}#hub[data-view=act] .col .act i{font-size:min(22px,5.4vw)}#hub[data-view=act] .col h3{margin:0;font-size:15px;line-height:1.1}#hub[data-view=act] .col{padding:6px 8px!important;gap:5px!important;margin:0!important}#hub[data-view=act],#hub[data-view=game]{padding-block:10px 8px}#hub[data-view=act] .hubg{gap:6px}#hub[data-view=act] .col .act{padding-inline:4px}#hub[data-view=act] .col .act span{font-size:min(15px,3.8vw)!important;line-height:1.02;text-align:center}#hub[data-view=act] .col .act{column-gap:8px}
 #hub[data-view=game] .c5{flex:1 1 auto;min-height:0;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr)}
 #hub[data-view=game] .c5 .act{min-height:0;gap:4px;padding-block:4px}#hub[data-view=game] .c5 .act svg{width:auto;max-width:80%;height:auto;max-height:46%;min-height:0}#hub[data-view=game] .c5 .act span{font-size:min(22px,5.2vw)}}
 /* 2026-12-13 선생님: 스크롤을 없애더라도 위 파란 칸(악보)은 겹치지 않게 넉넉히. 대신 아래를 작게 */
@@ -2812,7 +2820,8 @@ function compAdd(i,at,p){
   if(e.ts){if(c.kind==='f')return;c.meter=e.ts;compSave();compStatus();draw();return}
   const m=c.meter||4;if(compTotal()+e.d>mb()*m+1e-9){setCue(comp.kind==='o'||comp.kind==='l'?`${oW()}가 꽉 찼어요 (위 '마디' 칸을 눌러 바꿀 수 있어요)`:comp.kind==='f'||pK()?`${mb()}마디가 꽉 찼어요. 위 '마디' 칸을 눌러 마디 수를 늘리거나, 지우고 놓아요`:`${MAXBARS}마디까지 만들 수 있어요`);return}
   const it={k:e.k,d:e.d,p:c.kind==='l'?lClamp(p??c.lastP):p??c.lastP};if(at==null||at>c.items.length)at=c.items.length;
-  if(c.kind==='f'){const t=c.items.slice();t.splice(at,0,it);if(xCount(t,m)>xCount(c.items,m)){const before=eqSum(c.items.slice(0,at)),rem=m-before%m;
+  if(c.kind==='f'||c.meter){const t=c.items.slice();t.splice(at,0,it);if(xCount(t,m)>xCount(c.items,m)){ // 2026-12-13 선생님: 마디의 박을 넘는 음표는 아예 들어가지 않게(11~18번 모두)
+const before=eqSum(c.items.slice(0,at)),rem=m-before%m;
     const msg=before%m+it.d>m+1e-9?`이 마디에는 ${beatWord(rem)}만 남았어요. 더 짧은 음표나 쉼표를 놓아요`:'여기에 넣으면 뒤의 음표가 마디 줄을 넘어가요. 맨 끝에 놓거나 뒤를 먼저 지워요';setCue(msg);toast(msg);return}}c.items.splice(at,0,it);c.sel=at;c.lastP=it.p;
   compSave();compPreview(it);compStatus();draw();
 }
@@ -2983,7 +2992,14 @@ function pwCheck(){const v=$('pw-in').value.trim();if(pwFor==='tea'&&v===XPW){$(
 let pwOk=false;
 function openAct(a){if(GAMES.includes(a)&&!gOk){if(phase!=='hub')hub('top');pwNext=a;pwAsk('game');return}setAct(a);go(a);phase='home';if(a==='ens'){ensOpen();return}if(a==='wall'){if(!wOk){hub();return}wOk=false;wallHome();return}if(COMPACT[a]){compOpen(COMPACT[a]);return}home();hint()}
 let hubView='top';
-function hub(v){if(typeof v==='string')hubView=v;tSolo=false;$('hub').dataset.view=hubView;$('h-home').hidden=hubView==='top';if(ens&&ens.play)ensStop();if(comp&&comp.play&&phase==='comp')compPlay();home();phase='hub';paintName();go('all');$('title').textContent='리듬 놀이터';$('back').hidden=true;$('h-cal').classList.toggle('done',off!==null);markNext();$('hub').hidden=false;$('app').classList.add('hubon')}
+function actFit(){ // 2026-12-13 폰 세로: 두 줄로 꺾이는 활동 이름은 가운데 띄어쓰기에서 나눠 숫자와 함께 가운데 정렬
+  for(const s of document.querySelectorAll('#hub .act>span')){let an=s.querySelector('.an');
+    if(!an){const tn=s.firstChild;if(!tn||tn.nodeType!==3)continue;an=document.createElement('span');an.className='an';an.dataset.t=tn.textContent.trim();tn.replaceWith(an);an.textContent=an.dataset.t}
+    const t=an.dataset.t;an.textContent=t;an.style.whiteSpace='';if(!s.offsetParent||an.getClientRects().length<2)continue;
+    const sp=[...t].map((c,i)=>c===' '?i:-1).filter(i=>i>0);if(!sp.length)continue;const mid=t.length/2,i=sp.reduce((a,b)=>Math.abs(b-mid)<Math.abs(a-mid)?b:a);
+    an.replaceChildren(t.slice(0,i),document.createElement('br'),t.slice(i+1));an.style.whiteSpace='nowrap'}}
+addEventListener('resize',()=>{if(!$('hub').hidden)requestAnimationFrame(actFit)});
+function hub(v){requestAnimationFrame(actFit);if(typeof v==='string')hubView=v;tSolo=false;$('hub').dataset.view=hubView;$('h-home').hidden=hubView==='top';if(ens&&ens.play)ensStop();if(comp&&comp.play&&phase==='comp')compPlay();home();phase='hub';paintName();go('all');$('title').textContent='리듬 놀이터';$('back').hidden=true;$('h-cal').classList.toggle('done',off!==null);markNext();$('hub').hidden=false;$('app').classList.add('hubon')}
 let from='home';const goBack=()=>from==='hub'?hub():home();
 
 /* ---------- 박 맞추기 (처음 한 번, 태블릿 보정) ---------- */
@@ -3226,11 +3242,16 @@ $('hub').classList.toggle('has3',!!document.querySelector('#hub .c3'));
 function markNext(){document.querySelectorAll('#hub .next').forEach(b=>b.classList.remove('next'))}
 $('hub').addEventListener('click',e=>{const t=e.target.closest('[data-top]');if(t){unlock();const v=t.dataset.top;if(v==='free'||v==='test'){hubView='top';openAct(v)}else if(v==='wall'){hubView='top';from='hub';openJoin('wall')}else if(v==='game'&&!gOk){pwNext=null;pwAsk('game')}else hub(v);return}const b=e.target.closest('[data-act]');if(b){unlock();openAct(b.dataset.act)}});$('h-home').onclick=()=>hub('top');
 /* 전체 화면: 브라우저 주소창과 claude.ai 머리줄을 가려 앱처럼 쓴다. 한 번 켜면 기억해 두었다가 다음에 열 때 첫 터치에서 다시 켠다 */
-{const D=document,el=D.documentElement,fsOn=()=>!!(D.fullscreenElement||D.webkitFullscreenElement),can=!!(D.fullscreenEnabled||D.webkitFullscreenEnabled)&&!!(el.requestFullscreen||el.webkitRequestFullscreen);
+{const D=document,el=D.documentElement,APPM=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches||navigator.standalone,fsOn=()=>!!(D.fullscreenElement||D.webkitFullscreenElement),can=!!(D.fullscreenEnabled||D.webkitFullscreenEnabled)&&!!(el.requestFullscreen||el.webkitRequestFullscreen);
  const go=()=>{try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{opt.fs=false;store.set('opt',opt)})}catch{}};
  const lab=()=>{$('h-full').innerHTML=fsOn()?'<i>↙</i><span>작게 보기</span>':'<i>⛶</i><span>전체 화면</span>'};
- if(can){$('h-full').hidden=false;lab();
-  $('h-full').onclick=()=>{if(fsOn()){opt.fs=false;store.set('opt',opt);(D.exitFullscreen||D.webkitExitFullscreen).call(D)}else{opt.fs=true;store.set('opt',opt);go()}};
+ let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if($('fsa-inst'))$('fsa-inst').hidden=false});
+ if(APPM){$('h-full').hidden=true} // 홈 화면 앱(꽉 찬 화면)으로 열림: 브라우저 안내 문구가 뜨는 전체 화면 요청을 하지 않는다
+ else if(can){$('h-full').hidden=false;lab();
+  // 2026-12-13 선생님: '전체 화면을 종료하려면…' 안내가 자꾸 떠서 가림 → 브라우저 전체 화면은 그 안내를 막을 수 없어, 홈 화면 앱(안내 없음)을 먼저 권한다
+  $('h-full').onclick=()=>{if(fsOn()){opt.fs=false;store.set('opt',opt);(D.exitFullscreen||D.webkitExitFullscreen).call(D)}else{$('fsa').hidden=false;$('fsa-inst').hidden=!bip}};
+  $('fsa-inst').onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch{}bip=null;$('fsa').hidden=true};
+  $('fsa-now').onclick=()=>{$('fsa').hidden=true;opt.fs=true;store.set('opt',opt);go()};$('fsa-no').onclick=()=>{$('fsa').hidden=true};
   D.addEventListener('fullscreenchange',lab);D.addEventListener('webkitfullscreenchange',lab);
   let tried=false;D.addEventListener('pointerup',e=>{if(tried||!opt.fs||fsOn()||e.target.closest&&e.target.closest('#h-full'))return;tried=true;go()},true)}
  else{ // 2026-12-13 아이폰·아이패드: 전체 화면 기능이 없어 '홈 화면에 추가' 방법을 알려 준다(홈 화면 아이콘으로 열면 주소창 없이 열림)
@@ -3428,7 +3449,7 @@ addEventListener('pagehide',leaveRoom);
 const route=()=>{const h=location.hash.slice(1);if(ACT[h]){if(h!==act||phase==='hub')openAct(h)}else if(phase!=='hub')hub()};
 setAct('play');hint();phase='start';if(ACT[location.hash.slice(1)])openAct(location.hash.slice(1));else hub();paintName();if(!myName)askName();guard();
 requestAnimationFrame(frame);
-if(/selftest/.test(location.search))window.__t={get room(){return room},get phase(){return phase},get myName(){return myName},set myName(v){myName=v},net,store,go,BSTAGE,get wr(){return wr},wrScribe,WSTAGE,get mole(){return mole},moleHit,MSTAGE,get spot(){return spot},spotTap,spotMake,PSTAGE,get simon(){return simon},SSTAGE,simonEv,get tet(){return tet},tetMove,tetDrop,tetTo,get rope(){return rope},get keep(){return keep},get echo(){return echo},get view(){return view},get comp(){return comp},get TEST(){return TEST},testBuild,sPick,sBuild,lPool,lLoad,lKey,get ens(){return ens},ensPool,ensPick,compCheck,oWords,oSet,eqProblem,sayProblem,sayList,sayJudge,sayText,dictProblem,dictList,barProblem,barList,barJudge,eqExample,eqSum,get eq(){return view.eq},get eqRun(){return eqRun},EQP,get off(){return off},get hold(){return hold},get cal(){return cal},beatPlan,SONGS,get song(){return song1},makeRhythm,seeded,get cur(){return cur},get phase(){return phase},heardAt,audioAt,get lat(){return latency()},get ac(){return ac}};
+if(/selftest/.test(location.search))window.__t={get comp(){return comp},get room(){return room},get phase(){return phase},get myName(){return myName},set myName(v){myName=v},net,store,go,BSTAGE,get wr(){return wr},wrScribe,WSTAGE,get mole(){return mole},moleHit,MSTAGE,get spot(){return spot},spotTap,spotMake,PSTAGE,get simon(){return simon},SSTAGE,simonEv,get tet(){return tet},tetMove,tetDrop,tetTo,get rope(){return rope},get keep(){return keep},get echo(){return echo},get view(){return view},get comp(){return comp},get TEST(){return TEST},testBuild,sPick,sBuild,lPool,lLoad,lKey,get ens(){return ens},ensPool,ensPick,compCheck,oWords,oSet,eqProblem,sayProblem,sayList,sayJudge,sayText,dictProblem,dictList,barProblem,barList,barJudge,eqExample,eqSum,get eq(){return view.eq},get eqRun(){return eqRun},EQP,get off(){return off},get hold(){return hold},get cal(){return cal},beatPlan,SONGS,get song(){return song1},makeRhythm,seeded,get cur(){return cur},get phase(){return phase},heardAt,audioAt,get lat(){return latency()},get ac(){return ac}};
 }
 </script>
 </body>
