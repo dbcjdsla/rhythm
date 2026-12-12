@@ -5,6 +5,7 @@
 <title>리듬 놀이터</title>
 <meta name="claude:search" content="초등 음악 시간에 쓰는 리듬 학습 게임 모음. 활동 고르기 화면에서 느끼기, 알기, 연주하기, 만들기 네 단계의 열한 가지 활동 가운데 하나를 고른다. 노래에 맞춰 고른 박이나 노래의 리듬을 골라 치고, 노래방처럼 색이 차오르는 악보를 보며 리듬스틱, 작은북, 리코더, 건반으로 따라 치거나 악보만 읽고 친다. 자유 만들기에서는 악보를 만들어 리듬막대, 작은북, 트라이앵글, 피아노, 실로폰 같은 악기로 듣고 mp3로 내려받는다. 혼자 또는 2~5인 방에서 한다. 파란 무대와 노란 책상으로 된 태블릿용 화면.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="리듬 놀이터"><meta name="theme-color" content="#1B2A9E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&text=%EC%B2%AD%EC%8C%A4%EC%9D%98%EB%A6%AC%EB%93%AC%EB%86%80%EC%9D%B4%ED%84%B0&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Music&text=%F0%9D%84%9E&display=block">
@@ -65,6 +66,13 @@ h1,h2,p{margin:0}
   <div id="sh-qr" class="shqr" role="img" aria-label="리듬 놀이터 QR코드"></div>
   <p class="shurl" id="sh-url"></p>
   <div class="two"><button class="big alt" id="sh-copy">주소 복사</button><button class="big" id="sh-close">닫기</button></div>
+</div></div>
+<div class="over" id="fsh" hidden><div class="card" style="width:min(100%,520px)">
+  <h2>⛶ 아이폰·아이패드 전체 화면</h2>
+  <p>아이폰과 아이패드는 이 단추로 전체 화면을 켤 수 없어요. 대신 홈 화면에 앱처럼 넣으면 주소창 없이 꽉 찬 화면으로 열려요.</p>
+  <ol style="text-align:left;line-height:1.6;margin:10px 0 6px 1.2em;font-size:18px"><li>사파리 아래(아이패드는 위)의 공유 단추 <b>□↑</b>를 눌러요.</li><li><b>'홈 화면에 추가'</b>를 눌러요.</li><li>홈 화면에 생긴 <b>'리듬 놀이터'</b> 아이콘으로 열어요.</li></ol>
+  <p style="font-size:14px;opacity:.8">홈 화면 아이콘으로 연 앱은 기록이 사파리와 따로 저장돼요. 처음부터 아이콘으로만 열어 쓰세요.</p>
+  <button class="big" id="fsh-ok">알겠어요</button>
 </div></div>
 <div class="over" id="pw" hidden><div class="card">
   <h2 id="pw-h">📝 리듬 수행평가</h2><p id="pw-p">선생님이 알려 준 비밀번호를 써요.</p>
@@ -157,6 +165,15 @@ h1,h2,p{margin:0}
 @media(max-width:700px){.hubt h2.brand{padding:16px 4px 14px}}
 #hub[data-view=game] .c5,#hub .hubtop{grid-auto-rows:minmax(min-content,1fr)}.tcard{min-height:clamp(110px,19vh,150px)} /* 2026-12-12 낮은 화면(태블릿)에서 카드가 겹치지 않게: 줄이 카드보다 작아지지 않고, 넘치면 화면이 스크롤된다 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* 2026-12-13 휴대폰 처음 화면: 스크롤 없이 한 화면에(삼성 '글자 크기'로 화면이 확대돼도) — 카드가 남은 높이를 나눠 쓰고 글자·그림이 높이에 맞춰 줄어든다 */
+@media(max-width:700px){.app.hubon .top{padding-block:4px}.app.hubon .top .mini{min-height:36px}
+#hub[data-view=top]{padding-block:6px 8px}#hub[data-view=top] .hubg{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+#hub[data-view=top] .hubt{margin-bottom:clamp(4px,1.5vh,14px)}#hub[data-view=top] .hubt h2.brand{padding-block:clamp(6px,2vh,16px)}
+#hub[data-view=top] .hubtop{flex:1 1 auto;min-height:0;grid-auto-rows:minmax(0,1fr);gap:clamp(6px,1.4vh,12px);padding:2px}
+#hub[data-view=top] .tcard{min-height:0;padding:6px 8px;gap:clamp(2px,.8vh,8px);border-radius:clamp(16px,3vh,28px);overflow:hidden}
+#hub[data-view=top] .tcard i{font-size:clamp(24px,5.5vh,46px)}#hub[data-view=top] .tcard b{font-size:clamp(18px,3.4vh,28px);text-align:center}#hub[data-view=top] .tcard small{font-size:clamp(11px,1.7vh,14px);text-align:center;line-height:1.2}
+#hub[data-view=top]>.hubb{margin-top:clamp(6px,1.4vh,14px)}#hub[data-view=top] .hubb .mini.hb{min-height:clamp(44px,7vh,56px)}}
+@media(max-width:700px) and (max-height:640px){#hub[data-view=top] .tcard small{display:none}}
 /* 2026-12-12 만들기·연주기 화면: 아래 노란 칸이 내용만큼 자라고 위 악보 칸이 남는 높이를 쓴다(태블릿에서 노란 칸을 스크롤하지 않게) */
 @media(min-width:701px) and (min-height:561px){.app.fitb{grid-template-rows:auto minmax(150px,1fr) auto auto!important}.app.fitb #p-comp,.app.fitb #p-ens{position:relative;inset:auto;overflow:visible;align-content:start;padding-block:8px 10px}} /* 안드로이드 글자 자동 확대 막기 */
 </style>
@@ -2748,10 +2765,14 @@ function compFrame(){
 function drawComp(W,H){
   const c=comp,m=c.meter||4,chk=compCheck(),total=compTotal(),staff=c.kind==='m'||c.kind==='l'||c.kind==='s'||fStaff(),box=!staff&&(c.kind==='f'?opt.fview==='box':opt.view==='box'||c.kind==='o');
   const bars=c.kind==='f'?(+opt.fbars||2):pK()?pB():c.kind==='s'?8:c.kind==='o'||c.kind==='l'?oB():Math.min(MAXBARS,Math.max(1,Math.ceil(total/m-1e-9)+(total%m<1e-9&&total<MAXBARS*m?1:0)));
-  const narrow=W<600,per=c.kind==='s'?Math.max(2,Math.floor((narrow?8:16)/m/2)*2):Math.max(1,Math.floor((narrow?4:8)/m)),lines=Math.ceil(bars/per),BL=per*m,lh=H/Math.max(lines,2),off=(H-lines*lh)/2,
-    wide=Math.min(W-20,1140),left=(W-wide)/2;
+  const narrow=W<600,lb=c.kind==='f'?opt.flab:c.kind==='l'||c.kind==='s'?opt.llab:'none',lab=!!lb&&lb!=='none'&&(lb!=='word'||oWords().some(Boolean)),wide=Math.min(W-20,1140),left=(W-wide)/2;
+  let per=c.kind==='s'?Math.max(2,Math.floor((narrow?8:16)/m/2)*2):Math.max(1,Math.floor((narrow?4:8)/m));
+  if(c.kind!=='s'){ // 2026-12-13 세로 폰처럼 낮은 칸에 줄이 많으면 한 줄에 마디를 더 넣어 줄 수를 줄인다(아래 글자가 다음 줄과 겹치지 않게)
+    const minLH=staff?(lab?84:60):box?(lab?72:56):48;
+    while(Math.ceil(bars/per)>1&&H/Math.ceil(bars/per)<minLH&&(wide-60)/(per*2*m)>=22)per*=2}
+  const lines=Math.ceil(bars/per),BL=per*m,lh=H/Math.max(lines,2),off=(H-lines*lh)/2;
   let sp=0,s,x0,bw,yM,top,bh;
-  if(staff){sp=Math.max(6,Math.min(lh*.085,16));s=sp;x0=left+sp*7.4;bw=(left+wide-sp-x0)/BL;yM=j=>off+j*lh+lh*.52}
+  if(staff){sp=lab?Math.max(4,Math.min(lh/9,lh*.085,16)):Math.max(6,Math.min(lh*.085,16));s=sp;x0=left+Math.max(sp,6)*7.4;bw=(left+wide-sp-x0)/BL;yM=j=>off+j*lh+lh*(lab?.44:.52)}
   else if(box){const wh=c.kind==='o'||c.kind==='f'&&(opt.flab==='say'||opt.flab==='word')?Math.max(22,Math.min(36,lh*.2)):0;x0=left+Math.min(lh*.3,44);bw=(left+wide-x0)/BL;bh=Math.min(lh*.74-wh,bw*1.5,150);s=Math.min(bh*.19,bw*.21,26);top=j=>off+j*lh+(lh-bh-wh)/2;yM=j=>top(j)+bh*.42;geoW=wh}
   else{s=Math.max(7,Math.min(lh*.15,24));x0=left+s*3.4;bw=(left+wide-s-x0)/BL;yM=j=>off+j*lh+lh*.6}
   if(!box)bw=Math.min(bw,(left+wide-x0)/BL);
@@ -2781,9 +2802,9 @@ function drawComp(W,H){
     if(box&&e.k==='n')h+=`<rect x="${X(at)+8}" y="${top(j)+bh-13}" width="${e.d*bw-16}" height="6" rx="3" fill="${col}"/>`;
     h+=`<rect class="ck" data-k="${k}" x="${X(at)}" y="${band[0]}" width="${Math.max(24,e.d*bw)}" height="${band[1]}" fill="transparent"/>`;
     if(c.kind==='f'&&opt.flab==='say'&&box){const fz=Math.min(geoW*.78,22),cl=k===c.idx?'#FFD326':'#fff';for(const[o,ch]of sylParts(e))h+=`<text x="${X(at)+o*bw}" y="${top(j)+bh+fz*1.15}" text-anchor="middle" font-size="${fz}" fill="${cl}">${esc(ch)}</text>`}
-    else if(c.kind==='f'&&opt.flab!=='none'){const wd=opt.flab==='say'?sylOf(e):opt.flab==='word'?(e.k==='n'?oWords()[c.items.slice(0,k).filter(x=>x.k==='n').length]||'':''):staff&&e.k==='n'?PITCH[e.p][0].replace('높은 ',''):'';if(wd){const fz=staff?Math.max(12,Math.min(sp*2.3,22)):box?Math.min(geoW*.78,22):Math.max(12,Math.min(s*.9,20)),tx=staff?X(at)+bw*.12+s*.66:box?X(at)+Math.min(e.d,1)*bw/2:X(at)+bw*.12+s*.66,ty=staff?yM(j)+sp*5.8:box?top(j)+bh+fz*1.15:yM(j)+s*2.4,cl=k===c.idx?'#FFD326':'#fff';h+=`<text x="${tx}" y="${ty}" text-anchor="middle" font-size="${fz}" fill="${cl}">${esc(wd)}</text>`;if(opt.flab==='solf'&&staff&&e.p>0)h+=`<circle cx="${tx}" cy="${ty-fz*1.05}" r="${Math.max(2,fz*.12)}" fill="${cl}"/>`}}
+    else if(c.kind==='f'&&opt.flab!=='none'){const wd=opt.flab==='say'?sylOf(e):opt.flab==='word'?(e.k==='n'?oWords()[c.items.slice(0,k).filter(x=>x.k==='n').length]||'':''):staff&&e.k==='n'?PITCH[e.p][0].replace('높은 ',''):'';if(wd){const fz=staff?Math.max(11,Math.min(sp*2.1,22)):box?Math.min(geoW*.78,22):Math.max(12,Math.min(s*.9,20)),tx=staff?X(at)+bw*.12+s*.66:box?X(at)+Math.min(e.d,1)*bw/2:X(at)+bw*.12+s*.66,ty=staff?yM(j)+sp*5.2:box?top(j)+bh+fz*1.15:yM(j)+s*2.4,cl=k===c.idx?'#FFD326':'#fff';h+=`<text x="${tx}" y="${ty}" text-anchor="middle" font-size="${fz}" fill="${cl}">${esc(wd)}</text>`;if(opt.flab==='solf'&&staff&&e.p>0)h+=`<circle cx="${tx}" cy="${ty-fz*1.05}" r="${Math.max(2,fz*.12)}" fill="${cl}"/>`}}
     if(c.kind==='s'&&e.si===0)h+=`<text x="${X(at)+4}" y="${yM(j)-sp*3.6}" font-size="${Math.max(12,sp*1.9)}" fill="#FFD326">${e.sl==='a'?'가':'나'}</text>`;
-    if(c.kind==='l'||c.kind==='s'){const ni=c.items.slice(0,k+1).filter(x=>x.k==='n').length-1,wd=opt.llab==='say'?sylOf(e):opt.llab==='solf'?(e.k==='n'?PITCH[e.p][0].replace('높은 ',''):''):e.k==='n'?oWords()[ni]||'':'';if(wd){const fz=Math.max(12,Math.min(sp*2.3,22)),tx=X(at)+bw*.12+s*.66,ty=yM(j)+sp*5.8,cl=k===c.idx?'#FFD326':'#fff';h+=`<text x="${tx}" y="${ty}" text-anchor="middle" font-size="${fz}" fill="${cl}">${esc(wd)}</text>`;if(opt.llab==='solf'&&e.k==='n'&&e.p>0)h+=`<circle cx="${tx}" cy="${ty-fz*1.05}" r="${Math.max(2,fz*.12)}" fill="${cl}"/>`}}
+    if(c.kind==='l'||c.kind==='s'){const ni=c.items.slice(0,k+1).filter(x=>x.k==='n').length-1,wd=opt.llab==='say'?sylOf(e):opt.llab==='solf'?(e.k==='n'?PITCH[e.p][0].replace('높은 ',''):''):e.k==='n'?oWords()[ni]||'':'';if(wd){const fz=Math.max(11,Math.min(sp*2.1,22)),tx=X(at)+bw*.12+s*.66,ty=yM(j)+sp*5.2,cl=k===c.idx?'#FFD326':'#fff';h+=`<text x="${tx}" y="${ty}" text-anchor="middle" font-size="${fz}" fill="${cl}">${esc(wd)}</text>`;if(opt.llab==='solf'&&e.k==='n'&&e.p>0)h+=`<circle cx="${tx}" cy="${ty-fz*1.05}" r="${Math.max(2,fz*.12)}" fill="${cl}"/>`}}
     if(c.kind==='o'&&opt.olab==='say'){const cl=k===c.idx?'#FFD326':'#fff';for(const[o,ch]of sylParts(e)){const fz=Math.min(geoW*.78,Math.max(12,Math.min(e.d,1)*bw*.42/Math.max(1,ch.length*.75)));h+=`<text x="${X(at)+o*bw}" y="${top(j)+bh+fz*1.25}" text-anchor="middle" font-size="${fz}" fill="${cl}">${esc(ch)}</text>`}}
     else if(c.kind==='o'){const ni=c.items.slice(0,k+1).filter(x=>x.k==='n').length-1,wd=opt.olab==='say'?sylOf(e):e.k==='n'?oWords()[ni]||'':'',fz=Math.min(geoW*.78,Math.max(12,Math.min(e.d,1)*bw*.42/Math.max(1,wd.length*.75)));
       if(wd)h+=`<text x="${X(at)+Math.min(e.d,1)*bw/2}" y="${top(j)+bh+fz*1.25}" text-anchor="middle" font-size="${fz}" fill="${k===c.idx?'#FFD326':'#fff'}">${esc(wd)}</text>`}
@@ -2857,6 +2878,7 @@ function appBack(){ // 앞 화면으로 갔으면 true
   if(!$('tres').hidden){$('tres').hidden=true;return true}
   if(!$('xrep').hidden){$('xrep').hidden=true;return true}
   if(!$('xset').hidden){$('xset').hidden=true;return true}
+  if(!$('fsh').hidden){$('fsh').hidden=true;return true}
   if(!$('teao').hidden){$('teao').hidden=true;return true}
   if(!$('pw').hidden){$('pw').hidden=true;return true}
   if(!$('who').hidden){if(myName)$('who').hidden=true;return true}
@@ -3128,7 +3150,12 @@ $('hub').addEventListener('click',e=>{const t=e.target.closest('[data-top]');if(
  if(can){$('h-full').hidden=false;lab();
   $('h-full').onclick=()=>{if(fsOn()){opt.fs=false;store.set('opt',opt);(D.exitFullscreen||D.webkitExitFullscreen).call(D)}else{opt.fs=true;store.set('opt',opt);go()}};
   D.addEventListener('fullscreenchange',lab);D.addEventListener('webkitfullscreenchange',lab);
-  let tried=false;D.addEventListener('pointerup',e=>{if(tried||!opt.fs||fsOn()||e.target.closest&&e.target.closest('#h-full'))return;tried=true;go()},true)}}
+  let tried=false;D.addEventListener('pointerup',e=>{if(tried||!opt.fs||fsOn()||e.target.closest&&e.target.closest('#h-full'))return;tried=true;go()},true)}
+ else{ // 2026-12-13 아이폰·아이패드: 전체 화면 기능이 없어 '홈 화면에 추가' 방법을 알려 준다(홈 화면 아이콘으로 열면 주소창 없이 열림)
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,alone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  if(ios&&!alone){$('h-full').hidden=false;lab();$('h-full').onclick=()=>{$('fsh').hidden=false}}}
+ $('fsh-ok').onclick=()=>{$('fsh').hidden=true}}
+if(HOSTED){for(const[r,h,z]of[['apple-touch-icon','icon-180.png'],['icon','icon-192.png'],['manifest','manifest.webmanifest']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}} // 홈 화면 아이콘·앱 모양(학교용 주소에서만)
 {const URL0=SCHOOL_URL||(HOSTED?location.origin+location.pathname:'https://claude.ai/artifact/Jq5F2Thr6x5vpDwAstkHvZ');
  const add=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.append(e)});
  const qrLoad=()=>window.qrcode?Promise.resolve():add('qrcode.js').catch(()=>add('https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js'));
