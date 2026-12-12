@@ -156,7 +156,9 @@ h1,h2,p{margin:0}
 .hubt{justify-content:center}.hubb{justify-content:center}.hub>.hubb{flex:none;margin:14px 0 0}
 @media(max-width:700px){.hubt h2.brand{padding:16px 4px 14px}}
 #hub[data-view=game] .c5,#hub .hubtop{grid-auto-rows:minmax(min-content,1fr)}.tcard{min-height:clamp(110px,19vh,150px)} /* 2026-12-12 낮은 화면(태블릿)에서 카드가 겹치지 않게: 줄이 카드보다 작아지지 않고, 넘치면 화면이 스크롤된다 */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* 안드로이드 글자 자동 확대 막기 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* 2026-12-12 만들기·연주기 화면: 아래 노란 칸이 내용만큼 자라고 위 악보 칸이 남는 높이를 쓴다(태블릿에서 노란 칸을 스크롤하지 않게) */
+@media(min-width:701px) and (min-height:561px){.app.fitb{grid-template-rows:auto minmax(150px,1fr) auto auto!important}.app.fitb #p-comp,.app.fitb #p-ens{position:relative;inset:auto;overflow:visible;align-content:start;padding-block:8px 10px}} /* 안드로이드 글자 자동 확대 막기 */
 </style>
 <section class="hub" id="hub" aria-label="활동 고르기" hidden><div class="hubg" id="hubg">
   <div class="hubt"><h2 class="brand" aria-label="청쌤의 리듬놀이터"><span class="st" aria-hidden="true"></span><span class="t1">청쌤의</span><span class="t2" aria-hidden="true"><i style="--y:-.16em">리</i><i style="--y:.08em">듬</i><i style="--y:-.06em">놀</i><i style="--y:.12em">이</i><i style="--y:-.03em">터</i><i class="q8" style="--y:-.1em"><svg viewBox="0 0 40 64" aria-hidden="true"><path d="M27 4v38.5a10.5 8.4 -22 1 1 -5.4 -7.2V4z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M25.5 4c1 8 6 11 9.5 15.5c3.8 4.8 3 12-1 17c1.6-6.4-.2-11.6-8.5-15z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></i></span></h2>
@@ -713,7 +715,7 @@ function show(id){
   for(const p of document.querySelectorAll('.pane'))p.hidden=p.id!==id;
   $('pad').hidden=id!=='pad';
   $('hub').hidden=true;$('app').classList.remove('hubon');
-  $('app').classList.toggle('molem',id==='p-mole');$('app').classList.toggle('fk',id==='p-comp'&&(fStaff()||!!comp&&['m','s'].includes(comp.kind)));$('app').classList.toggle('eqm',id==='p-tet'||id==='p-spot'||id==='p-eq'||id==='p-comp'||id==='p-ens');$('app').classList.toggle('setup',['p-home','p-battle','p-join','p-lobby','p-final'].includes(id));
+  $('app').classList.toggle('molem',id==='p-mole');$('app').classList.toggle('fitb',id==='p-comp'||id==='p-ens');$('app').classList.toggle('fk',id==='p-comp'&&(fStaff()||!!comp&&['m','s'].includes(comp.kind)));$('app').classList.toggle('eqm',id==='p-tet'||id==='p-spot'||id==='p-eq'||id==='p-comp'||id==='p-ens');$('app').classList.toggle('setup',['p-home','p-battle','p-join','p-lobby','p-final'].includes(id));
   $('back').hidden=id!=='p-home';$('app').classList.toggle('song',(act==='beat'||(act==='play'||act==='sight'||act==='test')&&opt2().bars>1)&&id==='pad');
   if(id==='pad'){$('pad').dataset.inst=tool();$('pad').focus({preventScroll:true})}
 }
