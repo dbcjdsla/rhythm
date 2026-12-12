@@ -156,6 +156,7 @@ h1,h2,p{margin:0}
 .hubt{justify-content:center}.hubb{justify-content:center}.hub>.hubb{flex:none;margin:14px 0 0}
 @media(max-width:700px){.hubt h2.brand{padding:16px 4px 14px}}
 #hub[data-view=game] .c5,#hub .hubtop{grid-auto-rows:minmax(min-content,1fr)}.tcard{min-height:clamp(110px,19vh,150px)} /* 2026-12-12 낮은 화면(태블릿)에서 카드가 겹치지 않게: 줄이 카드보다 작아지지 않고, 넘치면 화면이 스크롤된다 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* 안드로이드 글자 자동 확대 막기 */
 </style>
 <section class="hub" id="hub" aria-label="활동 고르기" hidden><div class="hubg" id="hubg">
   <div class="hubt"><h2 class="brand" aria-label="청쌤의 리듬놀이터"><span class="st" aria-hidden="true"></span><span class="t1">청쌤의</span><span class="t2" aria-hidden="true"><i style="--y:-.16em">리</i><i style="--y:.08em">듬</i><i style="--y:-.06em">놀</i><i style="--y:.12em">이</i><i style="--y:-.03em">터</i><i class="q8" style="--y:-.1em"><svg viewBox="0 0 40 64" aria-hidden="true"><path d="M27 4v38.5a10.5 8.4 -22 1 1 -5.4 -7.2V4z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M25.5 4c1 8 6 11 9.5 15.5c3.8 4.8 3 12-1 17c1.6-6.4-.2-11.6-8.5-15z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></i></span></h2>
@@ -633,7 +634,9 @@ function glyph(e,x,y,s,col){
 let geo=null;
 function draw(){
   const W=svg.clientWidth,H=svg.clientHeight,rh=view.rh;if(!W||!H)return;
-  if(act==='test'&&phase==='home'){const f=Math.min(26,W*.035);svg.innerHTML=`<text x="${W/2}" y="${H*.32}" text-anchor="middle" font-size="${f*1.5}" fill="#FFD326">📝 리듬 수행평가</text>`+TSEC.map(([k,l,m],i)=>`<g transform="translate(${W/2+(i-2)*Math.min(170,W*.19)} ${H*.6})"><circle r="${Math.min(56,W*.06)}" fill="#1B2A9E"/><text y="-4" text-anchor="middle" font-size="${f*.8}" fill="#fff">${l}</text><text y="${f*.9}" text-anchor="middle" font-size="${f*.7}" fill="#FFD326">${m}점</text></g>`).join('');geo=null;return}
+  if(act==='test'&&phase==='home'){ // 2026-12-12 화면 높이가 낮아도 제목과 동그라미가 겹치지 않게 높이에 맞춰 배치한다
+    const f=Math.min(26,W*.035),r=Math.min(56,W*.06,H*.2),ts=Math.min(f*1.5,H*.15),gap=Math.max(8,ts*.45),top=Math.max(4,(H-ts-gap-2*r)/2),cy=top+ts+gap+r,lf=Math.min(f*.8,r*.36),mf=Math.min(f*.7,r*.32);
+    svg.innerHTML=`<text x="${W/2}" y="${top+ts*.85}" text-anchor="middle" font-size="${ts}" fill="#FFD326">📝 리듬 수행평가</text>`+TSEC.map(([k,l,m],i)=>`<g transform="translate(${W/2+(i-2)*Math.min(170,W*.19,r*3.1)} ${cy})"><circle r="${r}" fill="#1B2A9E"/><text y="-${lf*.15}" text-anchor="middle" font-size="${lf}" fill="#fff">${l}</text><text y="${lf*.15+mf*1.15}" text-anchor="middle" font-size="${mf}" fill="#FFD326">${m}점</text></g>`).join('');geo=null;return}
   if(phase==='comp'&&comp){drawComp(W,H);return}
   if(phase==='ens'&&ens){drawEns(W,H);return}
   if(view.eq){drawEq(W,H);return}
