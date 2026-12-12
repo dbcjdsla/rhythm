@@ -5,16 +5,17 @@
 <title>리듬 놀이터</title>
 <meta name="claude:search" content="초등 음악 시간에 쓰는 리듬 학습 게임 모음. 활동 고르기 화면에서 느끼기, 알기, 연주하기, 만들기 네 단계의 열한 가지 활동 가운데 하나를 고른다. 노래에 맞춰 고른 박이나 노래의 리듬을 골라 치고, 노래방처럼 색이 차오르는 악보를 보며 리듬스틱, 작은북, 리코더, 건반으로 따라 치거나 악보만 읽고 친다. 자유 만들기에서는 악보를 만들어 리듬막대, 작은북, 트라이앵글, 피아노, 실로폰 같은 악기로 듣고 mp3로 내려받는다. 혼자 또는 2~5인 방에서 한다. 파란 무대와 노란 책상으로 된 태블릿용 화면.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&text=%EC%B2%AD%EC%8C%A4%EC%9D%98%EB%A6%AC%EB%93%AC%EB%86%80%EC%9D%B4%ED%84%B0&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Music&text=%F0%9D%84%9E&display=block">
 <style>
 /* VOICE 아이들의 음악실 놀이
    IDEA 노래방 화면: 흰 악보에 노란색이 차오르고, 그 아래 책상에 리듬스틱이 놓여 있다
    PICTURE 화면을 가득 채운 한 마디 리듬 악보와 커다란 리듬스틱 한 쌍
    COLOUR 코발트 무대 #2340D9, 흰 음표, 차오르는 노랑 #FFD326, 놓침은 산호 #FF8A7A
-   TYPE Jua + 기기 기본 한글 글꼴
+   TYPE 도현체(Do Hyeon, 고딕) + 제목 검은고딕 계열 Gasoek One + 기기 기본 한글 글꼴
    LAYOUT 위는 무대, 아래는 책상. 휴대전화에서도 같은 순서 */
-:root{color-scheme:light;--stage:#2340D9;--deep:#162A9C;--ink:#121B52;--sun:#FFD326;--sun2:#F5B800;--miss:#FF8A7A;--paper:#FFF;--disp:Jua,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+:root{color-scheme:light;--stage:#2340D9;--deep:#162A9C;--ink:#121B52;--sun:#FFD326;--sun2:#F5B800;--miss:#FF8A7A;--paper:#FFF;--disp:'Do Hyeon',"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--stage);color:var(--ink);font:17px/1.45 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;word-break:keep-all}
@@ -25,7 +26,7 @@ h1,h2,p{margin:0}
 .app{height:100%;display:grid;grid-template-rows:auto minmax(0,1.08fr) auto minmax(0,1fr)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#121B52;color:#fff;padding:12px 22px;border-radius:999px;font-size:17px;opacity:0;pointer-events:none;transition:.25s;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
-.brand .bn{display:inline-block;margin:0 .25em;animation:bob 1.6s ease-in-out infinite}.brand .b2{animation-delay:.8s}@keyframes bob{50%{transform:translateY(-.18em) rotate(-8deg)}}@media(prefers-reduced-motion:reduce){.brand .bn{animation:none}}
+@keyframes bob{50%{transform:translateY(-.18em) rotate(-8deg)}}@media(prefers-reduced-motion:reduce){.brand .bn{animation:none}}
 .tile.say b{font:400 26px/1 var(--disp);color:#121B52}.pal.opts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}.pal.opts .tile{min-height:64px}.pal.opts .tile b{font-size:28px}.tile.off{opacity:.35}.ghost .gt{display:grid;place-items:center;height:100%;font:400 24px var(--disp);color:#121B52}
 .eqbar.one{grid-template-columns:1fr}
 .crow{display:grid;grid-template-columns:minmax(160px,2fr) minmax(150px,1.1fr) auto auto auto;gap:8px;align-items:center}.crow input{min-height:48px;border-radius:14px;border:2px solid #121B52;padding:0 14px;font:400 19px var(--disp);min-width:0}.crow .mini{min-height:48px;border-radius:24px;padding:0 16px;font-size:17px}
@@ -126,12 +127,12 @@ h1,h2,p{margin:0}
 @media(prefers-reduced-motion:reduce){.act.next{animation:none}}
 .app.hubon #title{visibility:hidden}
 @media(max-width:700px){.hubt{margin-bottom:16px}.hubb{margin-top:10px}.act.next{margin-top:8px}}.hubb .mini.ic{padding:0 16px}
-.hubt h2.brand{flex:1 1 100%;text-align:center;background:rgba(10,18,90,.35);border:3px solid rgba(255,255,255,.55);border-radius:24px;padding:12px 18px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 4px 0 rgba(0,0,40,.25)}
+.hubt h2.brand{flex:1 1 100%;text-align:center;position:relative;font:400 0/1 'Gasoek One','Do Hyeon',sans-serif;padding:22px 10px 20px;white-space:nowrap}.brand .st{position:absolute;left:0;right:0;top:50%;height:clamp(56px,8vw,84px);transform:translateY(-50%);--sl:rgba(255,255,255,.6);background-image:linear-gradient(var(--sl),var(--sl)),linear-gradient(var(--sl),var(--sl)),linear-gradient(var(--sl),var(--sl)),linear-gradient(var(--sl),var(--sl)),linear-gradient(var(--sl),var(--sl));background-size:100% 2px;background-repeat:no-repeat;background-position:0 0,0 25%,0 50%,0 75%,0 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.brand .t1{position:relative;display:inline-block;font-size:clamp(15px,2.4vw,24px);color:#fff;vertical-align:.9em;margin-right:.35em;-webkit-text-stroke:5px #121B52;paint-order:stroke fill}.brand .t2{position:relative;font-size:clamp(38px,6.4vw,70px);letter-spacing:.02em;color:#FFD326;-webkit-text-stroke:4px #121B52;paint-order:stroke fill;text-shadow:0 6px 0 #121B52}.brand .t2 i{font-style:normal;display:inline-block;transform:translateY(var(--y));animation:hop 3s cubic-bezier(.3,0,.3,1) infinite}.brand .t2 i:nth-child(2){animation-delay:.5s}.brand .t2 i:nth-child(3){animation-delay:1s}.brand .t2 i:nth-child(4){animation-delay:1.5s}.brand .t2 i:nth-child(5){animation-delay:2s}.brand .t2 i:nth-child(6){animation-delay:2.5s}.brand .q8 svg{width:.62em;height:1em;margin-left:.12em;vertical-align:-.12em;filter:drop-shadow(0 6px 0 #121B52);overflow:visible}@keyframes hop{0%,16%,100%{transform:translateY(var(--y))}7%{transform:translateY(calc(var(--y) - .2em))}}@media(prefers-reduced-motion:reduce){.brand .t2 i{animation:none}}
 .hubt{justify-content:center}.hubb{justify-content:center}
-@media(max-width:700px){.hubt h2.brand{padding:10px 8px;border-radius:20px}}
+@media(max-width:700px){.hubt h2.brand{padding:16px 4px 14px}}
 </style>
 <section class="hub" id="hub" aria-label="활동 고르기" hidden>
-  <div class="hubt"><h2 class="brand"><span class="bn">🎵</span>청쌤의 리듬놀이터<span class="bn b2">🎶</span></h2>
+  <div class="hubt"><h2 class="brand" aria-label="청쌤의 리듬놀이터"><span class="st" aria-hidden="true"></span><span class="t1">청쌤의</span><span class="t2" aria-hidden="true"><i style="--y:-.16em">리</i><i style="--y:.08em">듬</i><i style="--y:-.06em">놀</i><i style="--y:.12em">이</i><i style="--y:-.03em">터</i><i class="q8" style="--y:-.1em"><svg viewBox="0 0 40 64" aria-hidden="true"><path d="M27 4v38.5a10.5 8.4 -22 1 1 -5.4 -7.2V4z" fill="#FFD326" stroke="#121B52" stroke-width="3.5" stroke-linejoin="round"/><path d="M25.5 4c1 8 6 11 9.5 15.5c3.8 4.8 3 12-1 17c1.6-6.4-.2-11.6-8.5-15z" fill="#FFD326" stroke="#121B52" stroke-width="3.5" stroke-linejoin="round"/></svg></i></span></h2>
   <div class="hubb"><button class="mini" id="h-home" hidden>◀ 처음 화면</button><button class="mini" id="h-rec">📊 내 기록</button><button class="mini" id="h-join">🚪 방 들어가기</button><button class="mini" id="h-share">📱 공유하기</button><button class="mini" id="h-full" hidden>⛶ 전체 화면</button><button class="mini ic" id="h-cal" title="박 맞추기" aria-label="박 맞추기">⚙️</button></div></div>
   <div class="hubtop">
     <button class="tcard t1" data-top="act"><i>🎵</i><b>리듬 활동하기</b><small>느끼기 · 알기 · 연주하기 · 만들기</small></button>
@@ -302,12 +303,12 @@ h1,h2,p{margin:0}
         <g fill="#FF6B5C" stroke="#A3140A" stroke-width="4"><circle cx="320" cy="142" r="17"/><circle cx="376" cy="142" r="17"/><circle cx="432" cy="142" r="17"/></g>
         <g fill="#121B52"><circle cx="500" cy="142" r="12"/><circle cx="556" cy="142" r="12"/><circle cx="612" cy="142" r="12"/><circle cx="730" cy="142" r="11"/></g>
       </g>
-      <text x="376" y="84" text-anchor="middle" font-size="34" fill="#121B52" font-family="Jua,sans-serif">솔</text>
+      <text x="376" y="84" text-anchor="middle" font-size="34" fill="#121B52" font-family="'Do Hyeon',sans-serif">솔</text>
       <g class="wave" fill="none" stroke="#2340D9" stroke-width="9" stroke-linecap="round"><path d="M846 116q18 34 0 68"/><path d="M868 96q30 54 0 108"/></g>
     </svg>
     <svg class="tool t-rest" viewBox="0 0 600 300" aria-hidden="true">
       <path d="M120 230q-70 0-70-55t75-55q15-70 95-70 55 0 85 40 25-30 75-30 85 0 90 85 80 5 80 70 0 55-70 55z" fill="#fff" stroke="#2340D9" stroke-width="10" stroke-dasharray="22 14" stroke-linejoin="round"/>
-      <text x="300" y="196" text-anchor="middle" font-size="84" fill="#2340D9" font-family="Jua,sans-serif">쉿</text>
+      <text x="300" y="196" text-anchor="middle" font-size="84" fill="#2340D9" font-family="'Do Hyeon',sans-serif">쉿</text>
     </svg>
     <svg class="tool t-key" viewBox="0 0 960 300" aria-hidden="true" id="keyboard"></svg>
     <svg class="tool t-stick" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -2812,15 +2813,15 @@ seg('s-meter',[[2,'2/4'],[3,'3/4'],[4,'4/4']],'meter',hint);seg('s-bpm',BPM,'bpm
 const K='currentColor',g1=(d,x,y=40,z=11,k='n',beam=0)=>glyph({k,d,beam},x,y,z,K),pair=(x,y=40,z=11)=>g1(.5,x,y,z,'n',1)+g1(.5,x+24,y,z,'n',2)+`<path d="M${x+z*1.145} ${y-z*3.3}h${24+z*.15}v${z*.5}h${-24-z*.15}z" fill="${K}"/>`,
   staff=`<path d="M0 14h160M0 22h160M0 30h160M0 38h160M0 46h160" stroke="${K}" stroke-width="1.2" opacity=".6"/>`,bars=(y,l)=>l.map(([x,w])=>`<rect x="${x}" y="${y}" width="${w}" height="10" rx="5" fill="${K}"/>`).join('');
 const PIC={16:`<g stroke="${K}" stroke-width="2.5">`+[14,24,34,44].map(y=>`<path d="M18 ${y}H142"/>`).join('')+`</g>`+glyph({k:'n',d:1},48,44,9,K)+glyph({k:'n',d:.5},84,34,9,K)+glyph({k:'n',d:2},118,24,9,K),3:`<rect x="30" y="8" width="100" height="40" rx="18" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M58 46l-6 12 16-12z" fill="#fff" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><text x="80" y="37" text-anchor="middle" font-size="22" fill="${K}">타 티티</text>`,1:heart(50,28,20,'#E8392B')+mouth(108,28,21),2:g1(2,18,40,11)+bars(27,[[52,96]]),4:g1(1,22)+`<path d="M62 24h22M62 34h22" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`+pair(102),
- 5:`<text x="34" y="28" font-size="28" text-anchor="middle" fill="${K}" font-family="Jua,sans-serif">3</text><text x="34" y="53" font-size="28" text-anchor="middle" fill="${K}" font-family="Jua,sans-serif">4</text>`+g1(1,60)+pair(94),
+ 5:`<text x="34" y="28" font-size="28" text-anchor="middle" fill="${K}" font-family="'Do Hyeon',sans-serif">3</text><text x="34" y="53" font-size="28" text-anchor="middle" fill="${K}" font-family="'Do Hyeon',sans-serif">4</text>`+g1(1,60)+pair(94),
  6:`<g stroke-linecap="round" stroke-width="11"><path d="M50 46L104 12" stroke="#A85F2A"/><path d="M110 46L56 12" stroke="#C97B3E"/><path d="M98 16l6-4" stroke="#E8392B"/><path d="M62 16l-6-4" stroke="#2340D9"/></g>`,
- 7:pair(30)+`<text x="112" y="48" font-size="48" text-anchor="middle" fill="${K}" font-family="Jua,sans-serif">?</text>`,
+ 7:pair(30)+`<text x="112" y="48" font-size="48" text-anchor="middle" fill="${K}" font-family="'Do Hyeon',sans-serif">?</text>`,
  8:`<path d="M14 30Q42 4 70 30Q42 56 14 30Z" fill="#fff" stroke="${K}" stroke-width="4"/><circle cx="42" cy="30" r="9" fill="#121B52"/>`+pair(96),
  9:`<path d="M14 10v40M146 10v40" stroke="${K}" stroke-width="6"/><path d="M22 10v40M138 10v40" stroke="${K}" stroke-width="2"/><g fill="${K}"><circle cx="30" cy="23" r="3"/><circle cx="30" cy="37" r="3"/><circle cx="130" cy="23" r="3"/><circle cx="130" cy="37" r="3"/></g>`+g1(1,44)+pair(76),
- 13:`<text x="80" y="44" font-size="34" text-anchor="middle" fill="currentColor" font-family="Jua,sans-serif">A+</text>`,
+ 13:`<text x="80" y="44" font-size="34" text-anchor="middle" fill="currentColor" font-family="'Do Hyeon',sans-serif">A+</text>`,
  14:`<path d="M6 40h148" stroke="${K}" stroke-width="2"/>`+g1(1,22)+pair(62)+g1(2,112),15:staff+`<text x="2" y="50" font-size="40" fill="${K}" font-family="'Noto Music',serif">&#x1D11E;</text>`+g1(1,46,46,8)+g1(1,80,38,8)+g1(2,114,30,8),
  10:bars(8,[[14,60],[82,60]])+bars(25,[[14,26],[48,26],[82,26],[116,26]])+bars(42,[[14,94],[116,26]]),
- 11:staff+g1(1,30,46,8)+g1(1,72,38,8)+g1(1,114,30,8),12:`<g transform="translate(0 -10)">${staff}${g1(1,22,42,7)}${g1(1,60,34,7)}${g1(2,98,38,7)}</g><g fill="${K}" font-size="17" text-anchor="middle" font-family="Jua,sans-serif"><text x="27" y="56">라</text><text x="65" y="56">라</text><text x="103" y="56">라</text></g>`};
+ 11:staff+g1(1,30,46,8)+g1(1,72,38,8)+g1(1,114,30,8),12:`<g transform="translate(0 -10)">${staff}${g1(1,22,42,7)}${g1(1,60,34,7)}${g1(2,98,38,7)}</g><g fill="${K}" font-size="17" text-anchor="middle" font-family="'Do Hyeon',sans-serif"><text x="27" y="56">라</text><text x="65" y="56">라</text><text x="103" y="56">라</text></g>`};
 const PICA={beat:PIC[1],hold:PIC[2],say:PIC[3],eq:PIC[4],bar:PIC[5],play:PIC[6],dict:PIC[7],sight:PIC[8],osti:PIC[9],ens:PIC[10],mel:PIC[11],song:PIC[12],test:PIC[13],rc:PIC[14],mc:PIC[15],free:PIC[16],
  keep:[24,58].map(x=>`<circle cx="${x}" cy="30" r="12" fill="${K}"/>`).join('')+[98,132].map(x=>`<circle cx="${x}" cy="30" r="11" fill="none" stroke="${K}" stroke-width="4" stroke-dasharray="6 5"/>`).join(''),
  echo:`<text x="80" y="42" font-size="30" text-anchor="middle">👂 ➜ 👏</text>`,
@@ -2828,7 +2829,7 @@ const PICA={beat:PIC[1],hold:PIC[2],say:PIC[3],eq:PIC[4],bar:PIC[5],play:PIC[6],
  simon:`<g stroke="${K}" stroke-width="3">${[[1,44],[2,26],[3,8]].map(([n,y])=>[...Array(n)].map((_,i)=>`<rect x="${58+i*24}" y="${y}" width="20" height="14" rx="4" fill="${['#FFD326','#9FD4FF','#BDEDAE'][i]}"/>`).join('')).join('')}</g><text x="34" y="50" font-size="34" text-anchor="middle">🦜</text>`,
   boss:`<rect x="92" y="6" width="56" height="8" rx="4" fill="#121B52"/><rect x="92" y="6" width="30" height="8" rx="4" fill="#FF8A7A"/><text x="118" y="58" font-size="40" text-anchor="middle">👾</text><text x="34" y="58" font-size="30" text-anchor="middle">🧒</text><text x="72" y="40" font-size="22" text-anchor="middle">⚡</text>`,
   write:`<rect x="14" y="6" width="132" height="40" rx="7" fill="#162A9C" stroke="#fff" stroke-width="3"/><path d="M47 8v36M80 8v36M113 8v36" stroke="#fff" stroke-width="1.5"/>${[30,63].map(x=>`<ellipse cx="${x}" cy="36" rx="6" ry="4.4" fill="#fff" transform="rotate(-22 ${x} 36)"/><path d="M${x+5} 35V16" stroke="#fff" stroke-width="2"/>`).join('')}<text x="122" y="64" font-size="26" text-anchor="middle">✍️</text><circle cx="44" cy="60" r="8" fill="#FFD326" stroke="${K}" stroke-width="2.5"/>`,
-  mole:`<ellipse cx="80" cy="54" rx="46" ry="6" fill="#121B52"/><rect x="62" y="22" width="36" height="36" rx="17" fill="#8A5A34" stroke="#3E2414" stroke-width="3"/><circle cx="74" cy="32" r="2.6" fill="#121B52"/><circle cx="86" cy="32" r="2.6" fill="#121B52"/><ellipse cx="80" cy="38" rx="4" ry="3" fill="#FF8FA3"/><rect x="48" y="2" width="64" height="18" rx="5" fill="#fff" stroke="${K}" stroke-width="2.5"/><text x="80" y="16" font-size="13" text-anchor="middle" fill="${K}" font-family="Jua,sans-serif">타 티티</text><text x="128" y="34" font-size="24" text-anchor="middle">🔨</text>`,
+  mole:`<ellipse cx="80" cy="54" rx="46" ry="6" fill="#121B52"/><rect x="62" y="22" width="36" height="36" rx="17" fill="#8A5A34" stroke="#3E2414" stroke-width="3"/><circle cx="74" cy="32" r="2.6" fill="#121B52"/><circle cx="86" cy="32" r="2.6" fill="#121B52"/><ellipse cx="80" cy="38" rx="4" ry="3" fill="#FF8FA3"/><rect x="48" y="2" width="64" height="18" rx="5" fill="#fff" stroke="${K}" stroke-width="2.5"/><text x="80" y="16" font-size="13" text-anchor="middle" fill="${K}" font-family="'Do Hyeon',sans-serif">타 티티</text><text x="128" y="34" font-size="24" text-anchor="middle">🔨</text>`,
  spot:`<g stroke="#fff" stroke-width="3"><rect x="16" y="10" width="128" height="40" rx="7" fill="#162A9C"/><path d="M48 12v36M80 12v36M112 12v36" stroke-width="1.5"/></g><rect x="84" y="13" width="24" height="34" rx="5" fill="#FFD326" fill-opacity=".35" stroke="#FFD326" stroke-width="3"/><text x="132" y="58" font-size="26" text-anchor="middle">🔍</text>`,
  rope:`<path d="M18 14Q80 76 142 14" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><text x="80" y="44" font-size="30" text-anchor="middle">🐰</text>`};
 const STEMO={'리듬 게임':'🎮',느끼기:'💓',알기:'💡',연주하기:'🥁',연주기:'🎹',만들기:'✏️'};
@@ -2852,7 +2853,7 @@ $('hub').addEventListener('click',e=>{const t=e.target.closest('[data-top]');if(
  $('sh-close').onclick=()=>{$('share').hidden=true};
  $('sh-copy').onclick=async()=>{try{await navigator.clipboard.writeText(URL0);toast('주소를 복사했어요')}catch{const r=document.createRange();r.selectNodeContents($('sh-url'));const g=getSelection();g.removeAllRanges();g.addRange(r);toast('주소를 길게 눌러 복사해요')}}}
 $('back').onclick=hub;$('pw-ok').onclick=pwCheck;$('pw-no').onclick=()=>{$('pw').hidden=true};$('pw-in').addEventListener('keydown',e=>{if(e.key==='Enter')pwCheck()});for(const[id,d]of[['nudge-m',-.02],['nudge-p',.02]])$(id).onclick=()=>{off=Math.max(-.08,Math.min(.5,(off??offNow())+d));store.set('off',off);nudgeShow();$('calTitle').textContent=`이 태블릿의 보정값은 ${Math.round(off*1000)}밀리초예요`;toast(d>0?'늦게 친 것도 맞게 봐요 (+20ms)':'빠르게 친 것도 맞게 봐요 (−20ms)')};$('b-tres').onclick=testTable;$('tres-close').onclick=()=>$('tres').hidden=true;$('tres-csv').onclick=testCSV;$('who-btn').onclick=askName;$('who-ok').onclick=setName;$('who-in').addEventListener('keydown',e=>{if(e.key==='Enter')setName()});$('h-rec').onclick=showRecs;$('rec-close').onclick=()=>{$('recs').hidden=true};$('h-cal').onclick=()=>{unlock();from='hub';calOpen()};$('h-join').onclick=()=>{unlock();from='hub';openJoin()};
-$('keyboard').innerHTML='<rect x="14" y="26" width="932" height="270" rx="18" fill="#E0A500"/><rect x="8" y="4" width="944" height="44" rx="12" fill="#2340D9"/>'+SCALE.map(([t],i)=>`<rect class="wk" x="${18+i*116}" y="40" width="112" height="246" rx="12" fill="#fff" stroke="#121B52" stroke-width="3"/><text x="${74+i*116}" y="264" text-anchor="middle" font-size="32" fill="#121B52" font-family="Jua,sans-serif">${t}</text>`).join('')+[0,1,3,4,5].map(i=>`<rect x="${98+i*116}" y="40" width="66" height="142" rx="8" fill="#121B52"/>`).join('');seg('s-max',[2,3,4,5].map(x=>[x,x+'명']),'max');
+$('keyboard').innerHTML='<rect x="14" y="26" width="932" height="270" rx="18" fill="#E0A500"/><rect x="8" y="4" width="944" height="44" rx="12" fill="#2340D9"/>'+SCALE.map(([t],i)=>`<rect class="wk" x="${18+i*116}" y="40" width="112" height="246" rx="12" fill="#fff" stroke="#121B52" stroke-width="3"/><text x="${74+i*116}" y="264" text-anchor="middle" font-size="32" fill="#121B52" font-family="'Do Hyeon',sans-serif">${t}</text>`).join('')+[0,1,3,4,5].map(i=>`<rect x="${98+i*116}" y="40" width="66" height="142" rx="8" fill="#121B52"/>`).join('');seg('s-max',[2,3,4,5].map(x=>[x,x+'명']),'max');
 $('keys').innerHTML=['1','2','3','4','5','지움','6','7','8','9','0','뒤로'].map((k,i)=>`<button id="key-${i}">${k}</button>`).join('');
 $('keys').onclick=e=>{const b=e.target.closest('button');if(b)key(b.textContent)};
 $('b-solo').onclick=()=>{unlock();solo={try:0,ok:0,score:0};act==='test'?testStart():EQACT[act]?soloEq():act==='tet'?soloTet():act==='simon'?soloSimon():act==='spot'?soloSpot():act==='mole'?soloMole():act==='write'?soloWrite():act==='boss'?soloBoss():act==='rope'?soloRope():act==='keep'?soloKeep():act==='echo'?soloEcho():act==='hold'?soloHold():act==='beat'?soloSong():soloRound()};
