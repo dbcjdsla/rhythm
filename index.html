@@ -37,7 +37,7 @@ h1,h2,p{margin:0}
 <style>
 .over{position:fixed;inset:0;z-index:20;overflow:auto;background:var(--sun);display:grid;align-content:safe center;justify-items:center;padding:20px}
 .over .card{width:min(100%,640px)}
-.zrow{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 18px}.zrow .big{width:84px;font-size:34px;padding:0}.zrow b{font:400 34px/1 var(--disp);min-width:110px}.shc{text-align:center}.shqr{width:min(78vw,62vh,560px);aspect-ratio:1;margin:10px auto;background:#fff;border-radius:16px;padding:10px;box-sizing:border-box;display:grid;place-items:center}.shqr svg{width:100%;height:100%;display:block}.shurl{font-size:clamp(14px,2.4vw,20px);word-break:break-all;font-weight:700;margin:6px 0 12px}
+.shc{text-align:center}.shqr{width:min(78vw,62vh,560px);aspect-ratio:1;margin:10px auto;background:#fff;border-radius:16px;padding:10px;box-sizing:border-box;display:grid;place-items:center}.shqr svg{width:100%;height:100%;display:block}.shurl{font-size:clamp(14px,2.4vw,20px);word-break:break-all;font-weight:700;margin:6px 0 12px}
 #who-in{width:min(100%,420px);margin:14px auto 4px;display:block;font:400 30px/1.2 var(--disp);text-align:center;padding:12px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
 #who-btn{background:var(--sun);max-width:9em;overflow:hidden;text-overflow:ellipsis}
 .rec{width:min(100%,760px);display:grid;gap:10px;margin:10px 0}
@@ -52,11 +52,6 @@ h1,h2,p{margin:0}
   <input id="who-in" maxlength="10" autocomplete="off" spellcheck="false" aria-label="별명">
   <p class="err" id="who-err" aria-live="polite"></p>
   <button class="big" id="who-ok">들어가기</button>
-</div></div>
-<div class="over" id="zoomw" hidden><div class="card" style="text-align:center">
-  <h2>🔍 화면 크기</h2><p>글씨와 단추가 너무 작거나 크면 바꿔요. 이 기기에 기억돼요.</p>
-  <div class="zrow"><button class="big alt" id="z-m" aria-label="작게">－</button><b id="z-v">100%</b><button class="big alt" id="z-p" aria-label="크게">＋</button></div>
-  <div class="two"><button class="big alt" id="z-0">원래대로</button><button class="big" id="z-ok">닫기</button></div>
 </div></div>
 <div class="over" id="share" hidden><div class="card shc">
   <h2>📱 리듬 놀이터에 들어와요</h2><p>태블릿 카메라로 QR코드를 비춰요.</p>
@@ -101,12 +96,12 @@ h1,h2,p{margin:0}
 
 <style>
 .app.hubon .stage,.app.hubon .strip,.app.hubon .desk{display:none}
-.hub{grid-row:2/5;min-height:0;overflow:auto;background:var(--stage);color:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(80px,1fr)) auto;gap:12px;padding:18px 20px}
+.hub{grid-row:2/5;min-height:0;overflow:auto;background:var(--stage);color:#fff;display:flex;flex-direction:column;padding:18px 20px}.hubg{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(80px,1fr)) auto;gap:12px}
 .hubt{grid-area:1/1/2/4;align-self:center}
 .hubt h2{font:400 42px/1.1 var(--disp);text-wrap:balance}
 .hubt p{font-size:18px;margin-top:6px}
 .hubb{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:center}
-.hubb .mini{min-height:52px;border-radius:26px;padding:0 22px;font-size:20px}.hb i{font-style:normal;margin-right:.3em}.hb.ic.done span{display:none}.hb.ic.done i{margin:0}.hb .s{display:none}@media(max-width:600px){.hubt .hubb{flex-wrap:nowrap;gap:5px;width:100%}.hubb .mini.hb{flex:1 1 0;min-width:0;min-height:56px;padding:6px 2px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:clamp(10px,3vw,13px);line-height:1.1;white-space:nowrap}.hb i{margin:0;font-size:clamp(17px,5.4vw,22px);line-height:1}.hb span{max-width:100%;overflow:hidden;text-overflow:clip}.hb.ic.done span{display:block}.hubb .mini.hb.ic{padding:6px 2px}.hb .l{display:none}.hb .s{display:block}}
+.hubb .mini{min-height:52px;border-radius:26px;padding:0 22px;font-size:20px}.hb i{font-style:normal;margin-right:.3em}.hb.ic.done span{display:none}.hb.ic.done i{margin:0}.hb .s{display:none}@media(max-width:600px){.hub>.hubb{flex-wrap:nowrap;gap:5px;width:100%}.hubb .mini.hb{flex:1 1 0;min-width:0;min-height:56px;padding:6px 2px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:clamp(10px,3vw,13px);line-height:1.1;white-space:nowrap}.hb i{margin:0;font-size:clamp(17px,5.4vw,22px);line-height:1}.hb span{max-width:100%;overflow:hidden;text-overflow:clip}.hb.ic.done span{display:block}.hubb .mini.hb.ic{padding:6px 2px}.hb .l{display:none}.hb .s{display:block}}
 .col{display:grid;gap:10px;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr);padding:10px 12px 12px;border-radius:20px;background:var(--deep)}
 .col h3{margin:0;font:400 22px/1.2 var(--disp);color:#fff;text-align:center}
 .c4{grid-area:5/1/6/5;grid-template-columns:auto repeat(3,minmax(0,1fr));grid-template-rows:auto;align-items:center}.c4 h3{padding:0 10px}.c0{grid-area:2/1/5/2}.c1{grid-area:2/2/5/3}.c2{grid-area:2/3/5/4}.c3{grid-area:1/4/5/5}
@@ -118,13 +113,13 @@ h1,h2,p{margin:0}
 @media(min-width:761px) and (min-height:790px){.act{align-content:center}.act svg{display:block;grid-column:1/-1;height:clamp(34px,6.2vh,64px);width:100%}}
 .act:active:not(:disabled){transform:translateY(2px)}
 .act:disabled{background:#2A3FB0;color:#DCE3FF;cursor:default}
-@media(max-width:960px){.act{gap:2px 8px;padding:6px 8px}.act i{font-size:26px}.act span{font-size:17px}.hub{padding:14px 12px;gap:8px}.hubt h2{font-size:32px}.hubb .mini{font-size:17px;padding:0 16px;min-height:46px}}
-@media(max-width:700px){.hub{display:block}.hubt h2{font-size:27px}.hubt p{font-size:16px}.hubb{margin:10px 0 12px}.col{margin-bottom:10px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.col h3{grid-column:1/-1;font-size:19px}.act{min-height:66px}}
+@media(max-width:960px){.act{gap:2px 8px;padding:6px 8px}.act i{font-size:26px}.act span{font-size:17px}.hub{padding:14px 12px}.hubg{gap:8px}.hubt h2{font-size:32px}.hubb .mini{font-size:17px;padding:0 16px;min-height:46px}}
+@media(max-width:700px){.hubg{display:block;flex:none}.hubt h2{font-size:27px}.hubt p{font-size:16px}.hubb{margin:10px 0 12px}.col{margin-bottom:10px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.col h3{grid-column:1/-1;font-size:19px}.act{min-height:66px}}
 @media(max-height:640px) and (min-width:701px){.act{padding:3px 8px;min-height:0}.act span{font-size:17px}.act small{font-size:13px}.col{gap:6px;padding:6px 8px 8px}.col h3{font-size:18px}.hubt h2{font-size:32px}}
-.hub{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto}
+.hubg{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto}
 .hubt{grid-area:1/1/2/4;display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}.hubt p{display:none}.hubb{margin:0}
 .c0{grid-area:2/1/3/2}.c1{grid-area:2/2/3/3}.c2{grid-area:2/3/3/4}.c4{grid-area:3/1/4/4}
-.hub.has3{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr)}.hub.has3 .c3{grid-template-columns:repeat(2,minmax(0,1fr))}.hub.has3 .c3 h3{grid-column:1/-1}.hub.has3 .hubt{grid-area:1/1/2/5}.hub.has3 .c3{grid-area:2/4/3/5}.hub.has3 .c4{grid-area:3/1/4/5}
+.hub.has3 .hubg{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr)}.hub.has3 .c3{grid-template-columns:repeat(2,minmax(0,1fr))}.hub.has3 .c3 h3{grid-column:1/-1}.hub.has3 .hubt{grid-area:1/1/2/5}.hub.has3 .c3{grid-area:2/4/3/5}.hub.has3 .c4{grid-area:3/1/4/5}
 .act small{display:none}.c0 .act{background:#FFC6BD}.c1 .act{background:#BDEDAE}.c2 .act{background:#B3DEFF}.c3 .act{background:#DCCBFF}
 .act.next{box-shadow:0 0 0 4px #fff,0 0 0 8px #FFD326;animation:wig 2.6s ease-in-out infinite}
 .act.next::after{content:'⭐ 다음 차례';position:absolute;top:-11px;right:8px;background:#FFD326;color:#121B52;font:400 15px/1 var(--disp);padding:5px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
@@ -133,12 +128,12 @@ h1,h2,p{margin:0}
 .app.hubon #title{visibility:hidden}
 @media(max-width:700px){.hubt{margin-bottom:16px}.hubb{margin-top:10px}.act.next{margin-top:8px}}.hubb .mini.ic{padding:0 16px}
 .hubt h2.brand{flex:1 1 100%;text-align:center;position:relative;font:400 0/1 'Gasoek One','Do Hyeon',sans-serif;padding:22px 10px 20px;white-space:nowrap}.brand .st{position:absolute;left:0;right:0;top:50%;height:clamp(56px,8vw,84px);transform:translateY(-50%);--sl:rgba(255,255,255,.6);background-image:linear-gradient(var(--sl),var(--sl)),linear-gradient(var(--sl),var(--sl)),linear-gradient(var(--sl),var(--sl)),linear-gradient(var(--sl),var(--sl)),linear-gradient(var(--sl),var(--sl));background-size:100% 2px;background-repeat:no-repeat;background-position:0 0,0 25%,0 50%,0 75%,0 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.brand .t1{position:relative;display:inline-block;font-size:clamp(15px,2.4vw,24px);color:#fff;vertical-align:.9em;margin-right:.35em;-webkit-text-stroke:5px #121B52;paint-order:stroke fill}.brand .t2{position:relative;font-size:clamp(38px,6.4vw,70px);letter-spacing:.02em;color:#FFD326;-webkit-text-stroke:4px #121B52;paint-order:stroke fill;text-shadow:0 6px 0 #121B52}.brand .t2 i{font-style:normal;display:inline-block;transform:translateY(var(--y));animation:hop 3s cubic-bezier(.3,0,.3,1) infinite}.brand .t2 i:nth-child(2){animation-delay:.5s}.brand .t2 i:nth-child(3){animation-delay:1s}.brand .t2 i:nth-child(4){animation-delay:1.5s}.brand .t2 i:nth-child(5){animation-delay:2s}.brand .t2 i:nth-child(6){animation-delay:2.5s}.brand .q8 svg{width:.62em;height:1em;margin-left:.12em;vertical-align:-.12em;filter:drop-shadow(0 6px 0 #121B52);overflow:visible}@keyframes hop{0%,16%,100%{transform:translateY(var(--y))}7%{transform:translateY(calc(var(--y) - .2em))}}@media(prefers-reduced-motion:reduce){.brand .t2 i:nth-child(1){animation:hop 3s cubic-bezier(.3,0,.3,1) 0.0s infinite!important}.brand .t2 i:nth-child(2){animation:hop 3s cubic-bezier(.3,0,.3,1) 0.5s infinite!important}.brand .t2 i:nth-child(3){animation:hop 3s cubic-bezier(.3,0,.3,1) 1.0s infinite!important}.brand .t2 i:nth-child(4){animation:hop 3s cubic-bezier(.3,0,.3,1) 1.5s infinite!important}.brand .t2 i:nth-child(5){animation:hop 3s cubic-bezier(.3,0,.3,1) 2.0s infinite!important}.brand .t2 i:nth-child(6){animation:hop 3s cubic-bezier(.3,0,.3,1) 2.5s infinite!important}} /* 폰의 '애니메이션 제거'(절전 모드 등)가 켜져 있어도 제목은 통통 뛴다(선생님 요청) */
-.hubt{justify-content:center}.hubb{justify-content:center}
+.hubt{justify-content:center}.hubb{justify-content:center}.hub>.hubb{flex:none;margin:14px 0 0}
 @media(max-width:700px){.hubt h2.brand{padding:16px 4px 14px}}
 </style>
-<section class="hub" id="hub" aria-label="활동 고르기" hidden>
+<section class="hub" id="hub" aria-label="활동 고르기" hidden><div class="hubg" id="hubg">
   <div class="hubt"><h2 class="brand" aria-label="청쌤의 리듬놀이터"><span class="st" aria-hidden="true"></span><span class="t1">청쌤의</span><span class="t2" aria-hidden="true"><i style="--y:-.16em">리</i><i style="--y:.08em">듬</i><i style="--y:-.06em">놀</i><i style="--y:.12em">이</i><i style="--y:-.03em">터</i><i class="q8" style="--y:-.1em"><svg viewBox="0 0 40 64" aria-hidden="true"><path d="M27 4v38.5a10.5 8.4 -22 1 1 -5.4 -7.2V4z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M25.5 4c1 8 6 11 9.5 15.5c3.8 4.8 3 12-1 17c1.6-6.4-.2-11.6-8.5-15z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></i></span></h2>
-  <div class="hubb"><button class="mini hb" id="h-home" hidden><i>◀</i><span>처음 화면</span></button><button class="mini hb" id="h-rec"><i>📊</i><span>내 기록</span></button><button class="mini hb" id="h-join"><i>🚪</i><span class="l">방 들어가기</span><span class="s">방 입장</span></button><button class="mini hb" id="h-share"><i>📱</i><span>공유하기</span></button><button class="mini hb" id="h-full" hidden><i>⛶</i><span>전체 화면</span></button><button class="mini hb" id="h-zoom"><i>🔍</i><span>화면 크기</span></button><button class="mini hb ic" id="h-cal" title="박 맞추기" aria-label="박 맞추기"><i>⚙️</i><span>박 맞추기</span></button></div></div>
+</div>
   <div class="hubtop">
     <button class="tcard t1" data-top="act"><i>🎵</i><b>리듬 활동하기</b><small>느끼기 · 알기 · 연주하기 · 만들기</small></button>
     <button class="tcard t2" data-top="play"><i>🎹</i><b>연주기</b><small>리듬 연주기 · 가락 연주기</small></button>
@@ -146,6 +141,8 @@ h1,h2,p{margin:0}
     <button class="tcard t5" data-top="game"><i>🎮</i><b>리듬 게임</b><small>놀이로 박을 타요 · 🔒</small></button>
     <button class="tcard t4" data-top="test"><i>🔒</i><b>평가하기</b><small>리듬 수행평가</small></button>
   </div>
+</div>
+<div class="hubb"><button class="mini hb" id="h-home" hidden><i>◀</i><span>처음 화면</span></button><button class="mini hb" id="h-rec"><i>📊</i><span>내 기록</span></button><button class="mini hb" id="h-join"><i>🚪</i><span class="l">방 들어가기</span><span class="s">방 입장</span></button><button class="mini hb" id="h-share"><i>📱</i><span>공유하기</span></button><button class="mini hb" id="h-full" hidden><i>⛶</i><span>전체 화면</span></button><button class="mini hb ic" id="h-cal" title="박 맞추기" aria-label="박 맞추기"><i>⚙️</i><span>박 맞추기</span></button></div>
 </section>
 
 <style>
@@ -2615,7 +2612,6 @@ let backAt=0;
 function guard(){try{history.pushState({g:1},'','#'+(phase==='hub'||!ACT[act]?'all':act))}catch{}}
 function toast(t){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';document.body.append(d)}d.textContent=t;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),1900)}
 function appBack(){ // 앞 화면으로 갔으면 true
-  if(!$('zoomw').hidden){$('zoomw').hidden=true;return true}
   if(!$('share').hidden){$('share').hidden=true;return true}
   if(!$('recs').hidden){$('recs').hidden=true;return true}
   if(!$('tres').hidden){$('tres').hidden=true;return true}
@@ -2840,7 +2836,7 @@ const PICA={beat:PIC[1],hold:PIC[2],say:PIC[3],eq:PIC[4],bar:PIC[5],play:PIC[6],
  spot:`<g stroke="#fff" stroke-width="3"><rect x="16" y="10" width="128" height="40" rx="7" fill="#162A9C"/><path d="M48 12v36M80 12v36M112 12v36" stroke-width="1.5"/></g><rect x="84" y="13" width="24" height="34" rx="5" fill="#FFD326" fill-opacity=".35" stroke="#FFD326" stroke-width="3"/><text x="132" y="58" font-size="26" text-anchor="middle">🔍</text>`,
  rope:`<path d="M18 14Q80 76 142 14" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><text x="80" y="44" font-size="30" text-anchor="middle">🐰</text>`};
 const STEMO={'리듬 게임':'🎮',느끼기:'💓',알기:'💡',연주하기:'🥁',연주기:'🎹',만들기:'✏️'};
-$('hub').insertAdjacentHTML('beforeend',STAGES.map(([t,l],i)=>l.some(x=>x[3])?`<div class="col c${i}"><h3>${STEMO[t]||''} ${t}</h3>${l.filter(x=>x[3]).map(([n,name,sub,k])=>`<button class="act" id="act-${n}" data-act="${k}"><svg viewBox="0 0 160 60" aria-hidden="true">${PICA[k]}</svg><i>${n}</i><span>${name}<small>${sub}</small></span></button>`).join('')}</div>`:'').join(''));
+$('hubg').insertAdjacentHTML('beforeend',STAGES.map(([t,l],i)=>l.some(x=>x[3])?`<div class="col c${i}"><h3>${STEMO[t]||''} ${t}</h3>${l.filter(x=>x[3]).map(([n,name,sub,k])=>`<button class="act" id="act-${n}" data-act="${k}"><svg viewBox="0 0 160 60" aria-hidden="true">${PICA[k]}</svg><i>${n}</i><span>${name}<small>${sub}</small></span></button>`).join('')}</div>`:'').join(''));
 $('hub').classList.toggle('has3',!!document.querySelector('#hub .c3'));
 function markNext(){document.querySelectorAll('#hub .next').forEach(b=>b.classList.remove('next'))}
 $('hub').addEventListener('click',e=>{const t=e.target.closest('[data-top]');if(t){unlock();const v=t.dataset.top;if(v==='free'||v==='test'){hubView='top';openAct(v)}else if(v==='game'&&!gOk){pwNext=null;pwAsk('game')}else hub(v);return}const b=e.target.closest('[data-act]');if(b){unlock();openAct(b.dataset.act)}});$('h-home').onclick=()=>hub('top');
@@ -2859,11 +2855,7 @@ $('hub').addEventListener('click',e=>{const t=e.target.closest('[data-top]');if(
   try{await qrLoad();const q=qrcode(0,'M');q.addData(URL0);q.make();$('sh-qr').innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch{$('sh-qr').textContent='QR코드를 만들지 못했어요. 아래 주소를 써 주세요.'}};
  $('sh-close').onclick=()=>{$('share').hidden=true};
  $('sh-copy').onclick=async()=>{try{await navigator.clipboard.writeText(URL0);toast('주소를 복사했어요')}catch{const r=document.createRange();r.selectNodeContents($('sh-url'));const g=getSelection();g.removeAllRanges();g.addRange(r);toast('주소를 길게 눌러 복사해요')}}}
-{const ZL=[70,80,90,100,110,125,150],cur=()=>ZL.includes(opt.zoom)?opt.zoom:100;
- const put=z=>{opt.zoom=z;store.set('opt',opt);document.documentElement.style.zoom=z===100?'':String(z/100);$('z-v').textContent=z+'%';$('z-m').disabled=z===ZL[0];$('z-p').disabled=z===ZL[ZL.length-1];dispatchEvent(new Event('resize'));try{draw()}catch{}};
- put(cur());$('h-zoom').onclick=()=>{put(cur());$('zoomw').hidden=false};
- $('z-m').onclick=()=>put(ZL[Math.max(0,ZL.indexOf(cur())-1)]);$('z-p').onclick=()=>put(ZL[Math.min(ZL.length-1,ZL.indexOf(cur())+1)]);
- $('z-0').onclick=()=>put(100);$('z-ok').onclick=()=>{$('zoomw').hidden=true}} // 화면 크기(앱 전체 확대·축소, 선생님 요청 2026-12-12)
+try{document.documentElement.style.zoom='';if('zoom' in opt){delete opt.zoom;store.set('opt',opt)}}catch{} // 화면 크기 기능은 선생님 요청으로 없앰(2026-12-12). 예전에 바꾼 크기도 되돌린다
 $('back').onclick=hub;$('pw-ok').onclick=pwCheck;$('pw-no').onclick=()=>{$('pw').hidden=true};$('pw-in').addEventListener('keydown',e=>{if(e.key==='Enter')pwCheck()});for(const[id,d]of[['nudge-m',-.02],['nudge-p',.02]])$(id).onclick=()=>{off=Math.max(-.08,Math.min(.5,(off??offNow())+d));store.set('off',off);nudgeShow();$('calTitle').textContent=`이 태블릿의 보정값은 ${Math.round(off*1000)}밀리초예요`;toast(d>0?'늦게 친 것도 맞게 봐요 (+20ms)':'빠르게 친 것도 맞게 봐요 (−20ms)')};$('b-tres').onclick=testTable;$('tres-close').onclick=()=>$('tres').hidden=true;$('tres-csv').onclick=testCSV;$('who-btn').onclick=askName;$('who-ok').onclick=setName;$('who-in').addEventListener('keydown',e=>{if(e.key==='Enter')setName()});$('h-rec').onclick=showRecs;$('rec-close').onclick=()=>{$('recs').hidden=true};$('h-cal').onclick=()=>{unlock();from='hub';calOpen()};$('h-join').onclick=()=>{unlock();from='hub';openJoin()};
 $('keyboard').innerHTML='<rect x="14" y="26" width="932" height="270" rx="18" fill="#E0A500"/><rect x="8" y="4" width="944" height="44" rx="12" fill="#2340D9"/>'+SCALE.map(([t],i)=>`<rect class="wk" x="${18+i*116}" y="40" width="112" height="246" rx="12" fill="#fff" stroke="#121B52" stroke-width="3"/><text x="${74+i*116}" y="264" text-anchor="middle" font-size="32" fill="#121B52" font-family="'Do Hyeon',sans-serif">${t}</text>`).join('')+[0,1,3,4,5].map(i=>`<rect x="${98+i*116}" y="40" width="66" height="142" rx="8" fill="#121B52"/>`).join('');seg('s-max',[2,3,4,5].map(x=>[x,x+'명']),'max');
 $('keys').innerHTML=['1','2','3','4','5','지움','6','7','8','9','0','뒤로'].map((k,i)=>`<button id="key-${i}">${k}</button>`).join('');
