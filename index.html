@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>리듬 놀이터</title>
 <meta name="claude:search" content="초등 음악 시간에 쓰는 리듬 학습 게임 모음. 활동 고르기 화면에서 느끼기, 알기, 연주하기, 만들기 네 단계의 열한 가지 활동 가운데 하나를 고른다. 노래에 맞춰 고른 박이나 노래의 리듬을 골라 치고, 노래방처럼 색이 차오르는 악보를 보며 리듬스틱, 작은북, 리코더, 건반으로 따라 치거나 악보만 읽고 친다. 자유 만들기에서는 악보를 만들어 리듬막대, 작은북, 트라이앵글, 피아노, 실로폰 같은 악기로 듣고 mp3로 내려받는다. 혼자 또는 2~5인 방에서 한다. 파란 무대와 노란 책상으로 된 태블릿용 화면.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="리듬 놀이터"><meta name="theme-color" content="#1B2A9E">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="리듬 놀이터"><meta name="theme-color" content="#1B2A9E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&text=%EC%B2%AD%EC%8C%A4%EC%9D%98%EB%A6%AC%EB%93%AC%EB%86%80%EC%9D%B4%ED%84%B0&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Music&text=%F0%9D%84%9E&display=block">
@@ -82,13 +82,9 @@ h1,h2,p{margin:0}
     <div class="wzb"><button class="big" id="wp-send">🧱 담벼락에 올리기</button><button class="big alt" id="wp-back">다른 작품 고르기</button></div></div>
   <button class="big alt" id="wp-close">닫기</button>
 </div></div>
-<div class="over" id="fsa" hidden><div class="card" style="width:min(100%,540px)">
-  <h2>⛶ 꽉 찬 화면으로 쓰기</h2>
-  <p>브라우저의 전체 화면은 켤 때마다 '전체 화면을 종료하려면…' 안내가 잠깐 떠요(브라우저가 띄우는 것이라 앱에서 막을 수 없어요). <b>홈 화면 앱</b>으로 열면 안내 없이 처음부터 꽉 찬 화면이에요.</p>
-  <button class="big" id="fsa-inst" hidden>📲 홈 화면 앱으로 설치하기</button>
-  <ol style="text-align:left;line-height:1.6;margin:10px 0 6px 1.2em;font-size:17px"><li>크롬 오른쪽 위 <b>⋮</b> → <b>'홈 화면에 추가'</b>(또는 '앱 설치')</li><li>홈 화면에 생긴 <b>'리듬 놀이터'</b> 아이콘으로 열어요.</li></ol>
-  <p style="font-size:14px;opacity:.8">예전에 만든 아이콘은 지우고 다시 추가해야 꽉 찬 화면이 돼요. 앱으로 연 기록은 브라우저와 따로 저장돼요.</p>
-  <div class="two"><button class="big alt" id="fsa-no">닫기</button><button class="big alt" id="fsa-now">지금은 브라우저 전체 화면</button></div>
+<div class="over" id="exitq" hidden><div class="card" style="width:min(100%,420px)">
+  <h2>앱을 종료할까요?</h2>
+  <div class="two"><button class="big alt" id="exitq-no">아니요</button><button class="big" id="exitq-yes">종료</button></div>
 </div></div>
 <div class="over" id="fsh" hidden><div class="card" style="width:min(100%,520px)">
   <h2>⛶ 아이폰·아이패드 전체 화면</h2>
@@ -187,7 +183,7 @@ h1,h2,p{margin:0}
 .hubt{justify-content:center}.hubb{justify-content:center}.hub>.hubb{flex:none;margin:14px 0 0}
 @media(max-width:700px){.hubt h2.brand{padding:16px 4px 14px}}
 #hub[data-view=game] .c5,#hub .hubtop{grid-auto-rows:minmax(min-content,1fr)}.tcard{min-height:clamp(110px,19vh,150px)} /* 2026-12-12 낮은 화면(태블릿)에서 카드가 겹치지 않게: 줄이 카드보다 작아지지 않고, 넘치면 화면이 스크롤된다 */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html{background:#1B2A9E}body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 /* 🧱 우리 반 담벼락 */
 .app.wallon .stage,.app.wallon .strip,.app.wallon .desk{display:none}
 .wall{grid-row:2/5;min-height:0;display:flex;flex-direction:column;background:var(--stage);color:#fff;padding:10px 14px 8px}
@@ -2953,9 +2949,15 @@ function setAct(a){act=a;$('s-level').closest('.row').hidden=a==='test'||!!GSTAG
 const go=h=>{try{if(location.hash!=='#'+h)history.replaceState(history.state,'','#'+h)}catch{}};
 /* 휴대폰·태블릿의 뒤로 단추: 앱을 나가지 않고 앞 화면으로 돌아간다. 늘 '지킴이' 기록 하나를 위에 둔다 */
 let backAt=0;
-function guard(){try{history.pushState({g:1},'','#'+(phase==='hub'||!ACT[act]?'all':act))}catch{}}
+function guard(){try{history.pushState({g:1},'','#'+(phase==='hub'||!ACT[act]?'all':act));gd++}catch{}}
+/* 2026-12-13 선생님: 세부 화면에서 뒤로를 두 번 누르면 앱이 꺼짐 → 크롬은 손으로 누르지 않은 채 쌓인 기록을 뒤로 단추에서 건너뛴다.
+   그래서 화면을 누를 때마다(손으로 누른 순간) 지킴이 기록을 넉넉히 채워 둔다. 앱을 나갈 때는 '종료할까요?'를 꼭 묻는다 */
+let gd=0,leaving=false;
+function topUp(){if(leaving)return;try{while(gd<5){history.pushState({g:1},'',location.hash||'#all');gd++}}catch{}}
+addEventListener('pointerup',topUp,true);addEventListener('keyup',topUp,true);
 function toast(t){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';document.body.append(d)}d.textContent=t;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),1900)}
 function appBack(){ // 앞 화면으로 갔으면 true
+  if(!$('exitq').hidden){$('exitq').hidden=true;return true}
   if(popId!==null){popClose();return true}
   if(!$('csheet').hidden){$('csheet').hidden=true;sumDraw();draw();return true}
   if(!$('olist').hidden){$('olist').hidden=true;return true}
@@ -2971,16 +2973,21 @@ function appBack(){ // 앞 화면으로 갔으면 true
   if(!$('pw').hidden){$('pw').hidden=true;return true}
   if(!$('who').hidden){if(myName)$('who').hidden=true;return true}
   if(drag){if(drag.g)drag.g.remove();drag=null}
-  if(phase==='hub'){if(hubView!=='top'){hub('top');return true}return false}
+  if(!$('wall').hidden){wallLeave();return true}
+  if(phase==='join'){from==='hub'?hub():from==='test'?home():battleMenu();return true} // 번호 넣는 화면: 화면의 '뒤로'와 같게 // 2026-12-13 담벼락에서 뒤로 → 처음 화면
+  if(phase==='hub'){if(hubView!=='top'){hub('top');return true}return false} // 처음 화면이면 false → 종료 묻기
   if(phase==='calmenu'||phase==='cal'||cal){token++;hush();cal=null;goBack();return true}
   if(COMPACT[act]||act==='ens'||phase==='home'){hub();return true}
   home();return true;
 }
-addEventListener('popstate',()=>{
+addEventListener('popstate',()=>{gd=Math.max(0,gd-1);
+  if(leaving){history.back();return}
   if(appBack()){guard();return}
-  if(Date.now()-backAt<2200){history.back();return}
-  backAt=Date.now();guard();toast('뒤로 단추를 한 번 더 누르면 나가요');
+  $('exitq').hidden=false;guard(); // 처음 화면에서 뒤로 → 종료할지 묻는다
 });
+$('exitq-no').onclick=()=>{$('exitq').hidden=true};
+$('exitq-yes').onclick=()=>{$('exitq').hidden=true;leaving=true;try{window.close()}catch{}history.back();
+  setTimeout(()=>{if(leaving){leaving=false;gd=0;topUp();toast('여기서는 화면 위 ✕나 홈 단추로 닫아 주세요')}},1800)};
 const COMPACT={rc:'r',mc:'m',osti:'o',mel:'l',song:'s',free:'f'};
 const TPW='1111';
 const GPW='0000',GAMES=['rope','tet','simon','spot','mole','write','boss'];let pwFor='test',pwNext=null,gOk=true; // 2026-12-13 게임 비밀번호 없앰(선생님 요청) // 게임 잠금: 처음 화면에서 들어올 때마다 묻고, 게임 화면 안에서는 다시 묻지 않는다
@@ -3242,16 +3249,14 @@ $('hub').classList.toggle('has3',!!document.querySelector('#hub .c3'));
 function markNext(){document.querySelectorAll('#hub .next').forEach(b=>b.classList.remove('next'))}
 $('hub').addEventListener('click',e=>{const t=e.target.closest('[data-top]');if(t){unlock();const v=t.dataset.top;if(v==='free'||v==='test'){hubView='top';openAct(v)}else if(v==='wall'){hubView='top';from='hub';openJoin('wall')}else if(v==='game'&&!gOk){pwNext=null;pwAsk('game')}else hub(v);return}const b=e.target.closest('[data-act]');if(b){unlock();openAct(b.dataset.act)}});$('h-home').onclick=()=>hub('top');
 /* 전체 화면: 브라우저 주소창과 claude.ai 머리줄을 가려 앱처럼 쓴다. 한 번 켜면 기억해 두었다가 다음에 열 때 첫 터치에서 다시 켠다 */
-{const D=document,el=D.documentElement,APPM=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches||navigator.standalone,fsOn=()=>!!(D.fullscreenElement||D.webkitFullscreenElement),can=!!(D.fullscreenEnabled||D.webkitFullscreenEnabled)&&!!(el.requestFullscreen||el.webkitRequestFullscreen);
+{const D=document,el=D.documentElement,APPM=matchMedia('(display-mode: fullscreen)').matches,fsOn=()=>!!(D.fullscreenElement||D.webkitFullscreenElement),can=!!(D.fullscreenEnabled||D.webkitFullscreenEnabled)&&!!(el.requestFullscreen||el.webkitRequestFullscreen);
  const go=()=>{try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{opt.fs=false;store.set('opt',opt)})}catch{}};
  const lab=()=>{$('h-full').innerHTML=fsOn()?'<i>↙</i><span>작게 보기</span>':'<i>⛶</i><span>전체 화면</span>'};
- let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if($('fsa-inst'))$('fsa-inst').hidden=false});
  if(APPM){$('h-full').hidden=true} // 홈 화면 앱(꽉 찬 화면)으로 열림: 브라우저 안내 문구가 뜨는 전체 화면 요청을 하지 않는다
  else if(can){$('h-full').hidden=false;lab();
   // 2026-12-13 선생님: '전체 화면을 종료하려면…' 안내가 자꾸 떠서 가림 → 브라우저 전체 화면은 그 안내를 막을 수 없어, 홈 화면 앱(안내 없음)을 먼저 권한다
-  $('h-full').onclick=()=>{if(fsOn()){opt.fs=false;store.set('opt',opt);(D.exitFullscreen||D.webkitExitFullscreen).call(D)}else{$('fsa').hidden=false;$('fsa-inst').hidden=!bip}};
-  $('fsa-inst').onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch{}bip=null;$('fsa').hidden=true};
-  $('fsa-now').onclick=()=>{$('fsa').hidden=true;opt.fs=true;store.set('opt',opt);go()};$('fsa-no').onclick=()=>{$('fsa').hidden=true};
+  // 2026-12-13 선생님 요청으로 다시 바로 켜지게(안내 창 없앰). 크롬의 '전체 화면을 종료하려면…' 안내는 브라우저가 띄우는 것이라 막을 수 없다
+  $('h-full').onclick=()=>{if(fsOn()){opt.fs=false;store.set('opt',opt);(D.exitFullscreen||D.webkitExitFullscreen).call(D)}else{opt.fs=true;store.set('opt',opt);go()}};
   D.addEventListener('fullscreenchange',lab);D.addEventListener('webkitfullscreenchange',lab);
   let tried=false;D.addEventListener('pointerup',e=>{if(tried||!opt.fs||fsOn()||e.target.closest&&e.target.closest('#h-full'))return;tried=true;go()},true)}
  else{ // 2026-12-13 아이폰·아이패드: 전체 화면 기능이 없어 '홈 화면에 추가' 방법을 알려 준다(홈 화면 아이콘으로 열면 주소창 없이 열림)
