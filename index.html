@@ -2980,14 +2980,19 @@ function appBack(){ // 앞 화면으로 갔으면 true
   if(COMPACT[act]||act==='ens'||phase==='home'){hub();return true}
   home();return true;
 }
+function onBack(){if(appBack())return;$('exitq').hidden=false} // 처음 화면에서 뒤로 → 종료할지 묻는다
 addEventListener('popstate',()=>{gd=Math.max(0,gd-1);
   if(leaving){history.back();return}
-  if(appBack()){guard();return}
-  $('exitq').hidden=false;guard(); // 처음 화면에서 뒤로 → 종료할지 묻는다
+  onBack();guard();
 });
-$('exitq-no').onclick=()=>{$('exitq').hidden=true};
-$('exitq-yes').onclick=()=>{$('exitq').hidden=true;leaving=true;try{window.close()}catch{}history.back();
-  setTimeout(()=>{if(leaving){leaving=false;gd=0;topUp();toast('여기서는 화면 위 ✕나 홈 단추로 닫아 주세요')}},1800)};
+/* 2026-12-13 설치한 앱(크롬)에서는 뒤로 단추가 기록을 건너뛰어 곧장 꺼짐 → CloseWatcher가 있으면 뒤로 단추를 먼저 받아 처리한다 */
+let cw=null;const HASCW=typeof CloseWatcher==='function';
+function arm(){if(!HASCW||leaving||cw)return;try{cw=new CloseWatcher();cw.onclose=()=>{cw=null;if(leaving)return;onBack();setTimeout(arm,0)}}catch{cw=null}}
+arm();addEventListener('pointerup',()=>setTimeout(arm,0),true);
+$('exitq-no').onclick=()=>{$('exitq').hidden=true;arm()};
+$('exitq-yes').onclick=()=>{$('exitq').hidden=true;leaving=true;if(cw){const c=cw;cw=null;try{c.destroy()}catch{}}try{window.close()}catch{}
+  const n=history.length-1;if(n>0&&!HASCW)history.back();else if(n>0){try{history.go(-n)}catch{}}
+  setTimeout(()=>{if(!leaving)return;leaving=false;gd=0;toast('뒤로 단추를 한 번 더 누르면 닫혀요')},900)};
 const COMPACT={rc:'r',mc:'m',osti:'o',mel:'l',song:'s',free:'f'};
 const TPW='1111';
 const GPW='0000',GAMES=['rope','tet','simon','spot','mole','write','boss'];let pwFor='test',pwNext=null,gOk=true; // 2026-12-13 게임 비밀번호 없앰(선생님 요청) // 게임 잠금: 처음 화면에서 들어올 때마다 묻고, 게임 화면 안에서는 다시 묻지 않는다
