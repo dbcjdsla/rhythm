@@ -952,6 +952,14 @@ const HEART='M0 .95C-1.25.05-1.1-.9-.5-.9-.2-.9 0-.65 0-.45 0-.65.2-.9.5-.9 1.1-
 const heart=(x,y,k,col,op=1)=>`<path d="${HEART}" transform="translate(${x} ${y}) scale(${k})" fill="${col}" opacity="${op}"/>`;
 const mouth=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-1-.35Q0-.75 1-.35Q.8.85 0 .85T-1-.35Z" fill="#E8392B"/><path d="M-.72-.28Q0-.52.72-.28L.62 0H-.62Z" fill="#fff"/><ellipse cx="0" cy=".5" rx=".42" ry=".22" fill="#FF8A7A"/></g>`;
 /* 리듬상자: 한 마디가 한 상자, 4분음표 한 박이 한 칸. 2·3·4번 활동도 이것을 쓴다 */
+function ropeScore(S,W,H,fs,t){ // 위쪽 악보: 지금 마디와 다음 마디. 지금 음표는 노랗게, 지나간 음표는 흐리게
+  const sb=S.beats.filter(b=>b.bar!=null&&b.t<=t+.03).pop(),cb=sb?sb.bar:0,top=fs*2.4,avail=Math.max(40,H*(H<340?.55:.45)-top-fs*.9);
+  const per=2,gap=Math.max(10,W*.025),bw=Math.min((W-32-gap)/(per*4),avail*.9),bh=Math.max(24,Math.min(avail-fs*1.2,bw*1.15)),x0=(W-(per*4*bw+gap))/2,s=Math.min(bh*.2,bw*.22,22);let h='';
+  for(let k=0;k<per;k++){const bar=S.bars[cb+k];if(!bar)continue;const X0=x0+k*(4*bw+gap);h+=rhythmBox(X0,top,bw,bh,4,k?'#22338F':'#162A9C');
+    h+=`<text x="${X0+4*bw/2}" y="${top+bh+fs*2.05}" text-anchor="middle" font-size="${fs*.7}" fill="${k?'#9FD4FF':'#FFD326'}" opacity=".85">${k?'다음 마디':'지금 마디'}</text>`;
+    let b=0;bar.items.forEach((e,ii)=>{const X=X0+b*bw,x=X+Math.min(e.d,1)*bw/2-s*.8,y=e.k==='n'?top+bh*.42+s*1.45:top+bh*.42,on=!k&&sb&&sb.bar===cb&&sb.ii===ii,past=!k&&sb&&sb.bar===cb&&ii<sb.ii,col=on?'#FFD326':past?'rgba(255,255,255,.45)':'#fff';
+      h+=glyph(e,x,y,s,col);h+=`<text x="${X+Math.min(e.d,1)*bw/2}" y="${top+bh+fs*1.05}" text-anchor="middle" font-size="${fs*.85}" fill="${col}">${sylOf(e)}</text>`;b+=e.d})}
+  return h}
 function rhythmBox(x,y,bw,h,meter,fill='#162A9C'){
   const w=bw*meter,e=3;let o=`<rect x="${x+e}" y="${y}" width="${w-2*e}" height="${h}" rx="12" fill="${fill}" stroke="#fff" stroke-width="4"/>`;
   for(let i=1;i<meter;i++)o+=`<path d="M${x+i*bw} ${y+2}v${h-4}" stroke="#fff" stroke-width="2" opacity=".6"/>`;
@@ -1406,13 +1414,16 @@ async function soloEcho(same){
 
 
 /* ---------- 게임 단계: 단계마다 새 기능을 하나씩 더하고, 목표를 넘으면 ✓ (별명마다 이 태블릿에 저장) ---------- */
+/* 2026-12-21 선생님: '게임의 의미가 별로 없다' → 2단계부터 '악보 보고 넘기'. 위에 지금 마디·다음 마디 리듬상자가 보이고 줄이 그 리듬대로 돈다.
+   음표마다 줄이 바닥에 닿고(티티는 빠르게 두 번, 타아는 크게 한 번), 쉼표에서는 줄이 위에서 멈춘다(뛰면 걸림) */
+const RP={ta:[[1,'n']],sh:[[1,'r']],ti:[[.5,'n'],[.5,'n']],taa:[[2,'n']],tam:[[1.5,'n'],[.5,'n']],syn:[[.5,'n'],[1,'n'],[.5,'n']]};
 const RSTAGE=[
- {name:'박에 맞춰 넘기',bpm:60,mode:'fix',pd:0,goal:10,txt:'느린 빠르기 그대로예요. 줄이 바닥에 닿는 \'탁\'에 맞춰 톡!'},
- {name:'조금 빠른 줄',bpm:76,mode:'fix',pd:0,goal:15,txt:'빠르기가 조금 빨라요. 그대로 쭉 이어져요'},
- {name:'점점 빨라지는 줄',bpm:60,mode:'up',pd:0,goal:30,txt:'16번마다 조금씩 빨라져요. 4번 전에 미리 알려 줘요'},
- {name:'반 박 줄 ×2',bpm:72,mode:'fix',pd:.22,goal:20,txt:'노란 줄(×2)은 박과 반 박에 톡톡 두 번! (티티)'},
- {name:'빨라졌다 느려졌다',bpm:76,mode:'updown',pd:.15,goal:30,txt:'빠르기가 오르락내리락해요. 노란 줄도 나와요'},
- {name:'줄넘기 왕',bpm:92,mode:'updown',pd:.25,goal:40,txt:'빠른 줄, 바뀌는 빠르기, 노란 줄이 모두 나와요'}];
+ {name:'박에 맞춰 넘기',bpm:60,mode:'fix',pd:0,goal:10,txt:'줄이 바닥에 닿는 \'탁\'에 맞춰 톡! 아무 때나 누르면 줄에 걸려요'},
+ {name:'악보 보고 넘기: 타와 쉼',bpm:63,score:['ta','ta','ta','sh'],goal:12,txt:'위 악보대로 줄이 돌아요. 타에 톡! 쉼에서는 줄이 멈추니 뛰지 않아요'},
+ {name:'티티는 톡톡',bpm:63,score:['ta','ta','ti','ti','sh'],goal:16,txt:'티티(8분음표 두 개)는 줄이 빠르게 두 번 와요. 톡톡!'},
+ {name:'타아는 크게 한 번',bpm:66,score:['ta','ta','ti','sh','taa'],goal:18,txt:'타아(2분음표)는 줄이 크고 천천히 한 바퀴. 한 번만 뛰고 기다려요'},
+ {name:'탐티와 당김음',bpm:66,score:['ta','ti','sh','taa','tam','syn'],goal:20,txt:'탐티·티타티도 나와요. 악보를 미리 읽고 말리듬으로 세어요'},
+ {name:'줄넘기 왕',bpm:76,score:['ta','ti','ti','sh','taa','tam','syn'],goal:30,txt:'빠른 줄에 모든 리듬이 섞여 나와요'}];
 const TSTAGE=[
  {name:'4분음표 마디',u:1,set:[n(1)],bpm:56,goal:2,txt:'4분음표 블록 네 개로 4박을 채워요'},
  {name:'2분음표 더하기',u:1,set:[n(1),n(2)],bpm:60,goal:3,txt:'2분음표는 두 칸(두 박)이에요'},
@@ -1433,11 +1444,22 @@ const ROPEFREE=4,ROPELIFE=3;
 let rope=null;
 function ropeStart(t0,stage,rng,done){
   const G=RSTAGE[stage],bpm=G.bpm,S={t0,stage,mode:G.mode,pd:G.pd,goal:G.goal,bpm,maxBpm:bpm,rng,beats:[],n:0,jumps:0,fine:0,combo:0,best:0,life:ROPELIFE,miss:[],jumpAt:-9,hurtAt:-9,msg:null,off:offNow(),done,last:-1,over:0,hitMs:-9,penMs:-9,falseJ:0};
-  S.beats.push({t:t0,free:1,k:'q'});rope=S;ropePump();return S;
+  S.score=G.score||null;S.bars=[];S.beats.push({t:t0,free:1,k:'q'});rope=S;ropePump();return S;
 }
 function ropeAdd(S,b){S.beats.push(b);if(!b.ghost){noise(b.t,.06,b.free?.25:.4,1700,1.2);beep(b.t,b.free?660:180,.07,b.free?.18:.28)}}
+function ropeBar(S){ // 한 마디(4박) 리듬: 쉼표로 시작하지 않고 쉼표가 잇따르지 않으며, 조각이 마디 줄을 넘지 않는다
+  const L=S.score;let b=0,its=[],prevR=S.bars.length&&S.bars[S.bars.length-1].items.slice(-1)[0].k==='r',tries=0;
+  while(b<4&&tries++<200){const key=L[Math.floor(S.rng()*L.length)],pc=RP[key],len=pc.reduce((a,x)=>a+x[0],0),isR=key==='sh';
+    if(b+len>4+1e-9)continue;if(isR&&(b===0||prevR))continue;its.push(...pc.map(([d,k])=>({k,d})));prevR=isR;b+=len}
+  if(b<4)its=[{k:'n',d:1},{k:'n',d:1},{k:'n',d:1},{k:'n',d:1}];return its}
 function ropePump(){ // 빠르기는 미리 4번 알려 주고, 4번에 걸쳐 조금씩 바꾼다. 바뀌는 동안은 못 넘어도 목숨을 잃지 않는다
   const S=rope;if(!S||S.over)return;
+  if(S.score){const s2=60/S.bpm; // 악보 모드: 다음 마디까지 미리 만들어 둔다(화면에 다음 마디가 보이도록)
+    while(S.beats.length<ROPEFREE){const p=S.beats[S.beats.length-1];ropeAdd(S,{t:p.t+s2,free:1,k:'q'})}
+    if(!S.nextBar)S.nextBar=S.beats[S.beats.length-1].t+s2;
+    while(S.nextBar<ac.currentTime+4*s2+1.6){const its=ropeBar(S),bi=S.bars.length,T=S.nextBar;S.bars.push({t:T,items:its});let b=0;
+      its.forEach((e,ii)=>{const t=T+b*s2;if(e.k==='r')S.beats.push({t,ghost:1,rest:1,d:e.d,bar:bi,ii});else ropeAdd(S,{t,k:e.d<1?'e':'q',d:e.d,bar:bi,ii});b+=e.d});S.nextBar=T+4*s2}
+    return}
   while(S.beats[S.beats.length-1].t<ac.currentTime+1.6){
     const p=S.beats[S.beats.length-1],free=S.beats.length<ROPEFREE;
     if(free){ropeAdd(S,{t:p.t+60/S.bpm,free:1,k:'q'});continue}
@@ -1458,25 +1480,27 @@ function ropePump(){ // 빠르기는 미리 4번 알려 주고, 4번에 걸쳐 �
 function ropeWin(S,i){const b=S.beats[i],g=i?b.t-S.beats[i-1].t:1;return Math.min(.16,.32*g)}
 function ropeTap(ms){
   const S=rope;if(!S||S.over||ms-S.last<45)return;S.last=ms;const t=audioAt(ms)-S.off;S.jumpAt=performance.now();
-  let bi=-1,bd=9;S.beats.forEach((b,i)=>{if(b.free||b.hit||b.miss)return;const d=Math.abs(t-b.t);if(d<=ropeWin(S,i)&&d<bd){bd=d;bi=i}});
-  if(bi<0){let nd=9;S.beats.forEach((b,i)=>{if(b.free||b.hit)return;const g=i?b.t-S.beats[i-1].t:1,d=t-b.t;if(Math.abs(d)<g*.5&&Math.abs(d)<Math.abs(nd))nd=d});
+  let bi=-1,bd=9;S.beats.forEach((b,i)=>{if(b.free||b.hit||b.miss||b.ghost)return;const d=Math.abs(t-b.t);if(d<=ropeWin(S,i)&&d<bd){bd=d;bi=i}});
+  if(bi<0){let nd=9;S.beats.forEach((b,i)=>{if(b.free||b.hit||b.ghost)return;const g=i?b.t-S.beats[i-1].t:1,d=t-b.t;if(Math.abs(d)<g*.5&&Math.abs(d)<Math.abs(nd))nd=d});
     /* 2026-12-21 선생님: '막 누르면 점수가 올라감' → 줄이 닿는 때가 아닌데 뛰면(헛뛰기) 줄에 걸려 목숨 하나. 마구 눌러도 한 박에 한 번만 깎는다.
        손가락이 튄 두 번 누름(맞힌 뒤 0.12초 안)과 '준비' 동안은 봐준다 */
     const freeEnd=(S.beats.filter(b=>b.free).pop()||{t:-9}).t,g=60/S.bpm;
     if(ms-S.hitMs<120||t<freeEnd+g*.5){if(nd<9)S.msg={txt:nd<0?'조금 빨라요':'조금 늦어요',at:performance.now()};return}
     if(ms-S.penMs<g*900)return;
     S.penMs=ms;S.falseJ++;S.life--;S.combo=0;S.hurtAt=performance.now();
-    S.msg={txt:nd<9&&nd>0?'늦게 뛰어서 걸렸어요!':nd<9&&nd<0?'일찍 뛰어서 걸렸어요!':'줄이 닿을 때만 뛰어요!',at:performance.now(),pen:1};return}
+    const inRest=S.beats.some(b=>b.rest&&t>=b.t-.05&&t<b.t+b.d*g-.08);if(inRest)S.restJ=(S.restJ||0)+1;
+    S.msg={txt:inRest?'쉿! 쉼표에서 뛰었어요':nd<9&&nd>0?'늦게 뛰어서 걸렸어요!':nd<9&&nd<0?'일찍 뛰어서 걸렸어요!':'줄이 닿을 때만 뛰어요!',at:performance.now(),pen:1};return}
   const b=S.beats[bi];b.hit=1;S.hitMs=ms;S.msg=Math.abs(t-b.t)<=.06?{txt:'딱!',at:performance.now(),ok:1}:null;b.e=t-b.t;S.jumps++;S.combo++;S.best=Math.max(S.best,S.combo);if(Math.abs(b.e)<=.06){S.fine++;b.fine=1}
   $('stat1').innerHTML=`넘은 횟수 <b>${S.jumps}</b>/${S.goal}`;gGoal('rope',S);
 }
 function ropeFrame(){
   const S=rope,now=performance.now(),t=heardAt(now),tj=audioAt(now)-S.off;ropePump();
-  S.beats.forEach((b,i)=>{if(!S.over&&!b.free&&!b.hit&&!b.miss&&tj>b.t+ropeWin(S,i)){b.miss=1;if(!b.adapt)S.life--;S.combo=0;S.hurtAt=now;S.miss.push(b)}});
+  S.beats.forEach((b,i)=>{if(!S.over&&!b.free&&!b.ghost&&!b.hit&&!b.miss&&tj>b.t+ropeWin(S,i)){b.miss=1;if(!b.adapt)S.life--;S.combo=0;S.hurtAt=now;S.miss.push(b)}});
   const nb=S.beats.find(b=>b.t>t-.02),pb=S.beats.filter(b=>b.t<=t).pop();
   if(S.life<=0&&!S.over){S.over=now;hush()}
   const cnt=S.beats.slice(0,ROPEFREE).findIndex(b=>b.t>t);
   if(t<S.t0)setCue('줄을 잘 봐요');else if(cnt>=0)setCue('준비',cnt);
+  else if(S.score){const cur=S.beats.filter(b=>b.t<=t+.02).pop();setCue(cur&&cur.rest?'쉿! 쉼표에서는 줄이 멈춰요':'악보를 보며 음표마다 톡!',null,true)}
   else if(nb&&nb.k==='e'||pb&&pb.warn&&nb&&nb.k==='e')setCue('빠른 줄 ×2! 톡톡',null,true);
   else if(nb&&nb.pre)setCue(nb.dir==='up'?'곧 빨라져요 ▲':'곧 느려져요 ▼',nb.pre);
   else if(nb&&nb.adapt)setCue(nb.dir==='up'?'조금씩 빨라져요 ▲ 줄 소리를 들어요':'조금씩 느려져요 ▼ 기다렸다 톡',null,true);
@@ -1486,22 +1510,26 @@ function ropeFrame(){
   if(S.over&&now-S.over>900){
     rope=null;phase='result';$('pad').classList.remove('live');hush();
     const dm=S.miss.filter(b=>b.k==='e').length,tm=S.miss.filter(b=>b.adapt).length;
-    const tip=S.falseJ>=2&&!S.passed?'마구 누르면 줄에 걸려요. 줄이 바닥에 닿는 \'탁\' 소리에 한 번씩만 톡!':S.passed&&S.stage+1<RSTAGE.length?`${S.stage+2}단계 「${RSTAGE[S.stage+1].name}」에 도전해 봐요`:S.jumps>=40?'줄넘기 박사! 빠르기가 바뀌어도 잘 따라갔어요':dm>=2?'노란 줄(×2)은 반 박마다 톡톡 두 번 쳐요':tm>=2?'빠르기가 바뀌면 줄 소리를 잘 듣고 따라가요':S.miss.some(b=>b.e===undefined)&&S.jumps<8?'줄이 바닥에 닿는 \'탁\' 소리에 맞춰 쳐요':'박을 마음속으로 세며 다시 도전해요';
+    const tip=(S.restJ||0)>=2?'쉼표에서는 줄이 위에서 멈춰요. 뛰지 말고 마음속으로 \'쉼\' 하고 기다려요':S.falseJ>=2&&!S.passed?'마구 누르면 줄에 걸려요. 줄이 바닥에 닿는 \'탁\' 소리에 한 번씩만 톡!':S.passed&&S.stage+1<RSTAGE.length?`${S.stage+2}단계 「${RSTAGE[S.stage+1].name}」에 도전해 봐요`:S.jumps>=40?'줄넘기 박사! 빠르기가 바뀌어도 잘 따라갔어요':dm>=2?'노란 줄(×2)은 반 박마다 톡톡 두 번 쳐요':tm>=2?'빠르기가 바뀌면 줄 소리를 잘 듣고 따라가요':S.miss.some(b=>b.e===undefined)&&S.jumps<8?'줄이 바닥에 닿는 \'탁\' 소리에 맞춰 쳐요':'박을 마음속으로 세며 다시 도전해요';
     view={rsum:S};draw();setCue(`${S.jumps}번 넘었어요!`,null,true);$('padText').textContent='';S.done({total:S.jumps,tip});
   }
 }
 function drawRope(W,H){
   const S=view.rope,t=view.t??0,now=view.now??0,b=S.beats;let i=b.findIndex(x=>x.t>t);if(i<0)i=b.length-1;
   const nb=b[i],pb=i>0?b[i-1]:{t:nb.t-60/S.bpm},fr=Math.max(0,Math.min(1,(t-pb.t)/(nb.t-pb.t||1))); // 0: 바닥(지난 박) → 1: 바닥(다음 박)
-  const fs=Math.max(15,Math.min(24,W*.024)),gY=H*.86,hY=H*.5,tY=H*.1,lx=W*.5-Math.min(W*.36,380),rx=W*.5+Math.min(W*.36,380),m=(gY+tY)/2+(gY-tY)/2*Math.cos(2*Math.PI*fr),cY=2*m-hY;
-  const fast=nb.k==='e'||pb.k==='e',col=fast?'#FFD326':'#fff',ropeP=`<path d="M${lx} ${hY}Q${W/2} ${cY} ${rx} ${hY}" stroke="${col}" stroke-width="${fast?7:6}" fill="none" stroke-linecap="round"/>`,front=fr<.25||fr>.75;
-  const jd=Math.min(.42,.7*(nb.t-pb.t))*1000,jp=(now-S.jumpAt)/jd,jy=jp>=0&&jp<1?Math.sin(Math.PI*jp)*H*.16:0,hurt=now-S.hurtAt<450,cs=Math.min(H*.2,W*.12);
+  // 줄의 각도: 음표→음표는 한 바퀴, 음표→쉼은 위까지 반 바퀴, 쉼 동안은 위에 멈췄다가 뒤 절반에 내려온다
+  const ang=pb.rest?Math.PI+Math.PI*Math.max(0,(fr-.5)/.5):nb.rest?Math.PI*fr:2*Math.PI*fr,resting=pb.rest&&fr<.5,sc=!!S.score;
+  const fs=Math.max(15,Math.min(24,W*.024)),gY=H*.92,hY=sc?H*(H<340?.76:.7):H*.5,tY=sc?H*(H<340?.57:.47):H*.1,lx=W*.5-Math.min(W*.36,380),rx=W*.5+Math.min(W*.36,380),m=(gY+tY)/2+(gY-tY)/2*Math.cos(ang),cY=2*m-hY;
+  const fast=nb.k==='e'||pb.k==='e'&&!nb.rest,col=resting||pb.rest?'#9FD4FF':fast?'#FFD326':'#fff',ropeP=`<path d="M${lx} ${hY}Q${W/2} ${cY} ${rx} ${hY}" stroke="${col}" stroke-width="${fast?7:6}" fill="none" stroke-linecap="round"${pb.rest?' stroke-dasharray="14 10"':''}/>`,front=Math.cos(ang)>0;
+  const jd=Math.min(.42,.7*(nb.t-pb.t))*1000,jp=(now-S.jumpAt)/jd,jy=jp>=0&&jp<1?Math.sin(Math.PI*jp)*H*(sc?.12:.16):0,hurt=now-S.hurtAt<450,cs=Math.min(H*(sc?.16:.2),W*.12);
   let h=`<path d="M0 ${gY+cs*.08}H${W}" stroke="#9FD4FF" stroke-width="3" opacity=".5"/>`;
   h+=`<text x="${lx-cs*.25}" y="${hY+cs*.55}" font-size="${cs*.9}" text-anchor="middle">🧒</text><text x="${rx+cs*.25}" y="${hY+cs*.55}" font-size="${cs*.9}" text-anchor="middle">👧</text>`;
   if(!front)h+=ropeP;
   h+=`<text x="${W/2}" y="${gY-jy}" font-size="${cs}" text-anchor="middle"${hurt?' opacity=".55"':''}>🐰</text>`;
   if(hurt)h+=`<text x="${W/2+cs*.7}" y="${gY-cs*.9}" font-size="${fs*1.3}" fill="#FF8A7A">앗!</text>`;
-  if(S.msg&&S.msg.pen&&now-S.msg.at<1100)h+=`<text x="${W/2}" y="${tY+fs*2.6}" font-size="${fs*1.3}" text-anchor="middle" fill="#FF8A7A" font-weight="bold">${S.msg.txt}</text>`;
+  if(sc)h+=ropeScore(S,W,H,fs,t);
+  if(pb.rest&&resting)h+=`<text x="${W/2}" y="${tY-fs*.4}" text-anchor="middle" font-size="${fs*1.3}" fill="#9FD4FF">쉿! 🤫</text>`;
+  if(S.msg&&S.msg.pen&&now-S.msg.at<1100)h+=`<text x="${W/2}" y="${sc?tY+fs*1.6:tY+fs*2.6}" font-size="${fs*1.3}" text-anchor="middle" fill="#FF8A7A" font-weight="bold">${S.msg.txt}</text>`;
   else if(S.msg&&now-S.msg.at<800)h+=`<text x="${W/2-cs*.7}" y="${gY-cs*.9}" font-size="${fs*1.2}" text-anchor="end" fill="${S.msg.ok?'#FFD326':'#9FD4FF'}">${S.msg.txt}</text>`;
   if(front)h+=ropeP;
   h+=`<g font-size="${fs}"><text x="16" y="${fs*1.4}">${'❤️'.repeat(Math.max(0,S.life))}${'🤍'.repeat(ROPELIFE-Math.max(0,S.life))}</text><text x="${W-16}" y="${fs*1.4}" text-anchor="end" fill="${nb.pre||nb.adapt?'#FFD326':'#fff'}">빠르기 ${S.bpm}${nb.pre||nb.adapt?(nb.dir==='up'?' ▲':' ▼'):''}${S.combo>=5?` · 연속 ${S.combo}`:''}</text></g>`;
@@ -1518,7 +1546,7 @@ async function soloRope(){
   view={rope:{beats:[{t:0,k:'q'},{t:1,k:'q'}],life:ROPELIFE,bpm:RSTAGE[opt.ropeSt??0].bpm,goal:RSTAGE[opt.ropeSt??0].goal,jumps:0,combo:0,jumpAt:-9,hurtAt:-9},t:.3,now:0};phase='wait';show('pad');$('padText').textContent='줄이 바닥에 닿을 때 톡!';setCue('곧 시작해요');draw();
   $('quit').hidden=false;$('stat1').hidden=false;$('stat1').innerHTML=`넘은 횟수 <b>0</b>/${RSTAGE[opt.ropeSt??0].goal}`;$('stat2').hidden=false;$('stat2').innerHTML=`최고 <b>${best}</b>번`;await settle();if(my!==token)return;
   const S=ropeStart(ac.currentTime+.5,opt.ropeSt??0,rnd,j=>{addRec('rope',j.total,`${(opt.ropeSt??0)+1}단계 · 최고 빠르기 ${S.maxBpm}`);if(S.passed&&S.stage+1<RSTAGE.length){opt.ropeSt=S.stage+1;store.set('opt',opt)}gStageSeg();hint();$('stat2').innerHTML=`최고 <b>${Math.max(best,j.total)}</b>번`;setTimeout(()=>{if(my===token&&phase==='result')result(j.tip)},900)});
-  S.prev=best;view={rope:S,t:0,now:0};phase='rope';show('pad');draw();
+  S.prev=best;view={rope:S,t:0,now:0};phase='rope';show('pad');if(S.score){$('app').classList.add('eqm');$('padText').textContent='악보의 음표마다 톡! 쉼표에서는 쉬어요'}draw();
 }
 
 
@@ -3198,7 +3226,7 @@ const GBT=(m=>m?Math.max(10,+m[1]):90)(/[?&]bt=(\d+)/.exec(location.search)), //
  GDO={rope:'넘을까요',tet:'마디를 지울까요',simon:'긴 리듬을 기억할까요',spot:'틀린 소리를 찾을까요',mole:'두더지를 잡을까요',write:'똑같이 적을까요',boss:'보스 체력을 깎을까요'},
  GVAL=(a,S)=>!S?0:a==='rope'?S.jumps:a==='tet'?S.lines:a==='spot'?S.found:a==='mole'?S.hits:a==='write'?S.ok:a==='boss'?(S.pct||0):S.best||0,
  GSTART={
-  rope:(st,g,dn)=>{const S=ropeStart(ac.currentTime+.5,st,g,dn);view={rope:S,t:0,now:0};phase='rope';show('pad');return S},
+  rope:(st,g,dn)=>{const S=ropeStart(ac.currentTime+.5,st,g,dn);view={rope:S,t:0,now:0};phase='rope';show('pad');if(S.score){$('app').classList.add('eqm');$('padText').textContent='악보의 음표마다 톡! 쉼표에서는 쉬어요'}return S},
   tet:(st,g,dn)=>{const S=tetStart(ac.currentTime+.8,st,g);S.done=dn;view={tet:S,now:0};phase='tet';show('p-tet');return S},
   simon:(st,g,dn)=>{const S=simonStart(ac.currentTime+.6,st,g,dn);view={simon:S,t:-9};phase='simon';show('pad');return S},
   spot:(st,g,dn)=>{const S=spotStart(st,g,dn);view={spot:S,t:-9};phase='spot';show('p-spot');return S},
