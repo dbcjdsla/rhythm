@@ -1432,7 +1432,7 @@ const ROPEHINT={easy:'빠르기가 그대로예요. 줄이 바닥에 닿는 소�
 const ROPEFREE=4,ROPELIFE=3;
 let rope=null;
 function ropeStart(t0,stage,rng,done){
-  const G=RSTAGE[stage],bpm=G.bpm,S={t0,stage,mode:G.mode,pd:G.pd,goal:G.goal,bpm,maxBpm:bpm,rng,beats:[],n:0,jumps:0,fine:0,combo:0,best:0,life:ROPELIFE,miss:[],jumpAt:-9,hurtAt:-9,msg:null,off:offNow(),done,last:-1,over:0};
+  const G=RSTAGE[stage],bpm=G.bpm,S={t0,stage,mode:G.mode,pd:G.pd,goal:G.goal,bpm,maxBpm:bpm,rng,beats:[],n:0,jumps:0,fine:0,combo:0,best:0,life:ROPELIFE,miss:[],jumpAt:-9,hurtAt:-9,msg:null,off:offNow(),done,last:-1,over:0,hitMs:-9,penMs:-9,falseJ:0};
   S.beats.push({t:t0,free:1,k:'q'});rope=S;ropePump();return S;
 }
 function ropeAdd(S,b){S.beats.push(b);if(!b.ghost){noise(b.t,.06,b.free?.25:.4,1700,1.2);beep(b.t,b.free?660:180,.07,b.free?.18:.28)}}
@@ -1459,8 +1459,15 @@ function ropeWin(S,i){const b=S.beats[i],g=i?b.t-S.beats[i-1].t:1;return Math.mi
 function ropeTap(ms){
   const S=rope;if(!S||S.over||ms-S.last<45)return;S.last=ms;const t=audioAt(ms)-S.off;S.jumpAt=performance.now();
   let bi=-1,bd=9;S.beats.forEach((b,i)=>{if(b.free||b.hit||b.miss)return;const d=Math.abs(t-b.t);if(d<=ropeWin(S,i)&&d<bd){bd=d;bi=i}});
-  if(bi<0){let nd=9;S.beats.forEach((b,i)=>{if(b.free||b.hit)return;const g=i?b.t-S.beats[i-1].t:1,d=t-b.t;if(Math.abs(d)<g*.5&&Math.abs(d)<Math.abs(nd))nd=d});if(nd<9)S.msg={txt:nd<0?'조금 빨라요':'조금 늦어요',at:performance.now()};return}
-  const b=S.beats[bi];b.hit=1;S.msg=Math.abs(t-b.t)<=.06?{txt:'딱!',at:performance.now(),ok:1}:null;b.e=t-b.t;S.jumps++;S.combo++;S.best=Math.max(S.best,S.combo);if(Math.abs(b.e)<=.06){S.fine++;b.fine=1}
+  if(bi<0){let nd=9;S.beats.forEach((b,i)=>{if(b.free||b.hit)return;const g=i?b.t-S.beats[i-1].t:1,d=t-b.t;if(Math.abs(d)<g*.5&&Math.abs(d)<Math.abs(nd))nd=d});
+    /* 2026-12-21 선생님: '막 누르면 점수가 올라감' → 줄이 닿는 때가 아닌데 뛰면(헛뛰기) 줄에 걸려 목숨 하나. 마구 눌러도 한 박에 한 번만 깎는다.
+       손가락이 튄 두 번 누름(맞힌 뒤 0.12초 안)과 '준비' 동안은 봐준다 */
+    const freeEnd=(S.beats.filter(b=>b.free).pop()||{t:-9}).t,g=60/S.bpm;
+    if(ms-S.hitMs<120||t<freeEnd+g*.5){if(nd<9)S.msg={txt:nd<0?'조금 빨라요':'조금 늦어요',at:performance.now()};return}
+    if(ms-S.penMs<g*900)return;
+    S.penMs=ms;S.falseJ++;S.life--;S.combo=0;S.hurtAt=performance.now();
+    S.msg={txt:nd<9&&nd>0?'늦게 뛰어서 걸렸어요!':nd<9&&nd<0?'일찍 뛰어서 걸렸어요!':'줄이 닿을 때만 뛰어요!',at:performance.now(),pen:1};return}
+  const b=S.beats[bi];b.hit=1;S.hitMs=ms;S.msg=Math.abs(t-b.t)<=.06?{txt:'딱!',at:performance.now(),ok:1}:null;b.e=t-b.t;S.jumps++;S.combo++;S.best=Math.max(S.best,S.combo);if(Math.abs(b.e)<=.06){S.fine++;b.fine=1}
   $('stat1').innerHTML=`넘은 횟수 <b>${S.jumps}</b>/${S.goal}`;gGoal('rope',S);
 }
 function ropeFrame(){
@@ -1479,7 +1486,7 @@ function ropeFrame(){
   if(S.over&&now-S.over>900){
     rope=null;phase='result';$('pad').classList.remove('live');hush();
     const dm=S.miss.filter(b=>b.k==='e').length,tm=S.miss.filter(b=>b.adapt).length;
-    const tip=S.passed&&S.stage+1<RSTAGE.length?`${S.stage+2}단계 「${RSTAGE[S.stage+1].name}」에 도전해 봐요`:S.jumps>=40?'줄넘기 박사! 빠르기가 바뀌어도 잘 따라갔어요':dm>=2?'노란 줄(×2)은 반 박마다 톡톡 두 번 쳐요':tm>=2?'빠르기가 바뀌면 줄 소리를 잘 듣고 따라가요':S.miss.some(b=>b.e===undefined)&&S.jumps<8?'줄이 바닥에 닿는 \'탁\' 소리에 맞춰 쳐요':'박을 마음속으로 세며 다시 도전해요';
+    const tip=S.falseJ>=2&&!S.passed?'마구 누르면 줄에 걸려요. 줄이 바닥에 닿는 \'탁\' 소리에 한 번씩만 톡!':S.passed&&S.stage+1<RSTAGE.length?`${S.stage+2}단계 「${RSTAGE[S.stage+1].name}」에 도전해 봐요`:S.jumps>=40?'줄넘기 박사! 빠르기가 바뀌어도 잘 따라갔어요':dm>=2?'노란 줄(×2)은 반 박마다 톡톡 두 번 쳐요':tm>=2?'빠르기가 바뀌면 줄 소리를 잘 듣고 따라가요':S.miss.some(b=>b.e===undefined)&&S.jumps<8?'줄이 바닥에 닿는 \'탁\' 소리에 맞춰 쳐요':'박을 마음속으로 세며 다시 도전해요';
     view={rsum:S};draw();setCue(`${S.jumps}번 넘었어요!`,null,true);$('padText').textContent='';S.done({total:S.jumps,tip});
   }
 }
@@ -1494,7 +1501,8 @@ function drawRope(W,H){
   if(!front)h+=ropeP;
   h+=`<text x="${W/2}" y="${gY-jy}" font-size="${cs}" text-anchor="middle"${hurt?' opacity=".55"':''}>🐰</text>`;
   if(hurt)h+=`<text x="${W/2+cs*.7}" y="${gY-cs*.9}" font-size="${fs*1.3}" fill="#FF8A7A">앗!</text>`;
-  if(S.msg&&now-S.msg.at<800)h+=`<text x="${W/2-cs*.7}" y="${gY-cs*.9}" font-size="${fs*1.2}" text-anchor="end" fill="${S.msg.ok?'#FFD326':'#9FD4FF'}">${S.msg.txt}</text>`;
+  if(S.msg&&S.msg.pen&&now-S.msg.at<1100)h+=`<text x="${W/2}" y="${tY+fs*2.6}" font-size="${fs*1.3}" text-anchor="middle" fill="#FF8A7A" font-weight="bold">${S.msg.txt}</text>`;
+  else if(S.msg&&now-S.msg.at<800)h+=`<text x="${W/2-cs*.7}" y="${gY-cs*.9}" font-size="${fs*1.2}" text-anchor="end" fill="${S.msg.ok?'#FFD326':'#9FD4FF'}">${S.msg.txt}</text>`;
   if(front)h+=ropeP;
   h+=`<g font-size="${fs}"><text x="16" y="${fs*1.4}">${'❤️'.repeat(Math.max(0,S.life))}${'🤍'.repeat(ROPELIFE-Math.max(0,S.life))}</text><text x="${W-16}" y="${fs*1.4}" text-anchor="end" fill="${nb.pre||nb.adapt?'#FFD326':'#fff'}">빠르기 ${S.bpm}${nb.pre||nb.adapt?(nb.dir==='up'?' ▲':' ▼'):''}${S.combo>=5?` · 연속 ${S.combo}`:''}</text></g>`;
   h+=`<text x="${W/2}" y="${fs*1.6}" text-anchor="middle" font-size="${fs*1.8}" fill="#FFD326">${S.jumps}${S.goal?`<tspan font-size="${fs*.8}" fill="#fff"> / ${S.goal}${S.passed?' ✓':''}</tspan>`:''}</text>`;
@@ -3485,7 +3493,7 @@ addEventListener('pagehide',leaveRoom);
 const route=()=>{const h=location.hash.slice(1);if(ACT[h]){if(h!==act||phase==='hub')openAct(h)}else if(phase!=='hub')hub()};
 setAct('play');hint();phase='start';if(ACT[location.hash.slice(1)])openAct(location.hash.slice(1));else hub();paintName();if(!myName)askName();guard();
 requestAnimationFrame(frame);
-if(/selftest/.test(location.search))window.__t={get comp(){return comp},get room(){return room},get phase(){return phase},get myName(){return myName},set myName(v){myName=v},net,store,go,BSTAGE,get wr(){return wr},wrScribe,WSTAGE,get mole(){return mole},moleHit,MSTAGE,get spot(){return spot},spotTap,spotMake,PSTAGE,get simon(){return simon},SSTAGE,simonEv,get tet(){return tet},tetMove,tetDrop,tetTo,get rope(){return rope},get keep(){return keep},get echo(){return echo},get view(){return view},get comp(){return comp},get TEST(){return TEST},testBuild,sPick,sBuild,lPool,lLoad,lKey,get ens(){return ens},ensPool,ensPick,compCheck,oWords,oSet,eqProblem,sayProblem,sayList,sayJudge,sayText,dictProblem,dictList,barProblem,barList,barJudge,eqExample,eqSum,get eq(){return view.eq},get eqRun(){return eqRun},EQP,get off(){return off},get hold(){return hold},get cal(){return cal},beatPlan,SONGS,get song(){return song1},makeRhythm,seeded,get cur(){return cur},get phase(){return phase},heardAt,audioAt,get lat(){return latency()},get ac(){return ac}};
+if(/selftest/.test(location.search))window.__t={get comp(){return comp},get rope(){return rope},get audioAt(){return audioAt},get room(){return room},get phase(){return phase},get myName(){return myName},set myName(v){myName=v},net,store,go,BSTAGE,get wr(){return wr},wrScribe,WSTAGE,get mole(){return mole},moleHit,MSTAGE,get spot(){return spot},spotTap,spotMake,PSTAGE,get simon(){return simon},SSTAGE,simonEv,get tet(){return tet},tetMove,tetDrop,tetTo,get rope(){return rope},get keep(){return keep},get echo(){return echo},get view(){return view},get comp(){return comp},get TEST(){return TEST},testBuild,sPick,sBuild,lPool,lLoad,lKey,get ens(){return ens},ensPool,ensPick,compCheck,oWords,oSet,eqProblem,sayProblem,sayList,sayJudge,sayText,dictProblem,dictList,barProblem,barList,barJudge,eqExample,eqSum,get eq(){return view.eq},get eqRun(){return eqRun},EQP,get off(){return off},get hold(){return hold},get cal(){return cal},beatPlan,SONGS,get song(){return song1},makeRhythm,seeded,get cur(){return cur},get phase(){return phase},heardAt,audioAt,get lat(){return latency()},get ac(){return ac}};
 }
 </script>
 </body>
