@@ -584,7 +584,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html{background:#1B2A9E
     <div class="code" id="typed" aria-live="polite">____</div>
     <div class="keys" id="keys"></div>
     <p class="err" id="joinErr" aria-live="polite"></p>
-    <button class="big alt" id="j-wall" hidden>🧱 담벼락 만들기 (선생님) 🔒</button><button class="big alt" id="j-chlast" hidden></button>
+    <button class="big alt" id="j-wall" hidden>🧱 담벼락 만들기 (선생님) 🔒</button>
   </div></div>
 
   <div class="pane" id="p-xroom" hidden><div class="card" style="width:min(100%,900px)">
@@ -3333,7 +3333,8 @@ function enter(code,slot){
   room={code,slot,cfg:opt,data:null,started:0,score:0};$('quit').hidden=false;
   net.watch(code,v=>{if(room&&room.code===code){if(!v){if(act==='chal'){room=null;chLeave();toast('담벼락이 닫혀서 챌린지도 닫혔어요');return}battleMenu();$('netErr').textContent='방이 닫혔어요.';return}room.data=v;room.cfg={meter:v.meter,bpm:v.bpm,level:v.level,inst:TOOL.some(t=>t[0]===v.inst)?v.inst:'stick',hand:v.hand==='drum'?'drum':'stick',song:SONGS[v.song]?v.song:'fly',goal:BEATCUE[v.goal]?v.goal:'b',sus:v.sus==='key'?'key':'rec',bars:[1,2,4].includes(v.bars)?v.bars:1,etype:EQTYPE.some(x=>x[0]===v.etype)?v.etype:'one',dbars:v.dbars===2?2:1,stype:STYPE.some(x=>x[0]===v.stype)?v.stype:'write',btype:BTYPE.some(x=>x[0]===v.btype)?v.btype:'fill',bmeter:[0,2,3,4].includes(v.bmeter)?v.bmeter:0,gst:GSTAGE[v.act]&&Number.isInteger(v.gst)&&v.gst>=0&&v.gst<GSTAGE[v.act].length?v.gst:0};if(GSTAGE[v.act])room.cfg[v.act+'St']=room.cfg.gst;if(act!==v.act&&ACT[v.act]&&!(act==='chal'&&v.kind==='wall')){setAct(v.act);go(v.act)}$('title').textContent=ACT[act].name;onRoom()}});
 }
-function leaveRoom(){if(!room)return;const x=room;room=null;Promise.resolve(net.leave(x.code,x.slot)).catch(()=>{})}
+function leaveRoom(){if(!room)return;const x=room;room=null;if(x.slot<0){try{if(net.w){net.w.off();net.w=null}if(net.ev){removeEventListener('storage',net.ev);net.cb=null}}catch{}return} // 리듬 챌린지 판은 자리 없이 보기만 한다
+  Promise.resolve(net.leave(x.code,x.slot)).catch(()=>{})}
 const nm=(i,p)=>typeof p.nm==='string'&&p.nm.trim()?esc(p.nm.slice(0,10)):INST[i][0];
 const seats=()=>Array.from({length:room.data.max},(_,i)=>({i,p:(room.data.players||{})['s'+i]}));
 const here=()=>seats().filter(x=>x.p&&!x.p.off);
@@ -3354,7 +3355,7 @@ async function key(k){
 }
 const meterTxt=()=>GSTAGE[act]&&GAMES.includes(act)?`${room.cfg.gst+1}단계 '${GSTAGE[act][room.cfg.gst].name}' · ${GBT}초 동안 누가 더 많이 ${GDO[act]}`:act==='say'?`${STYPE.find(x=>x[0]===room.cfg.stype)[1]}, ${room.cfg.bmeter?room.cfg.bmeter+'/4박자':'여러 박자'}, ${EQSEC}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:act==='dict'?`${room.cfg.bmeter?room.cfg.bmeter+'/4박자':'여러 박자'} ${room.cfg.dbars}마디, ${eqSec()}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:act==='bar'?`${BTYPE.find(x=>x[0]===room.cfg.btype)[1]}, ${room.cfg.bmeter?room.cfg.bmeter+'/4박자':'여러 박자'}, ${EQSEC}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:act==='eq'?`${EQTYPE.find(x=>x[0]===room.cfg.etype)[1]} ${EQSEC}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:`${act==='hold'?'4/4박자':act==='beat'?SONGS[room.cfg.song].name+' '+GOAL.find(g=>g[0]===room.cfg.goal)[1]:room.cfg.meter+'/4박자 '+room.cfg.bars+'마디'}, ${BPM.find(b=>b[0]===room.cfg.bpm)?.[1]??''}, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}, ${TOOL.find(t=>t[0]===tool())[1]}`;
 function onRoom(){
-  const v=room.data;if(act==='chal'){v.kind==='wall'?chRoom():chBad();return}if(v.kind==='exam'){xRoom();return}if(v.kind==='wall'){wallRoom();return}
+  const v=room.data;if(act==='chal'){chRoom();return}if(v.kind==='exam'){xRoom();return}if(v.kind==='wall'){wallRoom();return}
   if(v.status==='play'){if(room.started!==v.startAt){room.started=v.startAt;runBattle(v)}strip();if(phase==='final')final();return}
   const cnt=here().length,host=room.slot===0,h0=seats()[0].p;
   if(phase!=='lobby')pose(room.cfg);
@@ -3645,8 +3646,8 @@ async function wPost(){const o=W.pick&&W.pick.sel;if(!o||!room)return;const tb=d
 function wallLeave(){wStop();wZoomClose();$('wpick').hidden=true;hub()}
 
 /* ===== 🔥 리듬 챌린지 (2026-12-22, 선생님 요청) =====
-   담벼락 방(번호 네 자리) 안 ch/아이디 에 친구가 만든 리듬을, ch/아이디/sc/별명 에 도전 기록을 둔다.
-   누구나 올리고(만든 사람이 먼저 성공하지 않아도 됨) 도전한다. 지우기: 선생님(비밀번호)·담벼락을 연 기기·올린 기기. */
+   번호 없이 하나의 판(rooms/0777)에 모두 올린다: ch/아이디 에 친구가 만든 리듬, ch/아이디/sc/별명 에 도전 기록.
+   누구나 올리고(만든 사람이 먼저 성공하지 않아도 됨) 도전한다. 지우기: 선생님(비밀번호)·올린 기기. */
 const CHBPM=[[60,'느리게'],[76,'보통'],[92,'빠르게'],[112,'🔥 아주 빠르게']];
 const CHTILE=[{k:'n',d:1},{k:'n',d:.5,two:1},{k:'n',d:.5},{k:'n',d:1.5},{k:'n',d:2},{k:'n',d:3},{k:'n',d:4},{k:'r',d:1},{k:'r',d:.5},{k:'r',d:2}];
 let CH={tea:false,mk:null,view:null,run:false,pad:false,ls:0};
@@ -3655,21 +3656,21 @@ const chBpmName=b=>(CHBPM.find(x=>x[0]===b)||[0,b+''])[1];
 const chList=()=>{const v=room&&room.data&&room.data.ch||{};return Object.entries(v).filter(([,c])=>c&&Array.isArray(c.items)&&c.items.length&&[2,3,4].includes(c.meter)).map(([id,c])=>({...c,id})).sort((a,b)=>(b.at||0)-(a.at||0))};
 function chStat(c){let n=0,ok=0;const R=Object.entries(c.sc||{}).map(([k,s])=>({k,...s}));R.forEach(s=>{n+=s.n||0;ok+=s.ok||0});return{n,ok,rank:R.filter(s=>s.best>0).sort((a,b)=>b.best-a.best||(a.t||0)-(b.t||0))}}
 const chHot=st=>{if(st.n<3)return'🆕 새 문제';const r=st.ok/st.n;return r>=.6?'🌶️':r>=.3?'🌶️🌶️':r>=.1?'🌶️🌶️🌶️':'🔥 지옥'};
-const chCan=c=>CH.tea||wHost()||store.get('chmine',[]).includes(c.id);
+const chCan=c=>CH.tea||store.get('chmine',[]).includes(c.id);
 function chRh(c){const m=c.meter,ev=[];let at=0;c.items.forEach((e,i)=>{const nx=c.items[i+1],pv=c.items[i-1];let beam=0;
     if(e.k==='n'&&e.d===.5){if(at%1===0&&nx&&nx.k==='n'&&nx.d===.5)beam=1;else if(at%1===.5&&pv&&pv.k==='n'&&pv.d===.5&&(at-.5)%1===0)beam=2}
     ev.push({k:e.k,d:e.d,at,beam});at+=e.d});
   return{meter:m,bars:c.bars||Math.ceil(at/m),len:at,ev,key:'ch'+c.id}}
-function chOpen(){setAct('chal');go('chal');from='hub';typed='';paintTyped();$('joinErr').textContent='';$('joinH').textContent='🔥 담벼락 번호 네 자리를 눌러요';setCue('리듬 챌린지 들어가기');$('title').textContent=ACT.chal.name;$('j-wall').hidden=true;
-  const c=store.get('chcode',null);$('j-chlast').hidden=!c;if(c)$('j-chlast').textContent=`🔥 ${c} 다시 들어가기`;phase='join';show('p-join')}
-async function chLast(){const c=store.get('chcode',null);if(!c)return;$('joinErr').textContent='';
-  try{await unlock();await net.ready();const g=await net.join(c);if(typeof g==='string'){$('joinErr').textContent=g==='none'?'기간이 지나 닫힌 담벼락이에요. 새 번호를 넣어요':ERR[g];if(g==='none'){store.set('chcode',null);$('j-chlast').hidden=true}}else enter(c,g)}
-  catch{$('joinErr').textContent=ERR.net}}
-function chBad(){leaveRoom();chOpen();$('joinErr').textContent='담벼락 번호가 아니에요. 선생님이 알려 준 담벼락 번호를 넣어요'}
+const CHCODE='0777'; // 2026-12-22 선생님: 번호 없이 하나의 판에 모두 올린다. 방 번호(1000~9999)와 겹치지 않는 고정 자리
+async function chOpen(){setAct('chal');go('chal');$('title').textContent=ACT.chal.name;setCue('리듬 챌린지');
+  try{await unlock();await net.ready()}catch{toast(ERR.net);hub('game');return}
+  leaveRoom();room={code:CHCODE,slot:-1,cfg:opt,data:null,started:0,score:0};const my=room;
+  net.watch(CHCODE,v=>{if(room!==my)return;room.data=v||{};chRoom()})}
+async function chEnsure(){if(room&&room.data&&room.data.kind)return;const d={kind:'chal',at:net.now()};if(net.write&&!net.db)net.write(CHCODE,{...d,ch:{}});else await net.patch(CHCODE,d)}
 function chShow(){show('p-home');$('chal').hidden=false;$('app').classList.add('wallon');$('title').textContent=ACT.chal.name;$('quit').hidden=true;$('back').hidden=false;phase='chal'}
-function chRoom(){if(CH.run)return;if(phase!=='chal'){store.set('chcode',room.code);chShow()}chDraw();if(CH.view&&!$('cview').hidden)chViewDraw()}
-function chDraw(){if(!room||$('chal').hidden)return;const L=chList(),host=CH.tea||wHost();
-  $('c-code').textContent=room.code;$('c-tea').hidden=!host;$('c-lock').textContent=CH.tea?'🔓':'🔒';$('c-empty').hidden=L.length>0;
+function chRoom(){if(CH.run)return;if(phase!=='chal')chShow();chDraw();if(CH.view&&!$('cview').hidden)chViewDraw()}
+function chDraw(){if(!room||$('chal').hidden)return;const L=chList(),host=CH.tea;
+  $('c-code').textContent=L.length?`${L.length}개`:'';$('c-tea').hidden=!host;$('c-lock').textContent=CH.tea?'🔓':'🔒';$('c-empty').hidden=L.length>0;
   $('c-list').innerHTML=L.map(c=>{const st=chStat(c),top=st.rank[0];return`<div class="ccard" data-id="${c.id}" role="button" tabindex="0"><div class="ch1"><b>${esc(c.title||'제목 없음')}</b><span class="chot">${chHot(st)}</span></div><div class="wsv">${postSvg(c,260,-1)}</div>
     <div class="ch2"><small>${esc((c.who||'').slice(0,10))} · ${c.meter}/4 · ${chBpmName(c.bpm)}</small><small>도전 ${st.n} · 성공 ${st.ok}</small>${top?`<small class="ctop">🏆 ${esc((top.nm||'').slice(0,10))} ${top.best}점</small>`:''}${chCan(c)?`<button class="wdel" data-cdel="${c.id}">✕</button>`:''}</div></div>`}).join('')}
 function chDel(id,btn){const c=chList().find(x=>x.id===id);if(!c||!chCan(c))return;
@@ -3701,7 +3702,7 @@ async function chSend(){const M=CH.mk;if(!M||!room)return;const tot=M.items.redu
   if(!M.items.some(e=>e.k==='n')){$('cm-err').textContent='음표를 하나 이상 넣어요';return}
   if(!title){$('cm-err').textContent='제목을 써요';$('cm-title').focus();return}
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),c={at:net.now(),title,who:myName,meter:M.meter,bars:M.bars,bpm:M.bpm,items:M.items.map(e=>({k:e.k,d:e.d}))};
-  $('cm-send').disabled=true;try{await net.patch(room.code,{['ch/'+id]:c});store.set('chmine',store.get('chmine',[]).concat(id).slice(-60));store.set('chm',M.meter);store.set('chb',M.bars);$('cmake').hidden=true;toast('올렸어요! 친구들이 도전할 수 있어요 🔥')}catch{$('cm-err').textContent=ERR.net}
+  $('cm-send').disabled=true;try{await chEnsure();await net.patch(room.code,{['ch/'+id]:c});store.set('chmine',store.get('chmine',[]).concat(id).slice(-60));store.set('chm',M.meter);store.set('chb',M.bars);$('cmake').hidden=true;toast('올렸어요! 친구들이 도전할 수 있어요 🔥')}catch{$('cm-err').textContent=ERR.net}
   $('cm-send').disabled=false}
 /* 보기·랭킹 */
 function chViewOpen(id){CH.view=id;chViewDraw();$('cview').hidden=false}
@@ -3733,7 +3734,7 @@ $('cm-back').onclick=()=>{if(CH.mk){CH.mk.items.pop();$('cm-err').textContent=''
 $('cm-listen').onclick=()=>{const M=CH.mk;if(M&&M.items.length)chListen(M)};
 for(const[id,k,f]of[['cm-meter','m',v=>{CH.mk.meter=v;CH.mk.items=[]}],['cm-bars','b',v=>{CH.mk.bars=v;const cap=CH.mk.meter*v;let t=0;CH.mk.items=CH.mk.items.filter(e=>(t+=e.d)<=cap+1e-9)}],['cm-bpm','v',v=>{CH.mk.bpm=v}]])
   $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!CH.mk)return;f(+b.dataset[k]);$('cm-err').textContent='';chMkUI()});
-$('j-chlast').onclick=chLast;
+
 
 $('w-new').onclick=wallCreate;
 {let lp=null,fired=false;const L=$('w-list'),showX=c=>{for(const r of L.querySelectorAll('.wli'))r.querySelector('.wlx').hidden=r.dataset.row!==c};
@@ -3777,7 +3778,7 @@ $('b-listen').onclick=()=>{if(act!=='beat')return listen();opt.goal=opt.goal==='
 $('b-next').onclick=()=>act==='chal'?chGo():act==='test'?testTable():act==='pic'?soloPic():EQACT[act]?soloEq():act==='tet'?soloTet():act==='simon'?soloSimon():act==='spot'?soloSpot():act==='mole'?soloMole():act==='write'?soloWrite():act==='boss'?soloBoss():act==='rope'?soloRope():act==='keep'?soloKeep():act==='echo'?soloEcho():act==='hold'?soloHold():act==='beat'?soloSong(true):soloRound();$('b-again').onclick=()=>act==='chal'?chBack():act==='pic'||EQACT[act]||act==='keep'||act==='rope'||act==='tet'||act==='simon'||act==='spot'||act==='mole'||act==='write'||act==='boss'?home():act==='echo'?soloEcho(true):act==='hold'?soloHold(true):act==='beat'?soloSong():soloRound(true);
 $('b-cal').onclick=()=>{unlock();from='home';calOpen()};$('b-calgo').onclick=()=>{unlock();calGo()};$('b-calback').onclick=goBack;
 $('b-battle').onclick=async()=>{unlock();if(!await clapReady())return;battleMenu()};$('b-make').onclick=makeRoom;
-const openJoin=(mode)=>{typed='';paintTyped();$('joinErr').textContent='';sample();const M=mode==='wall'?['🧱 담벼락 번호 네 자리를 눌러요','우리 반 담벼락 들어가기']:mode==='test'?['📝 평가 방 번호 네 자리를 눌러요','평가 방 들어가기']:['친구 방 번호 네 자리를 눌러요','친구 방 들어가기'];$('joinH').textContent=M[0];setCue(M[1]);if(mode==='wall'){setAct('wall');$('title').textContent=ACT.wall.name}$('j-wall').hidden=mode!=='wall';$('j-chlast').hidden=true;phase='join';show('p-join')};
+const openJoin=(mode)=>{typed='';paintTyped();$('joinErr').textContent='';sample();const M=mode==='wall'?['🧱 담벼락 번호 네 자리를 눌러요','우리 반 담벼락 들어가기']:mode==='test'?['📝 평가 방 번호 네 자리를 눌러요','평가 방 들어가기']:['친구 방 번호 네 자리를 눌러요','친구 방 들어가기'];$('joinH').textContent=M[0];setCue(M[1]);if(mode==='wall'){setAct('wall');$('title').textContent=ACT.wall.name}$('j-wall').hidden=mode!=='wall';phase='join';show('p-join')};
 $('b-join').onclick=()=>{unlock();from='home';openJoin()};$('b-tjoin').onclick=()=>{unlock();from='test';openJoin('test')};$('j-wall').onclick=()=>pwAsk('wall');
 seg('x-tname',TNAME,'tname');$('b-xroom').onclick=xSetOpen;$('b-xrep').onclick=xRepOpen;$('x-items').addEventListener('change',xItemTap);$('x-make').onclick=xMake;$('x-cancel').onclick=()=>{$('xset').hidden=true};$('b-tea').onclick=()=>pwAsk('tea');$('tea-close').onclick=()=>{$('teao').hidden=true};$('teao').addEventListener('click',e=>{const b=e.target.closest('[data-tea]');if(b)teaGo(b.dataset.tea)});
 $('x-start').onclick=()=>{if(room&&room.slot===0)net.patch(room.code,{status:'play',startAt:Math.round(net.now())})};$('x-rep').onclick=xRepOpen;$('x-close').onclick=()=>{const b=$('x-close');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 닫을까요?';setTimeout(()=>{delete b.dataset.sure;b.textContent='방 닫기'},3000);return}delete b.dataset.sure;b.textContent='방 닫기';if(room&&room.data)xSave(room.data);home()};
