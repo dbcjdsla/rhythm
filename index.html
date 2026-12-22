@@ -82,6 +82,25 @@ h1,h2,p{margin:0}
     <div class="wzb"><button class="big" id="wp-send">🧱 담벼락에 올리기</button><button class="big alt" id="wp-back">다른 작품 고르기</button></div></div>
   <button class="big alt" id="wp-close">닫기</button>
 </div></div>
+<div class="over" id="cmake" hidden><div class="card wpc cmk">
+  <h2>🔥 내 리듬 만들기</h2>
+  <div class="cmrow"><span>박자</span><div class="seg" id="cm-meter"></div></div>
+  <div class="cmrow"><span>마디</span><div class="seg" id="cm-bars"></div></div>
+  <div class="cmrow"><span>빠르기</span><div class="seg" id="cm-bpm"></div></div>
+  <div class="wzs" id="cm-prev"></div><p class="cmleft" id="cm-left"></p>
+  <div class="pal" id="cm-pal"></div>
+  <div class="cmb"><button class="big alt" id="cm-listen">🔊 들어 보기</button><button class="big alt" id="cm-back">⌫ 지우기</button><button class="big alt" id="cm-clear">🗑 모두</button></div>
+  <p class="wlh">제목</p><input id="cm-title" maxlength="20" placeholder="예: 시우의 지옥리듬" autocomplete="off">
+  <p class="err" id="cm-err"></p>
+  <div class="wzb"><button class="big" id="cm-send">🔥 챌린지 올리기</button><button class="big alt" id="cm-close">닫기</button></div>
+</div></div>
+<div class="over" id="cview" hidden><div class="card wpc">
+  <h2 id="cv-title"></h2><p class="cvmeta" id="cv-meta"></p>
+  <div class="wzs" id="cv-prev"></div><p class="cvmeta" id="cv-stat"></p>
+  <div class="wzb"><button class="big" id="cv-go">🔥 도전하기</button><button class="big alt" id="cv-listen">🔊 들어 보기</button></div>
+  <h3 class="cvh">🏆 랭킹</h3><ol id="cv-rank"></ol>
+  <div class="wzb"><button class="big alt cvdel" id="cv-del" hidden>🗑 이 리듬 지우기</button><button class="big alt" id="cv-close">목록으로</button></div>
+</div></div>
 <div class="over" id="exitq" hidden><div class="card" style="width:min(100%,420px)">
   <h2>앱을 종료할까요?</h2>
   <div class="two"><button class="big alt" id="exitq-no">아니요</button><button class="big" id="exitq-yes">종료</button></div>
@@ -195,7 +214,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html{background:#1B2A9E
 @keyframes wpop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:none}}
 .wh{display:flex;align-items:center;gap:6px;min-width:0}.wteam{flex:none;background:#FFD326;color:#121B52;border-radius:999px;padding:2px 10px;font:400 16px var(--disp)}.wtitle{font:400 19px/1.2 var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wsv svg,.wzs svg,.wpi svg{width:100%;height:auto;display:block;background:#2340D8;border-radius:10px;margin-top:6px}
-.wf{display:flex;align-items:center;gap:6px;margin-top:6px}.wf small{flex:1;min-width:0;font-size:13px;color:#3b4270;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wplay,.wdel{border:0;border-radius:12px;min-width:44px;min-height:40px;font-size:18px;background:#2340D8;color:#fff;cursor:pointer}.wdel{background:#FFE1DC;color:#B4231A;min-width:auto;padding:0 10px;font-size:15px}
+.wf{display:flex;align-items:center;gap:6px;margin-top:6px}.wf small{flex:1;min-width:0;font-size:13px;color:#3b4270;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wplay,.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;padding:12px}
+.ccard{background:#fff;color:#121B52;border-radius:16px;padding:10px 12px;box-shadow:0 4px 0 rgba(0,0,0,.22);cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:left}
+.ccard .ch1{display:flex;justify-content:space-between;align-items:center;gap:8px}.ccard .ch1 b{font:400 22px/1.15 var(--disp);word-break:keep-all}.chot{font-size:17px;white-space:nowrap}
+.ccard .ch2{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:14px}.ccard .ch2 .wdel{margin-left:auto}.ccard .ctop{color:#C2410C}
+.cmk .cmrow{display:flex;align-items:center;gap:10px;margin:6px 0}.cmk .cmrow>span{min-width:3.2em;font:400 18px var(--disp)}.cmk .cmrow .seg{flex:1}
+.cmk .pal .tile{border:2.5px solid #121B52}.cmleft{margin:4px 0 8px;text-align:center;font:400 17px var(--disp);color:#2D46D8}
+.cmb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.cmb .big{min-height:52px;font-size:18px}
+.cmk input,#cmake input{width:100%;font:400 20px var(--disp);padding:10px 12px;border-radius:12px;border:2.5px solid #121B52}
+.cvmeta{text-align:center;margin:4px 0;font-size:16px}.cvh{margin:12px 0 4px;font:400 22px var(--disp)}
+#cv-rank{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:5px;max-height:40vh;overflow:auto}
+#cv-rank li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto auto;gap:8px;align-items:center;background:#F1F3FF;border-radius:10px;padding:6px 10px;font-size:17px}
+#cv-rank li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cv-rank li.me{background:#FFE98A}#cv-rank li em{font:400 21px var(--disp);color:#2D46D8;font-style:normal}#cv-rank li small{opacity:.7;font-size:13px}#cv-rank li.none{display:block;text-align:center}
+.cvdel{color:#B4231A}
+.wdel{border:0;border-radius:12px;min-width:44px;min-height:40px;font-size:18px;background:#2340D8;color:#fff;cursor:pointer}.wdel{background:#FFE1DC;color:#B4231A;min-width:auto;padding:0 10px;font-size:15px}
 .wnote{margin:0;font-size:14px;opacity:.8;text-align:center}
 .wzc{width:min(96vw,1100px)}.wzc .wtitle{font-size:28px;white-space:normal}.wzc .wteam{font-size:20px}.wzm{margin:8px 0 0;color:#3b4270}.wzb{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.wzb .big{flex:1 1 160px;margin:0}
 .wpc{width:min(96vw,900px);max-height:92vh;overflow:auto}.wpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0 10px}.wpi{border:3px solid transparent;border-radius:14px;background:#F2F4FF;color:#121B52;padding:8px;text-align:left;display:grid;gap:4px;cursor:pointer;font:inherit}.wpi small{font-size:13px;color:#3b4270}.wps{font:400 15px var(--disp);color:#2340D8}
@@ -246,6 +278,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html{background:#1B2A9E
       <div class="wbt"><button class="mini" id="w-up">📂 불러와 올리기</button><button class="mini" id="w-sort">↺ 줄 맞추기</button><button class="mini" id="w-out">나가기</button></div></div>
     <div class="wboard" id="w-board"><p class="wempty" id="w-empty">아직 올라온 작품이 없어요. 각자 기기에서 '방 들어가기'로 이 번호에 들어와 📂 불러와 올리기를 눌러요.</p><div class="wcanvas" id="w-canvas"></div></div>
     <p class="wnote">카드를 누르면 크게 보여요. ▶ 재생과 카드 옮기기는 이 기기에서만 바뀌어요.</p>
+  </div>
+</section>
+<section class="wall" id="chal" aria-label="리듬 챌린지" hidden>
+  <div class="wmain">
+    <div class="wtop"><div class="wtt">🔥 리듬 챌린지 <b id="c-code"></b><small id="c-tea" hidden>· 👩‍🏫 선생님: ✕로 지워요</small></div>
+      <div class="wbt"><button class="mini" id="c-new">＋ 내 리듬 올리기</button><button class="mini" id="c-lock" aria-label="선생님">🔒</button><button class="mini" id="c-out">나가기</button></div></div>
+    <div class="wboard" id="c-board"><p class="wempty" id="c-empty">아직 올라온 리듬이 없어요. ＋ 내 리듬 올리기로 첫 문제를 내 봐요!</p><div class="clist" id="c-list"></div></div>
+    <p class="wnote">리듬을 누르면 도전하고 랭킹을 봐요. 🌶️ 매운맛은 친구들의 성공률로 정해져요.</p>
   </div>
 </section>
 <section class="hub" id="hub" aria-label="활동 고르기" hidden><div class="hubg" id="hubg">
@@ -544,7 +584,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html{background:#1B2A9E
     <div class="code" id="typed" aria-live="polite">____</div>
     <div class="keys" id="keys"></div>
     <p class="err" id="joinErr" aria-live="polite"></p>
-    <button class="big alt" id="j-wall" hidden>🧱 담벼락 만들기 (선생님) 🔒</button>
+    <button class="big alt" id="j-wall" hidden>🧱 담벼락 만들기 (선생님) 🔒</button><button class="big alt" id="j-chlast" hidden></button>
   </div></div>
 
   <div class="pane" id="p-xroom" hidden><div class="card" style="width:min(100%,900px)">
@@ -598,8 +638,8 @@ const STAGES=[['느끼기',[[1,'일정박과 리듬 치기','하나씩 골라 �
  ['연주하기',[[9,'리듬 수행하기','듣고 똑같이 연주해요','play'],[10,'리듬 맞추기','듣고 음표를 놓아요','dict'],[11,'악보만 보고 치기','읽고 바로 연주해요','sight']]],
  ['만들기',[[12,'리듬 오스티나토','한두 마디 리듬을 만들어 반복해요','osti'],[13,'가락 오스티나토','리듬에 음높이를 얹어 반복해요','mel'],[14,'오스티나토 합주','리듬·가락을 겹쳐 함께 연주해요','ens'],[15,'여덟 마디 노래 만들기','가락을 이어 노래를 지어요','song'],[16,'리듬 수행평가','같은 문제로 실력을 재요','test']]],
  ['연주기',[[17,'리듬 연주기','내 리듬을 만들어 들어요','rc'],[18,'가락 연주기','오선보에 가락을 만들어요','mc'],[19,'자유 만들기','악보부터 마음대로 만들어요','free']]],
- ['리듬 게임',[[19,'리듬 줄넘기','줄이 바닥에 닿을 때 톡!','rope'],[20,'리듬 테트리스','음표 블록으로 마디를 채워요','tet'],[21,'리듬 사이먼','앵무새 리듬을 기억해요','simon'],[22,'틀린 소리 찾기','악보와 다른 박을 찾아요','spot'],[23,'말리듬 두더지','들은 리듬의 두더지를 잡아요','mole'],[24,'내 연주가 악보로','친 리듬이 바로 악보로 적혀요','write'],[25,'리듬 몬스터 보스전','리듬으로 몬스터를 물리쳐요','boss']]]];
-const ACT={pic:{name:'그림 리듬',cue:'그림을 보며 말하고, 소리를 듣고, 그림을 음표로 바꿔요'},wall:{name:'우리 반 담벼락',cue:''},boss:{name:'리듬 몬스터 보스전',cue:'몬스터의 리듬 공격을 똑같이 쳐서 되받아쳐요'},write:{name:'내 연주가 악보로',cue:'치는 대로 악보에 적혀요. 카드와 똑같이 적히게 쳐요'},mole:{name:'말리듬 두더지',cue:'리듬을 듣고, 같은 리듬 카드를 든 두더지를 잡아요'},spot:{name:'틀린 소리 찾기',cue:'악보를 보며 듣고, 다르게 들린 박을 찾아 눌러요'},simon:{name:'리듬 사이먼',cue:'앵무새가 친 리듬을 기억해서 똑같이! 맞히면 한 조각씩 길어져요'},tet:{name:'리듬 테트리스',cue:'음표 블록으로 4박 마디를 꽉 채우면 연주되며 사라져요'},rope:{name:'리듬 줄넘기',cue:'줄이 바닥에 닿는 소리에 맞춰 톡! 빠르기가 바뀌어도 따라가요'},keep:{name:'박 이어가기',cue:'소리가 사라져도 같은 빠르기로 계속 쳐요'},echo:{name:'메아리 리듬',cue:'북소리를 듣고 바로 똑같이 돌려줘요'},test:{name:'리듬 수행평가',cue:'말리듬 · 음표 길이 · 박자 · 듣고 쓰기 · 연주를 차례로 해요'},free:{name:'자유 만들기',cue:''},song:{name:'여덟 마디 노래 만들기',cue:''},mel:{name:'가락 오스티나토',cue:''},ens:{name:'오스티나토 합주',cue:''},osti:{name:'리듬 오스티나토',cue:''},say:{name:'말리듬 익히기',cue:'타·티·탐·쉼으로 리듬을 말해요'},rc:{name:'리듬 연주기',cue:''},mc:{name:'가락 연주기',cue:''},dict:{name:'리듬 맞추기',cue:'잘 듣고 들은 리듬을 똑같이 놓아요'},bar:{name:'박자에 맞는 리듬 만들기',cue:'박자표에 맞게 두 마디를 채워요'},eq:{name:'음표·쉼표 등식 만들기',cue:'위와 길이가 같게 아래 상자를 채워요'},hold:{name:'음표 길이감 익히기',cue:'1에 맞춰 누르고, 길이가 끝나면 떼요'},beat:{name:'일정박과 리듬 치기',cue:''},play:{name:'리듬 수행하기',cue:'듣고, 예비박에 맞춰 똑같이 연주해요'},sight:{name:'악보만 보고 치기',cue:'악보를 읽고, 예비박에 맞춰 연주해요'}};
+ ['리듬 게임',[[19,'리듬 줄넘기','줄이 바닥에 닿을 때 톡!','rope'],[20,'리듬 테트리스','음표 블록으로 마디를 채워요','tet'],[21,'리듬 사이먼','앵무새 리듬을 기억해요','simon'],[22,'틀린 소리 찾기','악보와 다른 박을 찾아요','spot'],[23,'말리듬 두더지','들은 리듬의 두더지를 잡아요','mole'],[24,'내 연주가 악보로','친 리듬이 바로 악보로 적혀요','write'],[25,'리듬 몬스터 보스전','리듬으로 몬스터를 물리쳐요','boss'],[26,'리듬 챌린지','친구 리듬에 도전해요','chal']]]];
+const ACT={chal:{name:'리듬 챌린지',cue:'친구가 만든 리듬에 도전해요'},pic:{name:'그림 리듬',cue:'그림을 보며 말하고, 소리를 듣고, 그림을 음표로 바꿔요'},wall:{name:'우리 반 담벼락',cue:''},boss:{name:'리듬 몬스터 보스전',cue:'몬스터의 리듬 공격을 똑같이 쳐서 되받아쳐요'},write:{name:'내 연주가 악보로',cue:'치는 대로 악보에 적혀요. 카드와 똑같이 적히게 쳐요'},mole:{name:'말리듬 두더지',cue:'리듬을 듣고, 같은 리듬 카드를 든 두더지를 잡아요'},spot:{name:'틀린 소리 찾기',cue:'악보를 보며 듣고, 다르게 들린 박을 찾아 눌러요'},simon:{name:'리듬 사이먼',cue:'앵무새가 친 리듬을 기억해서 똑같이! 맞히면 한 조각씩 길어져요'},tet:{name:'리듬 테트리스',cue:'음표 블록으로 4박 마디를 꽉 채우면 연주되며 사라져요'},rope:{name:'리듬 줄넘기',cue:'줄이 바닥에 닿는 소리에 맞춰 톡! 빠르기가 바뀌어도 따라가요'},keep:{name:'박 이어가기',cue:'소리가 사라져도 같은 빠르기로 계속 쳐요'},echo:{name:'메아리 리듬',cue:'북소리를 듣고 바로 똑같이 돌려줘요'},test:{name:'리듬 수행평가',cue:'말리듬 · 음표 길이 · 박자 · 듣고 쓰기 · 연주를 차례로 해요'},free:{name:'자유 만들기',cue:''},song:{name:'여덟 마디 노래 만들기',cue:''},mel:{name:'가락 오스티나토',cue:''},ens:{name:'오스티나토 합주',cue:''},osti:{name:'리듬 오스티나토',cue:''},say:{name:'말리듬 익히기',cue:'타·티·탐·쉼으로 리듬을 말해요'},rc:{name:'리듬 연주기',cue:''},mc:{name:'가락 연주기',cue:''},dict:{name:'리듬 맞추기',cue:'잘 듣고 들은 리듬을 똑같이 놓아요'},bar:{name:'박자에 맞는 리듬 만들기',cue:'박자표에 맞게 두 마디를 채워요'},eq:{name:'음표·쉼표 등식 만들기',cue:'위와 길이가 같게 아래 상자를 채워요'},hold:{name:'음표 길이감 익히기',cue:'1에 맞춰 누르고, 길이가 끝나면 떼요'},beat:{name:'일정박과 리듬 치기',cue:''},play:{name:'리듬 수행하기',cue:'듣고, 예비박에 맞춰 똑같이 연주해요'},sight:{name:'악보만 보고 치기',cue:'악보를 읽고, 예비박에 맞춰 연주해요'}};
 let act='play';
 /* 오래된 외국 민요 가락에 새로 지은 노랫말을 붙였다. 글자는 음이름, 숫자는 박.
    노랫말을 바꾸려면 띄어쓰기를 뺀 글자 수를 음의 수와 같게 맞춘다(나비야 27, 비행기 25, 작은 별 14). */
@@ -672,8 +712,8 @@ function unlock(){
 let off=store.get('off',null)??store.get('lat',null);
 const latency=()=>Math.min(.3,(ac&&(ac.outputLatency||ac.baseLatency)||0)+.02); // 화면을 소리에 맞출 때만 쓴다
 let mic=null,micTap=false,calMode='tap',moff=store.get('moff',null),mth=store.get('mth',null);
-const CLAP=new Set(['beat','keep','echo','pic','play','sight','simon','boss']);
-const clapOn=()=>opt.clap==='mic'&&CLAP.has(act)&&(act!=='pic'||opt.ptype==='tap');
+const CLAP=new Set(['beat','keep','echo','pic','play','sight','simon','boss','chal']);
+const clapOn=()=>opt.clap==='mic'&&CLAP.has(act)&&(act!=='pic'||opt.ptype==='tap')&&!(act==='chal'&&CH.pad);
 const offNow=()=>clapOn()&&mic?(moff??.12):(off??latency()+.06);
 function tick(){ // 소리 시계와 화면 시계의 차이를 계속 잰다
   if(!ac||ac.state!=='running'){samples=[];return}
@@ -815,9 +855,9 @@ const setCue=(t,num,go)=>{if($('cueText').textContent!==t)$('cueText').textConte
 function show(id){
   for(const p of document.querySelectorAll('.pane'))p.hidden=p.id!==id;
   $('pad').hidden=id!=='pad';
-  $('hub').hidden=true;$('app').classList.remove('hubon');$('wall').hidden=true;$('app').classList.remove('wallon');
+  $('hub').hidden=true;$('app').classList.remove('hubon');$('wall').hidden=true;$('chal').hidden=true;$('app').classList.remove('wallon');
   $('app').classList.toggle('molem',id==='p-mole');$('app').classList.toggle('fitb',id==='p-comp'||id==='p-ens');$('app').classList.toggle('fitp',id==='p-home');$('app').classList.toggle('fk',id==='p-comp'&&(fStaff()||!!comp&&['m','s'].includes(comp.kind)));$('app').classList.toggle('eqm',id==='p-pic'||id==='p-tet'||id==='p-spot'||id==='p-eq'||id==='p-comp'||id==='p-ens');$('app').classList.toggle('setup',['p-home','p-battle','p-join','p-lobby','p-final'].includes(id));
-  $('back').hidden=id!=='p-home';$('app').classList.toggle('song',(act==='beat'||(act==='play'||act==='sight'||act==='test')&&opt2().bars>1)&&id==='pad');
+  $('back').hidden=id!=='p-home';$('app').classList.toggle('song',(act==='beat'||(act==='play'||act==='sight'||act==='test'||act==='chal')&&opt2().bars>1)&&id==='pad');
   $('micpill').hidden=!(id==='pad'&&mic&&clapOn());
   if(id==='pad'){$('pad').dataset.inst=tool();$('pad').focus({preventScroll:true})}
 }
@@ -834,7 +874,7 @@ function play(rh,t0,done){ // t0: 소리 시계로 첫 예비박이 울리는 �
   if(sus)clickS(R.end,true,.8); // 마지막 긴 음표를 떼는 때를 알려 준다
   view={rh,sus,sweep:0,marks:null,taps:[],beat:-1};cur=R;phase='play';draw();show('pad');
 }
-let room=null; const opt2=()=>TEST?TEST.cfg:room?room.cfg:opt, // 평가 방에서는 평가 설정이 먼저
+let room=null,CHP=null; const opt2=()=>CHP||(TEST?TEST.cfg:room?room.cfg:opt), // 평가 방에서는 평가 설정이 먼저
   tool=()=>act==='keep'||act==='echo'||act==='rope'?'stick':act==='beat'?opt2().hand:act==='hold'?opt2().sus:opt2().inst;
 function frame(){
   tick();
@@ -1112,7 +1152,7 @@ async function soloSong(next){
   hint();
 }
 function result(tip){
-  $('resTip').textContent=tip;if(act==='pic'){$('b-listen').hidden=true;$('b-again').textContent='처음으로';$('b-next').textContent='한 판 더';show('p-result');return}if(EQACT[act]){$('b-listen').hidden=true;$('b-again').textContent='처음으로';$('b-next').textContent='한 판 더';show('p-result');return}if(act==='keep'||act==='echo'||act==='rope'||act==='tet'||act==='simon'||act==='spot'||act==='mole'||act==='write'||act==='boss'){$('b-listen').hidden=true;$('b-again').textContent=act==='echo'?'같은 리듬으로 한 번 더':'처음으로';$('b-next').textContent=act==='echo'?'새 리듬으로':act==='rope'||act==='tet'||act==='simon'||act==='spot'||act==='mole'||act==='write'||act==='boss'?'다시 도전':'한 번 더';show('p-result');return}if(act==='hold'){$('b-listen').hidden=true;$('b-again').textContent='같은 음표로 한 번 더';$('b-next').textContent='새 음표로';show('p-result');return}const other=act==='beat'&&opt.goal!=='mix';$('b-listen').hidden=act!=='sight'&&!other;$('b-listen').textContent=other?`이 노래로 ${opt.goal==='b'?'리듬':'일정박'} 치기`:'바른 연주 들어 보기';$('b-listen').disabled=false;
+  $('resTip').textContent=tip;if(act==='chal'){$('b-listen').hidden=true;$('b-again').textContent='목록으로';$('b-next').textContent='🔥 다시 도전';show('p-result');return}if(act==='pic'){$('b-listen').hidden=true;$('b-again').textContent='처음으로';$('b-next').textContent='한 판 더';show('p-result');return}if(EQACT[act]){$('b-listen').hidden=true;$('b-again').textContent='처음으로';$('b-next').textContent='한 판 더';show('p-result');return}if(act==='keep'||act==='echo'||act==='rope'||act==='tet'||act==='simon'||act==='spot'||act==='mole'||act==='write'||act==='boss'){$('b-listen').hidden=true;$('b-again').textContent=act==='echo'?'같은 리듬으로 한 번 더':'처음으로';$('b-next').textContent=act==='echo'?'새 리듬으로':act==='rope'||act==='tet'||act==='simon'||act==='spot'||act==='mole'||act==='write'||act==='boss'?'다시 도전':'한 번 더';show('p-result');return}if(act==='hold'){$('b-listen').hidden=true;$('b-again').textContent='같은 음표로 한 번 더';$('b-next').textContent='새 음표로';show('p-result');return}const other=act==='beat'&&opt.goal!=='mix';$('b-listen').hidden=act!=='sight'&&!other;$('b-listen').textContent=other?`이 노래로 ${opt.goal==='b'?'리듬':'일정박'} 치기`:'바른 연주 들어 보기';$('b-listen').disabled=false;
   $('b-again').textContent=act==='beat'?'이 노래 한 번 더':'같은 리듬 한 번 더';$('b-next').textContent=act==='beat'?'다음 노래':'다음 리듬';show('p-result');
 }
 
@@ -3114,6 +3154,10 @@ function appBack(){ // 앞 화면으로 갔으면 true
   if(!$('who').hidden){if(myName)$('who').hidden=true;return true}
   if(drag){if(drag.g)drag.g.remove();drag=null}
   if(!$('wall').hidden){wallLeave();return true}
+  if(!$('cmake').hidden){$('cmake').hidden=true;return true}
+  if(!$('cview').hidden){chViewClose();return true}
+  if(!$('chal').hidden){chLeave();return true}
+  if(act==='chal'&&phase!=='join'&&phase!=='hub'&&room){chBack();return true}
   if(phase==='join'){from==='hub'?hub():from==='test'?home():battleMenu();return true} // 번호 넣는 화면: 화면의 '뒤로'와 같게 // 2026-12-13 담벼락에서 뒤로 → 처음 화면
   if(phase==='hub'){if(hubView!=='top'){hub('top');return true}return false} // 처음 화면이면 false → 종료 묻기
   if(phase==='calmenu'||phase==='cal'||cal){token++;hush();cal=null;goBack();return true}
@@ -3141,11 +3185,11 @@ const TPW='1111';
 const GPW='0000',GAMES=['rope','tet','simon','spot','mole','write','boss'];let pwFor='test',pwNext=null,gOk=true; // 2026-12-13 게임 비밀번호 없앰(선생님 요청) // 게임 잠금: 처음 화면에서 들어올 때마다 묻고, 게임 화면 안에서는 다시 묻지 않는다
 const XPW='1190'; // 선생님 전용·담벼락 만들기
 let tSolo=false; // 평가하기: 학생은 방 번호로만. 선생님 전용에서 '혼자 평가하기'를 누른 기기만 혼자 평가 단추가 보인다
-function pwAsk(k='test'){pwFor=k;$('pw-h').textContent=k==='game'?'🎮 리듬 게임':k==='tea'?'👩‍🏫 선생님 전용':k==='wall'?'🧱 담벼락 만들기':'📝 리듬 수행평가';$('pw-p').textContent=k==='tea'||k==='wall'?'선생님 비밀번호를 써요.':'선생님이 알려 준 비밀번호를 써요.';$('pw-in').value='';$('pw-err').textContent='';$('pw').hidden=false;setTimeout(()=>$('pw-in').focus(),50)}
-function pwCheck(){const v=$('pw-in').value.trim();if(pwFor==='tea'&&v===XPW){$('pw').hidden=true;$('teao').hidden=false;return}if(pwFor==='wall'&&v===XPW){$('pw').hidden=true;wOk=true;openAct('wall');return}if(pwFor==='game'&&v===GPW){$('pw').hidden=true;gOk=true;const n=pwNext;pwNext=null;if(n)openAct(n);else hub('game');return}
+function pwAsk(k='test'){pwFor=k;$('pw-h').textContent=k==='chal'?'🔥 리듬 챌린지 · 선생님':k==='game'?'🎮 리듬 게임':k==='tea'?'👩‍🏫 선생님 전용':k==='wall'?'🧱 담벼락 만들기':'📝 리듬 수행평가';$('pw-p').textContent=k==='tea'||k==='wall'||k==='chal'?'선생님 비밀번호를 써요.':'선생님이 알려 준 비밀번호를 써요.';$('pw-in').value='';$('pw-err').textContent='';$('pw').hidden=false;setTimeout(()=>$('pw-in').focus(),50)}
+function pwCheck(){const v=$('pw-in').value.trim();if(pwFor==='tea'&&v===XPW){$('pw').hidden=true;$('teao').hidden=false;return}if(pwFor==='wall'&&v===XPW){$('pw').hidden=true;wOk=true;openAct('wall');return}if(pwFor==='chal'&&v===XPW){$('pw').hidden=true;CH.tea=true;chDraw();if(CH.view)chViewDraw();toast('선생님: ✕로 리듬을 지울 수 있어요');return}if(pwFor==='game'&&v===GPW){$('pw').hidden=true;gOk=true;const n=pwNext;pwNext=null;if(n)openAct(n);else hub('game');return}
   if(pwFor==='test'&&v===TPW){$('pw').hidden=true;pwOk=true;openAct('test');pwOk=false}else{$('pw-err').textContent='비밀번호가 달라요';$('pw-in').value='';$('pw-in').focus()}}
 let pwOk=false;
-function openAct(a){if(GAMES.includes(a)&&!gOk){if(phase!=='hub')hub('top');pwNext=a;pwAsk('game');return}setAct(a);go(a);phase='home';if(a==='ens'){ensOpen();return}if(a==='wall'){if(!wOk){hub();return}wOk=false;wallHome();return}if(COMPACT[a]){compOpen(COMPACT[a]);return}home();hint()}
+function openAct(a){if(a==='chal'){chOpen();return}if(GAMES.includes(a)&&!gOk){if(phase!=='hub')hub('top');pwNext=a;pwAsk('game');return}setAct(a);go(a);phase='home';if(a==='ens'){ensOpen();return}if(a==='wall'){if(!wOk){hub();return}wOk=false;wallHome();return}if(COMPACT[a]){compOpen(COMPACT[a]);return}home();hint()}
 let hubView='top';
 function actFit(){ // 2026-12-13 폰 세로: 두 줄로 꺾이는 활동 이름은 가운데 띄어쓰기에서 나눠 숫자와 함께 가운데 정렬
   for(const s of document.querySelectorAll('#hub .act>span')){let an=s.querySelector('.an');
@@ -3287,7 +3331,7 @@ const ERR={none:'그 번호의 방이 없어요. 번호를 다시 확인해요.'
 function battleMenu(){phase='menu';leaveRoom();sample();setCue('같이 배틀하기');$('quit').hidden=false;$('strip').hidden=true;$('stat1').hidden=$('stat2').hidden=true;$('netNote').textContent=net.label;$('netErr').textContent='';show('p-battle')}
 function enter(code,slot){
   room={code,slot,cfg:opt,data:null,started:0,score:0};$('quit').hidden=false;
-  net.watch(code,v=>{if(room&&room.code===code){if(!v){battleMenu();$('netErr').textContent='방이 닫혔어요.';return}room.data=v;room.cfg={meter:v.meter,bpm:v.bpm,level:v.level,inst:TOOL.some(t=>t[0]===v.inst)?v.inst:'stick',hand:v.hand==='drum'?'drum':'stick',song:SONGS[v.song]?v.song:'fly',goal:BEATCUE[v.goal]?v.goal:'b',sus:v.sus==='key'?'key':'rec',bars:[1,2,4].includes(v.bars)?v.bars:1,etype:EQTYPE.some(x=>x[0]===v.etype)?v.etype:'one',dbars:v.dbars===2?2:1,stype:STYPE.some(x=>x[0]===v.stype)?v.stype:'write',btype:BTYPE.some(x=>x[0]===v.btype)?v.btype:'fill',bmeter:[0,2,3,4].includes(v.bmeter)?v.bmeter:0,gst:GSTAGE[v.act]&&Number.isInteger(v.gst)&&v.gst>=0&&v.gst<GSTAGE[v.act].length?v.gst:0};if(GSTAGE[v.act])room.cfg[v.act+'St']=room.cfg.gst;if(act!==v.act&&ACT[v.act]){setAct(v.act);go(v.act)}$('title').textContent=ACT[act].name;onRoom()}});
+  net.watch(code,v=>{if(room&&room.code===code){if(!v){if(act==='chal'){room=null;chLeave();toast('담벼락이 닫혀서 챌린지도 닫혔어요');return}battleMenu();$('netErr').textContent='방이 닫혔어요.';return}room.data=v;room.cfg={meter:v.meter,bpm:v.bpm,level:v.level,inst:TOOL.some(t=>t[0]===v.inst)?v.inst:'stick',hand:v.hand==='drum'?'drum':'stick',song:SONGS[v.song]?v.song:'fly',goal:BEATCUE[v.goal]?v.goal:'b',sus:v.sus==='key'?'key':'rec',bars:[1,2,4].includes(v.bars)?v.bars:1,etype:EQTYPE.some(x=>x[0]===v.etype)?v.etype:'one',dbars:v.dbars===2?2:1,stype:STYPE.some(x=>x[0]===v.stype)?v.stype:'write',btype:BTYPE.some(x=>x[0]===v.btype)?v.btype:'fill',bmeter:[0,2,3,4].includes(v.bmeter)?v.bmeter:0,gst:GSTAGE[v.act]&&Number.isInteger(v.gst)&&v.gst>=0&&v.gst<GSTAGE[v.act].length?v.gst:0};if(GSTAGE[v.act])room.cfg[v.act+'St']=room.cfg.gst;if(act!==v.act&&ACT[v.act]&&!(act==='chal'&&v.kind==='wall')){setAct(v.act);go(v.act)}$('title').textContent=ACT[act].name;onRoom()}});
 }
 function leaveRoom(){if(!room)return;const x=room;room=null;Promise.resolve(net.leave(x.code,x.slot)).catch(()=>{})}
 const nm=(i,p)=>typeof p.nm==='string'&&p.nm.trim()?esc(p.nm.slice(0,10)):INST[i][0];
@@ -3310,7 +3354,7 @@ async function key(k){
 }
 const meterTxt=()=>GSTAGE[act]&&GAMES.includes(act)?`${room.cfg.gst+1}단계 '${GSTAGE[act][room.cfg.gst].name}' · ${GBT}초 동안 누가 더 많이 ${GDO[act]}`:act==='say'?`${STYPE.find(x=>x[0]===room.cfg.stype)[1]}, ${room.cfg.bmeter?room.cfg.bmeter+'/4박자':'여러 박자'}, ${EQSEC}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:act==='dict'?`${room.cfg.bmeter?room.cfg.bmeter+'/4박자':'여러 박자'} ${room.cfg.dbars}마디, ${eqSec()}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:act==='bar'?`${BTYPE.find(x=>x[0]===room.cfg.btype)[1]}, ${room.cfg.bmeter?room.cfg.bmeter+'/4박자':'여러 박자'}, ${EQSEC}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:act==='eq'?`${EQTYPE.find(x=>x[0]===room.cfg.etype)[1]} ${EQSEC}초, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}`:`${act==='hold'?'4/4박자':act==='beat'?SONGS[room.cfg.song].name+' '+GOAL.find(g=>g[0]===room.cfg.goal)[1]:room.cfg.meter+'/4박자 '+room.cfg.bars+'마디'}, ${BPM.find(b=>b[0]===room.cfg.bpm)?.[1]??''}, ${LEVEL.find(l=>l[0]===room.cfg.level)?.[1]??''}, ${TOOL.find(t=>t[0]===tool())[1]}`;
 function onRoom(){
-  const v=room.data;if(v.kind==='exam'){xRoom();return}if(v.kind==='wall'){wallRoom();return}
+  const v=room.data;if(act==='chal'){v.kind==='wall'?chRoom():chBad();return}if(v.kind==='exam'){xRoom();return}if(v.kind==='wall'){wallRoom();return}
   if(v.status==='play'){if(room.started!==v.startAt){room.started=v.startAt;runBattle(v)}strip();if(phase==='final')final();return}
   const cnt=here().length,host=room.slot===0,h0=seats()[0].p;
   if(phase!=='lobby')pose(room.cfg);
@@ -3439,7 +3483,8 @@ const PICA={beat:PIC[1],hold:PIC[2],say:PIC[3],eq:PIC[4],bar:PIC[5],play:PIC[6],
   write:`<rect x="14" y="6" width="132" height="40" rx="7" fill="#162A9C" stroke="#fff" stroke-width="3"/><path d="M47 8v36M80 8v36M113 8v36" stroke="#fff" stroke-width="1.5"/>${[30,63].map(x=>`<ellipse cx="${x}" cy="36" rx="6" ry="4.4" fill="#fff" transform="rotate(-22 ${x} 36)"/><path d="M${x+5} 35V16" stroke="#fff" stroke-width="2"/>`).join('')}<text x="122" y="64" font-size="26" text-anchor="middle">✍️</text><circle cx="44" cy="60" r="8" fill="#FFD326" stroke="${K}" stroke-width="2.5"/>`,
   mole:`<ellipse cx="80" cy="54" rx="46" ry="6" fill="#121B52"/><rect x="62" y="22" width="36" height="36" rx="17" fill="#8A5A34" stroke="#3E2414" stroke-width="3"/><circle cx="74" cy="32" r="2.6" fill="#121B52"/><circle cx="86" cy="32" r="2.6" fill="#121B52"/><ellipse cx="80" cy="38" rx="4" ry="3" fill="#FF8FA3"/><rect x="48" y="2" width="64" height="18" rx="5" fill="#fff" stroke="${K}" stroke-width="2.5"/><text x="80" y="16" font-size="13" text-anchor="middle" fill="${K}" font-family="'Do Hyeon',sans-serif">타 티티</text><text x="128" y="34" font-size="24" text-anchor="middle">🔨</text>`,
  spot:`<g stroke="#fff" stroke-width="3"><rect x="16" y="10" width="128" height="40" rx="7" fill="#162A9C"/><path d="M48 12v36M80 12v36M112 12v36" stroke-width="1.5"/></g><rect x="84" y="13" width="24" height="34" rx="5" fill="#FFD326" fill-opacity=".35" stroke="#FFD326" stroke-width="3"/><text x="132" y="58" font-size="26" text-anchor="middle">🔍</text>`,
- rope:`<path d="M18 14Q80 76 142 14" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><text x="80" y="44" font-size="30" text-anchor="middle">🐰</text>`};PICA.pic=`${[30,80,130].map((x,i)=>`<path d="M${x} 56C${x-11} 49 ${x-6} 40 ${x} 46C${x+6} 40 ${x+11} 49 ${x} 56Z" fill="#FF8FA3"/>`).join('')}<text x="30" y="34" font-size="24" text-anchor="middle">🐻</text><text x="70" y="32" font-size="17" text-anchor="middle">🐰</text><text x="90" y="32" font-size="17" text-anchor="middle">🐰</text><text x="130" y="34" font-size="22" text-anchor="middle" opacity=".6">🤫</text>`;PICA.wall=`<g fill="#fff" stroke="#121B52" stroke-width="2.5"><rect x="22" y="8" width="34" height="26" rx="5" transform="rotate(-6 39 21)"/><rect x="64" y="14" width="34" height="26" rx="5"/><rect x="106" y="6" width="34" height="26" rx="5" transform="rotate(5 123 19)"/></g><g fill="#121B52"><circle cx="34" cy="25" r="3.4"/><circle cx="44" cy="24" r="3.4"/><circle cx="78" cy="31" r="3.4"/><circle cx="118" cy="23" r="3.4"/><circle cx="128" cy="24" r="3.4"/></g><path d="M36 24V14M46 23V13M80 30V20M120 22V12M130 23V13" stroke="#121B52" stroke-width="2"/><path d="M14 50H146" stroke="#121B52" stroke-width="3" stroke-linecap="round" opacity=".35"/>`;
+ rope:`<path d="M18 14Q80 76 142 14" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><text x="80" y="44" font-size="30" text-anchor="middle">🐰</text>`};PICA.pic=`${[30,80,130].map((x,i)=>`<path d="M${x} 56C${x-11} 49 ${x-6} 40 ${x} 46C${x+6} 40 ${x+11} 49 ${x} 56Z" fill="#FF8FA3"/>`).join('')}<text x="30" y="34" font-size="24" text-anchor="middle">🐻</text><text x="70" y="32" font-size="17" text-anchor="middle">🐰</text><text x="90" y="32" font-size="17" text-anchor="middle">🐰</text><text x="130" y="34" font-size="22" text-anchor="middle" opacity=".6">🤫</text>`;PICA.chal=`<path d="M80 56c-16 0-24-11-21-24 2-9 9-13 9-22 7 5 10 11 9 17 3-3 4-7 4-11 10 8 16 17 14 26-2 9-7 14-15 14z" fill="#FF7A45" stroke="#121B52" stroke-width="2.5"/><path d="M80 54c-7 0-11-5-9-11 1-4 5-6 5-11 6 4 9 9 8 14-1 5-1 8-4 8z" fill="#FFD326"/><g fill="#fff" stroke="#121B52" stroke-width="2"><ellipse cx="30" cy="44" rx="8" ry="6"/><path d="M37 44V14" fill="none"/><ellipse cx="126" cy="40" rx="8" ry="6"/><path d="M133 40V10l14 6" fill="none"/></g><text x="30" y="14" font-size="14" text-anchor="middle">🏆</text>`;
+PICA.wall=`<g fill="#fff" stroke="#121B52" stroke-width="2.5"><rect x="22" y="8" width="34" height="26" rx="5" transform="rotate(-6 39 21)"/><rect x="64" y="14" width="34" height="26" rx="5"/><rect x="106" y="6" width="34" height="26" rx="5" transform="rotate(5 123 19)"/></g><g fill="#121B52"><circle cx="34" cy="25" r="3.4"/><circle cx="44" cy="24" r="3.4"/><circle cx="78" cy="31" r="3.4"/><circle cx="118" cy="23" r="3.4"/><circle cx="128" cy="24" r="3.4"/></g><path d="M36 24V14M46 23V13M80 30V20M120 22V12M130 23V13" stroke="#121B52" stroke-width="2"/><path d="M14 50H146" stroke="#121B52" stroke-width="3" stroke-linecap="round" opacity=".35"/>`;
 const STEMO={'리듬 게임':'🎮',느끼기:'💓',알기:'💡',연주하기:'🥁',연주기:'🎹',만들기:'✏️'};
 $('hubg').insertAdjacentHTML('beforeend',STAGES.map(([t,l],i)=>l.some(x=>x[3])?`<div class="col c${i}"><h3>${STEMO[t]||''} ${t}</h3>${l.filter(x=>x[3]).map(([n,name,sub,k])=>`<button class="act" id="act-${n}" data-act="${k}"><svg viewBox="0 0 160 60" aria-hidden="true">${PICA[k]}</svg><i>${n}</i><span>${name}<small>${sub}</small></span></button>`).join('')}</div>`:'').join(''));
 $('hub').classList.toggle('has3',!!document.querySelector('#hub .c3'));
@@ -3522,7 +3567,7 @@ function ensPostSvg(p,Wd,cur){ // 합주 카드: 파트마다 한 줄(악기 그
     h+=`<text x="${lw/2}" y="${y+H*.42}" text-anchor="middle" dominant-baseline="middle" font-size="${Math.min(lw*.62,30)}">${ins[2]}</text><g transform="translate(${lw},${y})">${sv.replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'')}</g>`;y+=H});
   return`<svg viewBox="0 0 ${Wd} ${y}" aria-hidden="true">${h}</svg>`}
 function postSvg(p,Wd,cur){if(p.parts&&p.parts.length)return ensPostSvg(p,Wd,cur); // 카드·확대 화면의 작은 악보: 리듬상자 + 아래 글자(가락은 계이름, 리듬은 가사나 말리듬)
-  const m=p.meter||4,its=p.items,tot=its.reduce((a,e)=>a+e.d,0),bars=Math.max(1,Math.ceil(tot/m-1e-9)),per=Math.min(Wd>=600?4:2,bars),rows=Math.ceil(bars/per),
+  const m=p.meter||4,its=p.items,tot=its.reduce((a,e)=>a+e.d,0),bars=Math.max(1,p.bars||0,Math.ceil(tot/m-1e-9)),per=Math.min(Wd>=600?4:2,bars),rows=Math.ceil(bars/per),
     pad=6,bw=(Wd-2*pad-(per-1)*6)/(per*m),bh=Math.min(bw*1.25,Wd>=600?110:70),fs=Math.max(10,Math.min(bw*.42,Wd>=600?26:15)),rowH=bh+fs*1.5+8,H=rows*rowH+4,s=Math.min(bh*.2,bw*.22,22);
   let h='';
   for(let k=0;k<bars;k++){const r=Math.floor(k/per),c=k%per;h+=rhythmBox(pad+c*(m*bw+6),4+r*rowH,bw,bh,m)}
@@ -3599,6 +3644,97 @@ async function wPost(){const o=W.pick&&W.pick.sel;if(!o||!room)return;const tb=d
   $('wp-send').disabled=true;try{await net.patch(room.code,{['posts/'+id]:post});$('wpick').hidden=true;toast('담벼락에 올렸어요 🧱')}catch{$('wp-err').textContent=ERR.net}$('wp-send').disabled=false}
 function wallLeave(){wStop();wZoomClose();$('wpick').hidden=true;hub()}
 
+/* ===== 🔥 리듬 챌린지 (2026-12-22, 선생님 요청) =====
+   담벼락 방(번호 네 자리) 안 ch/아이디 에 친구가 만든 리듬을, ch/아이디/sc/별명 에 도전 기록을 둔다.
+   누구나 올리고(만든 사람이 먼저 성공하지 않아도 됨) 도전한다. 지우기: 선생님(비밀번호)·담벼락을 연 기기·올린 기기. */
+const CHBPM=[[60,'느리게'],[76,'보통'],[92,'빠르게'],[112,'🔥 아주 빠르게']];
+const CHTILE=[{k:'n',d:1},{k:'n',d:.5,two:1},{k:'n',d:.5},{k:'n',d:1.5},{k:'n',d:2},{k:'n',d:3},{k:'n',d:4},{k:'r',d:1},{k:'r',d:.5},{k:'r',d:2}];
+let CH={tea:false,mk:null,view:null,run:false,pad:false,ls:0};
+const chKey=n=>'n_'+encodeURIComponent((n||'익명').slice(0,10)).replace(/\./g,'%2E');
+const chBpmName=b=>(CHBPM.find(x=>x[0]===b)||[0,b+''])[1];
+const chList=()=>{const v=room&&room.data&&room.data.ch||{};return Object.entries(v).filter(([,c])=>c&&Array.isArray(c.items)&&c.items.length&&[2,3,4].includes(c.meter)).map(([id,c])=>({...c,id})).sort((a,b)=>(b.at||0)-(a.at||0))};
+function chStat(c){let n=0,ok=0;const R=Object.entries(c.sc||{}).map(([k,s])=>({k,...s}));R.forEach(s=>{n+=s.n||0;ok+=s.ok||0});return{n,ok,rank:R.filter(s=>s.best>0).sort((a,b)=>b.best-a.best||(a.t||0)-(b.t||0))}}
+const chHot=st=>{if(st.n<3)return'🆕 새 문제';const r=st.ok/st.n;return r>=.6?'🌶️':r>=.3?'🌶️🌶️':r>=.1?'🌶️🌶️🌶️':'🔥 지옥'};
+const chCan=c=>CH.tea||wHost()||store.get('chmine',[]).includes(c.id);
+function chRh(c){const m=c.meter,ev=[];let at=0;c.items.forEach((e,i)=>{const nx=c.items[i+1],pv=c.items[i-1];let beam=0;
+    if(e.k==='n'&&e.d===.5){if(at%1===0&&nx&&nx.k==='n'&&nx.d===.5)beam=1;else if(at%1===.5&&pv&&pv.k==='n'&&pv.d===.5&&(at-.5)%1===0)beam=2}
+    ev.push({k:e.k,d:e.d,at,beam});at+=e.d});
+  return{meter:m,bars:c.bars||Math.ceil(at/m),len:at,ev,key:'ch'+c.id}}
+function chOpen(){setAct('chal');go('chal');from='hub';typed='';paintTyped();$('joinErr').textContent='';$('joinH').textContent='🔥 담벼락 번호 네 자리를 눌러요';setCue('리듬 챌린지 들어가기');$('title').textContent=ACT.chal.name;$('j-wall').hidden=true;
+  const c=store.get('chcode',null);$('j-chlast').hidden=!c;if(c)$('j-chlast').textContent=`🔥 ${c} 다시 들어가기`;phase='join';show('p-join')}
+async function chLast(){const c=store.get('chcode',null);if(!c)return;$('joinErr').textContent='';
+  try{await unlock();await net.ready();const g=await net.join(c);if(typeof g==='string'){$('joinErr').textContent=g==='none'?'기간이 지나 닫힌 담벼락이에요. 새 번호를 넣어요':ERR[g];if(g==='none'){store.set('chcode',null);$('j-chlast').hidden=true}}else enter(c,g)}
+  catch{$('joinErr').textContent=ERR.net}}
+function chBad(){leaveRoom();chOpen();$('joinErr').textContent='담벼락 번호가 아니에요. 선생님이 알려 준 담벼락 번호를 넣어요'}
+function chShow(){show('p-home');$('chal').hidden=false;$('app').classList.add('wallon');$('title').textContent=ACT.chal.name;$('quit').hidden=true;$('back').hidden=false;phase='chal'}
+function chRoom(){if(CH.run)return;if(phase!=='chal'){store.set('chcode',room.code);chShow()}chDraw();if(CH.view&&!$('cview').hidden)chViewDraw()}
+function chDraw(){if(!room||$('chal').hidden)return;const L=chList(),host=CH.tea||wHost();
+  $('c-code').textContent=room.code;$('c-tea').hidden=!host;$('c-lock').textContent=CH.tea?'🔓':'🔒';$('c-empty').hidden=L.length>0;
+  $('c-list').innerHTML=L.map(c=>{const st=chStat(c),top=st.rank[0];return`<div class="ccard" data-id="${c.id}" role="button" tabindex="0"><div class="ch1"><b>${esc(c.title||'제목 없음')}</b><span class="chot">${chHot(st)}</span></div><div class="wsv">${postSvg(c,260,-1)}</div>
+    <div class="ch2"><small>${esc((c.who||'').slice(0,10))} · ${c.meter}/4 · ${chBpmName(c.bpm)}</small><small>도전 ${st.n} · 성공 ${st.ok}</small>${top?`<small class="ctop">🏆 ${esc((top.nm||'').slice(0,10))} ${top.best}점</small>`:''}${chCan(c)?`<button class="wdel" data-cdel="${c.id}">✕</button>`:''}</div></div>`}).join('')}
+function chDel(id,btn){const c=chList().find(x=>x.id===id);if(!c||!chCan(c))return;
+  if(!btn.dataset.sure){btn.dataset.sure=1;const t=btn.textContent;btn.textContent=btn.id==='cv-del'?'한 번 더 누르면 지워요':'지울까요?';setTimeout(()=>{if(btn.isConnected&&btn.dataset.sure){delete btn.dataset.sure;btn.textContent=t}},2600);return}
+  if(CH.view===id)chViewClose();Promise.resolve(net.patch(room.code,{['ch/'+id]:null})).then(()=>toast('리듬을 지웠어요')).catch(()=>toast(ERR.net))}
+function chLeave(){chViewClose();$('cmake').hidden=true;CH.run=false;CHP=null;hub('game')}
+function chBack(){token++;hush();cur=null;CH.run=false;CHP=null;$('quit').hidden=true;$('padText').textContent='';if(!room){chLeave();return}chShow();chDraw();if(CH.view&&chList().some(c=>c.id===CH.view)){chViewDraw();$('cview').hidden=false}}
+/* 소리로 들어 보기 (박 세기 한 마디 뒤 리듬스틱) */
+function chListen(c,btn){unlock().then(async()=>{await settle();hush();const m=c.meter,spb=60/(c.bpm||76),t0=ac.currentTime+.2,tot=c.items.reduce((a,e)=>a+e.d,0);
+  for(let k=0;k<m;k++)clickS(t0+k*spb,k===0,.9);for(let k=0;k<Math.ceil(tot);k++)clickS(t0+(m+k)*spb,k%m===0,.35);
+  let b=0;c.items.forEach(e=>{if(e.k==='n')hitS('stick',t0+(m+b)*spb);b+=e.d})})}
+/* 만들기 */
+function chMakeOpen(){CH.mk={meter:store.get('chm',4),bars:store.get('chb',1),bpm:76,items:[]};$('cm-title').value='';$('cm-err').textContent='';
+  $('cm-pal').innerHTML=CHTILE.map((e,i)=>`<button class="tile" data-i="${i}" aria-label="${e.two?'8분음표 둘':NOTENAME(e)}"><svg viewBox="0 0 60 60" aria-hidden="true">${e.two?glyph({k:'n',d:.5},6,46,9.5,'#121B52')+glyph({k:'n',d:.5},30,46,9.5,'#121B52'):glyph(e,16,e.k==='n'?46:32,10.5,'#121B52')}</svg>${e.two?'8분음표 둘':NOTENAME(e)}</button>`).join('');
+  chMkUI();$('cmake').hidden=false}
+function chMkUI(){const M=CH.mk,sg=(id,L,v,k)=>$(id).innerHTML=L.map(([x,t])=>`<button aria-pressed="${x===v}" data-${k}="${x}">${t}</button>`).join('');
+  sg('cm-meter',[[2,'2/4'],[3,'3/4'],[4,'4/4']],M.meter,'m');sg('cm-bars',[[1,'1마디'],[2,'2마디']],M.bars,'b');sg('cm-bpm',CHBPM,M.bpm,'v');chMkPrev()}
+function chMkPrev(){const M=CH.mk,tot=M.items.reduce((a,e)=>a+e.d,0),cap=M.meter*M.bars,left=cap-tot;
+  $('cm-prev').innerHTML=postSvg({meter:M.meter,bars:M.bars,items:M.items},600,M.items.length-1);
+  $('cm-left').textContent=left>0?`${chBeats(left)} 남았어요`:'✓ 마디가 꽉 찼어요! 제목을 쓰고 올려요'}
+const chBeats=l=>{const w=Math.floor(l+1e-9),h=l-w>1e-9;return(w?w+'박':'')+(h?(w?' 반':'반 박'):'')};
+function chAdd(i){const M=CH.mk,e=CHTILE[i];if(!M||!e)return;const tot=M.items.reduce((a,x)=>a+x.d,0),cap=M.meter*M.bars,d=e.two?1:e.d,inBar=tot%M.meter,room1=M.meter-inBar;
+  $('cm-err').textContent='';if(tot>=cap-1e-9){$('cm-err').textContent='마디가 꽉 찼어요';return}
+  if(d>room1+1e-9){$('cm-err').textContent=`이 마디에는 ${chBeats(room1)}만 남았어요`;return}
+  if(e.two)M.items.push({k:'n',d:.5},{k:'n',d:.5});else M.items.push({k:e.k,d:e.d});
+  unlock().then(()=>{if(e.k==='n')hitS('stick',ac.currentTime+.01)});chMkPrev()}
+async function chSend(){const M=CH.mk;if(!M||!room)return;const tot=M.items.reduce((a,e)=>a+e.d,0),title=$('cm-title').value.trim().slice(0,20);
+  if(Math.abs(tot-M.meter*M.bars)>1e-9){$('cm-err').textContent='마디를 끝까지 채워요';return}
+  if(!M.items.some(e=>e.k==='n')){$('cm-err').textContent='음표를 하나 이상 넣어요';return}
+  if(!title){$('cm-err').textContent='제목을 써요';$('cm-title').focus();return}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),c={at:net.now(),title,who:myName,meter:M.meter,bars:M.bars,bpm:M.bpm,items:M.items.map(e=>({k:e.k,d:e.d}))};
+  $('cm-send').disabled=true;try{await net.patch(room.code,{['ch/'+id]:c});store.set('chmine',store.get('chmine',[]).concat(id).slice(-60));store.set('chm',M.meter);store.set('chb',M.bars);$('cmake').hidden=true;toast('올렸어요! 친구들이 도전할 수 있어요 🔥')}catch{$('cm-err').textContent=ERR.net}
+  $('cm-send').disabled=false}
+/* 보기·랭킹 */
+function chViewOpen(id){CH.view=id;chViewDraw();$('cview').hidden=false}
+function chViewClose(){$('cview').hidden=true}
+function chViewDraw(){const c=chList().find(x=>x.id===CH.view);if(!c){chViewClose();return}const st=chStat(c),mk=chKey(myName);
+  $('cv-title').textContent='🔥 '+(c.title||'제목 없음');$('cv-meta').textContent=`${(c.who||'').slice(0,10)}의 리듬 · ${c.meter}/4박자 ${c.bars||1}마디 · ${chBpmName(c.bpm)} · ${chHot(st)}`;
+  $('cv-prev').innerHTML=postSvg(c,600,-1);$('cv-stat').textContent=st.n?`도전 ${st.n}번 · 성공 ${st.ok}번 (성공률 ${Math.round(st.ok/st.n*100)}%)`:'아직 아무도 도전하지 않았어요';
+  const mi=st.rank.findIndex(s=>s.k===mk),row=(s,i)=>`<li class="${s.k===mk?'me':''}"><span>${['🥇','🥈','🥉'][i]||i+1}</span><b>${esc((s.nm||'').slice(0,10))}</b><em>${s.best}점</em><small>성공 ${s.ok||0}/${s.n||0}</small></li>`;
+  $('cv-rank').innerHTML=st.rank.length?st.rank.slice(0,10).map(row).join('')+(mi>=10?row(st.rank[mi],mi):''):'<li class="none">아직 성공한 친구가 없어요. 1등이 되어 봐요!</li>';
+  const del=$('cv-del');del.hidden=!chCan(c);delete del.dataset.sure;del.textContent='🗑 이 리듬 지우기'}
+/* 도전: 9번 리듬 수행하기처럼 듣고 → 똑같이 친다 */
+async function chGo(){const c=chList().find(x=>x.id===CH.view);if(!c){chBack();return}unlock();CH.pad=false;
+  if(opt.clap==='mic'&&(mth===null||!await micOn())){CH.pad=true;toast('손뼉 맞추기를 한 기기에서만 손뼉으로 쳐요. 지금은 화면으로 쳐요')}
+  $('cview').hidden=true;CH.run=true;CHP={...opt,bpm:c.bpm||76,inst:'stick',meter:c.meter,bars:c.bars||1};
+  const rh=chRh(c),my=++token;hush();cur=null;view={rh,sweep:0,marks:null,taps:[],beat:-1};phase='wait';show('pad');$('padText').textContent='먼저 잘 들어요';setCue('곧 시작해요');$('title').textContent='🔥 '+c.title;draw();$('quit').hidden=false;
+  await settle();if(my!==token)return;
+  play(rh,ac.currentTime+.7,j=>{const tip=chScore(c.id,j);$('padText').textContent='';setTimeout(()=>{if(my===token&&phase==='result')result(tip)},900)})}
+function chScore(id,j){const c=chList().find(x=>x.id===id),pts=j.ok?j.pts:0;if(!c||!room)return(j.ok?`🎉 성공! ${pts}점. `:'')+j.tip+' (지워진 리듬이라 기록은 남지 않아요)';
+  const k=chKey(myName),o=(c.sc||{})[k]||{},prev=o.best||0,best=Math.max(prev,pts),nb=pts>prev;
+  Promise.resolve(net.patch(room.code,{['ch/'+id+'/sc/'+k]:{nm:(myName||'익명').slice(0,10),best,n:(o.n||0)+1,ok:(o.ok||0)+(j.ok?1:0),t:nb?net.now():(o.t||net.now())}})).catch(()=>toast(ERR.net));
+  if(!j.ok)return'😝 아쉬워요! '+j.tip+' 다시 도전해 봐요';
+  const others=chStat(c).rank.filter(s=>s.k!==k),place=others.filter(s=>s.best>best||s.best===best&&(s.t||0)<=(nb?net.now():(o.t||0))).length+1;
+  return`🎉 성공! ${pts}점${nb?' · 내 최고 기록!':''} 지금 ${place}등이에요. `+j.tip}
+$('c-out').onclick=chLeave;$('c-new').onclick=()=>{unlock();chMakeOpen()};$('c-lock').onclick=()=>{if(CH.tea){CH.tea=false;chDraw();toast('선생님 지우기를 껐어요');return}pwAsk('chal')};
+$('c-list').addEventListener('click',e=>{const d=e.target.closest('[data-cdel]');if(d){e.stopPropagation();chDel(d.dataset.cdel,d);return}const k=e.target.closest('.ccard');if(k){unlock();chViewOpen(k.dataset.id)}});
+$('cv-close').onclick=chViewClose;$('cv-go').onclick=chGo;$('cv-listen').onclick=()=>{const c=chList().find(x=>x.id===CH.view);if(c)chListen(c)};$('cv-del').onclick=e=>chDel(CH.view,e.currentTarget);
+$('cm-close').onclick=()=>{$('cmake').hidden=true};$('cm-send').onclick=chSend;$('cm-pal').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)chAdd(+t.dataset.i)});
+$('cm-back').onclick=()=>{if(CH.mk){CH.mk.items.pop();$('cm-err').textContent='';chMkPrev()}};$('cm-clear').onclick=()=>{if(CH.mk){CH.mk.items=[];$('cm-err').textContent='';chMkPrev()}};
+$('cm-listen').onclick=()=>{const M=CH.mk;if(M&&M.items.length)chListen(M)};
+for(const[id,k,f]of[['cm-meter','m',v=>{CH.mk.meter=v;CH.mk.items=[]}],['cm-bars','b',v=>{CH.mk.bars=v;const cap=CH.mk.meter*v;let t=0;CH.mk.items=CH.mk.items.filter(e=>(t+=e.d)<=cap+1e-9)}],['cm-bpm','v',v=>{CH.mk.bpm=v}]])
+  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!CH.mk)return;f(+b.dataset[k]);$('cm-err').textContent='';chMkUI()});
+$('j-chlast').onclick=chLast;
+
 $('w-new').onclick=wallCreate;
 {let lp=null,fired=false;const L=$('w-list'),showX=c=>{for(const r of L.querySelectorAll('.wli'))r.querySelector('.wlx').hidden=r.dataset.row!==c};
  L.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-wc]');if(!b)return;fired=false;clearTimeout(lp);lp=setTimeout(()=>{fired=true;showX(b.dataset.wc);navigator.vibrate&&navigator.vibrate(30)},600)});
@@ -3638,16 +3774,16 @@ for(const[pid,src,live]of[['pal','eq',()=>eqLive()],['cpal','comp',()=>phase==='
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>10){const g=document.createElement('div');g.className='ghost';g.innerHTML=drag.el.querySelector('svg')?drag.el.querySelector('svg').outerHTML:`<b class="gt">${drag.el.textContent}</b>`;document.body.append(g);drag.g=g}if(drag.g){const f=zf(document.body);drag.g.style.left=e.clientX/f+'px';drag.g.style.top=e.clientY/f+'px'}});
 for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.g){if(k==='pointerup')d.src==='comp'?compAdd(d.i):eqAdd(d.i);return}d.g.remove();const b=$('sheet').getBoundingClientRect();if(k==='pointerup'&&e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)d.src==='comp'?compDrop(d.i,e.clientX,e.clientY):eqAdd(d.i)});
 $('b-listen').onclick=()=>{if(act!=='beat')return listen();opt.goal=opt.goal==='b'?'r':'b';store.set('opt',opt);press('s-goal',GOAL,'goal');bestBeat=0;soloSong()};
-$('b-next').onclick=()=>act==='test'?testTable():act==='pic'?soloPic():EQACT[act]?soloEq():act==='tet'?soloTet():act==='simon'?soloSimon():act==='spot'?soloSpot():act==='mole'?soloMole():act==='write'?soloWrite():act==='boss'?soloBoss():act==='rope'?soloRope():act==='keep'?soloKeep():act==='echo'?soloEcho():act==='hold'?soloHold():act==='beat'?soloSong(true):soloRound();$('b-again').onclick=()=>act==='pic'||EQACT[act]||act==='keep'||act==='rope'||act==='tet'||act==='simon'||act==='spot'||act==='mole'||act==='write'||act==='boss'?home():act==='echo'?soloEcho(true):act==='hold'?soloHold(true):act==='beat'?soloSong():soloRound(true);
+$('b-next').onclick=()=>act==='chal'?chGo():act==='test'?testTable():act==='pic'?soloPic():EQACT[act]?soloEq():act==='tet'?soloTet():act==='simon'?soloSimon():act==='spot'?soloSpot():act==='mole'?soloMole():act==='write'?soloWrite():act==='boss'?soloBoss():act==='rope'?soloRope():act==='keep'?soloKeep():act==='echo'?soloEcho():act==='hold'?soloHold():act==='beat'?soloSong(true):soloRound();$('b-again').onclick=()=>act==='chal'?chBack():act==='pic'||EQACT[act]||act==='keep'||act==='rope'||act==='tet'||act==='simon'||act==='spot'||act==='mole'||act==='write'||act==='boss'?home():act==='echo'?soloEcho(true):act==='hold'?soloHold(true):act==='beat'?soloSong():soloRound(true);
 $('b-cal').onclick=()=>{unlock();from='home';calOpen()};$('b-calgo').onclick=()=>{unlock();calGo()};$('b-calback').onclick=goBack;
 $('b-battle').onclick=async()=>{unlock();if(!await clapReady())return;battleMenu()};$('b-make').onclick=makeRoom;
-const openJoin=(mode)=>{typed='';paintTyped();$('joinErr').textContent='';sample();const M=mode==='wall'?['🧱 담벼락 번호 네 자리를 눌러요','우리 반 담벼락 들어가기']:mode==='test'?['📝 평가 방 번호 네 자리를 눌러요','평가 방 들어가기']:['친구 방 번호 네 자리를 눌러요','친구 방 들어가기'];$('joinH').textContent=M[0];setCue(M[1]);if(mode==='wall'){setAct('wall');$('title').textContent=ACT.wall.name}$('j-wall').hidden=mode!=='wall';phase='join';show('p-join')};
+const openJoin=(mode)=>{typed='';paintTyped();$('joinErr').textContent='';sample();const M=mode==='wall'?['🧱 담벼락 번호 네 자리를 눌러요','우리 반 담벼락 들어가기']:mode==='test'?['📝 평가 방 번호 네 자리를 눌러요','평가 방 들어가기']:['친구 방 번호 네 자리를 눌러요','친구 방 들어가기'];$('joinH').textContent=M[0];setCue(M[1]);if(mode==='wall'){setAct('wall');$('title').textContent=ACT.wall.name}$('j-wall').hidden=mode!=='wall';$('j-chlast').hidden=true;phase='join';show('p-join')};
 $('b-join').onclick=()=>{unlock();from='home';openJoin()};$('b-tjoin').onclick=()=>{unlock();from='test';openJoin('test')};$('j-wall').onclick=()=>pwAsk('wall');
 seg('x-tname',TNAME,'tname');$('b-xroom').onclick=xSetOpen;$('b-xrep').onclick=xRepOpen;$('x-items').addEventListener('change',xItemTap);$('x-make').onclick=xMake;$('x-cancel').onclick=()=>{$('xset').hidden=true};$('b-tea').onclick=()=>pwAsk('tea');$('tea-close').onclick=()=>{$('teao').hidden=true};$('teao').addEventListener('click',e=>{const b=e.target.closest('[data-tea]');if(b)teaGo(b.dataset.tea)});
 $('x-start').onclick=()=>{if(room&&room.slot===0)net.patch(room.code,{status:'play',startAt:Math.round(net.now())})};$('x-rep').onclick=xRepOpen;$('x-close').onclick=()=>{const b=$('x-close');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 닫을까요?';setTimeout(()=>{delete b.dataset.sure;b.textContent='방 닫기'},3000);return}delete b.dataset.sure;b.textContent='방 닫기';if(room&&room.data)xSave(room.data);home()};
 $('xrep-close').onclick=()=>{$('xrep').hidden=true};$('xrep-csv').onclick=xRepCSV;$('xrep-get').onclick=xImport;$('xrep-body').addEventListener('click',e=>{const t=e.target.closest('tr[data-n]');if(t){xPick=xPick===t.dataset.n?null:t.dataset.n;xRepDraw()}});
 $('xrep-clear').onclick=()=>{const b=$('xrep-clear');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 지울까요?';setTimeout(()=>{delete b.dataset.sure;b.textContent='모두 지우기'},3000);return}delete b.dataset.sure;b.textContent='모두 지우기';store.set('exams',[]);xRepDraw();toast('리포트 결과를 지웠어요')};
-$('b-start').onclick=startBattle;$('b-rematch').onclick=startBattle;$('quit').onclick=()=>COMPACT[act]||act==='ens'||act==='wall'?hub():home();
+$('b-start').onclick=startBattle;$('b-rematch').onclick=startBattle;$('quit').onclick=()=>act==='chal'?chBack():COMPACT[act]||act==='ens'||act==='wall'?hub():home();
 $('epal').addEventListener('click',e=>{const t=e.target.closest('.etile');if(t&&phase==='ens')ensPick(+t.dataset.i)});$('e-play').onclick=()=>{if(phase==='ens')ensPlay()};$('c-load').onclick=()=>olistOpen('o');$('e-list').onclick=()=>olistOpen('e');$('ol-close').onclick=()=>{$('olist').hidden=true};$('ol-list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)olistAct(b.dataset.a,b.dataset.s,+b.dataset.i,b)});
 $('e-save').onclick=ensSave;$('e-clear').onclick=()=>{if(phase!=='ens')return;ensStop();ens.parts=[];ensTiles();ensStatus();draw()};
 seg('e-bpm',BPM,'bpm',()=>{if(ens&&ens.play){ensStop();toast('빠르기를 바꿨어요. 다시 재생해요')}});seg('e-tick',[['on','박 소리 켜기'],['off','박 소리 끄기']],'etick',()=>{if(ens&&ens.play)ens.play.tick=opt.etick!=='off'});
@@ -3669,7 +3805,7 @@ addEventListener('pagehide',leaveRoom);
 const route=()=>{const h=location.hash.slice(1);if(ACT[h]){if(h!==act||phase==='hub')openAct(h)}else if(phase!=='hub')hub()};
 setAct('play');hint();phase='start';if(ACT[location.hash.slice(1)])openAct(location.hash.slice(1));else hub();paintName();if(!myName)askName();guard();
 requestAnimationFrame(frame);
-if(/selftest/.test(location.search))window.__t={get pq(){return pq},get mic(){return mic},get moff(){return moff},get mth(){return mth},get cal(){return cal},get echo(){return echo},get ac(){return ac},get comp(){return comp},get rope(){return rope},get audioAt(){return audioAt},get room(){return room},get phase(){return phase},get myName(){return myName},set myName(v){myName=v},net,store,go,BSTAGE,get wr(){return wr},wrScribe,WSTAGE,get mole(){return mole},moleHit,MSTAGE,get spot(){return spot},spotTap,spotMake,PSTAGE,get simon(){return simon},SSTAGE,simonEv,get tet(){return tet},tetMove,tetDrop,tetTo,get rope(){return rope},get keep(){return keep},get echo(){return echo},get view(){return view},get comp(){return comp},get TEST(){return TEST},testBuild,sPick,sBuild,lPool,lLoad,lKey,get ens(){return ens},ensPool,ensPick,compCheck,oWords,oSet,eqProblem,sayProblem,sayList,sayJudge,sayText,dictProblem,dictList,barProblem,barList,barJudge,eqExample,eqSum,get eq(){return view.eq},get eqRun(){return eqRun},EQP,get off(){return off},get hold(){return hold},get cal(){return cal},beatPlan,SONGS,get song(){return song1},makeRhythm,seeded,get cur(){return cur},get phase(){return phase},heardAt,audioAt,get lat(){return latency()},get ac(){return ac}};
+if(/selftest/.test(location.search))window.__t={get pq(){return pq},get CH(){return CH},get cur(){return cur},get clk(){return clk},get mic(){return mic},get moff(){return moff},get mth(){return mth},get cal(){return cal},get echo(){return echo},get ac(){return ac},get comp(){return comp},get rope(){return rope},get audioAt(){return audioAt},get room(){return room},get phase(){return phase},get myName(){return myName},set myName(v){myName=v},net,store,go,BSTAGE,get wr(){return wr},wrScribe,WSTAGE,get mole(){return mole},moleHit,MSTAGE,get spot(){return spot},spotTap,spotMake,PSTAGE,get simon(){return simon},SSTAGE,simonEv,get tet(){return tet},tetMove,tetDrop,tetTo,get rope(){return rope},get keep(){return keep},get echo(){return echo},get view(){return view},get comp(){return comp},get TEST(){return TEST},testBuild,sPick,sBuild,lPool,lLoad,lKey,get ens(){return ens},ensPool,ensPick,compCheck,oWords,oSet,eqProblem,sayProblem,sayList,sayJudge,sayText,dictProblem,dictList,barProblem,barList,barJudge,eqExample,eqSum,get eq(){return view.eq},get eqRun(){return eqRun},EQP,get off(){return off},get hold(){return hold},get cal(){return cal},beatPlan,SONGS,get song(){return song1},makeRhythm,seeded,get cur(){return cur},get phase(){return phase},heardAt,audioAt,get lat(){return latency()},get ac(){return ac}};
 }
 </script>
 </body>
