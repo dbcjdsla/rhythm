@@ -271,7 +271,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html{background:#1B2A9E
 <section class="wall" id="wall" aria-label="우리 반 담벼락" hidden>
   <div class="wstart" id="w-start"><div class="card">
     <h2>🧱 우리 반 담벼락</h2>
-    <p>선생님이 담벼락을 열면 네 자리 번호가 생겨요. 학생은 처음 화면 <b>'방 들어가기'</b>에 그 번호를 넣고, <b>📂 불러와 올리기</b>로 자기 기기에 저장한 오스티나토·노래·자유 만들기 작품을 올려요. 담벼락은 일주일 동안 열려 있어요.</p>
+    <p>선생님이 담벼락을 열면 네 자리 번호가 생겨요. 학생은 처음 화면 <b>'방 들어가기'</b>에 그 번호를 넣고, <b>📂 불러와 올리기</b>로 자기 기기에 저장한 오스티나토·노래·자유 만들기 작품을 올려요. 담벼락은 1년 동안, 선생님이 지울 때까지 열려 있어요.</p>
     <button class="big" id="w-new">🧱 새 담벼락 열기</button>
     <p class="wlh" id="w-listh" hidden>이 기기에서 연 담벼락</p><p class="wlhint" id="w-lhint" hidden>꾹 누르면 지울 수 있어요</p><div class="wlist" id="w-list"></div><p class="err" id="w-err"></p>
   </div></div>
@@ -615,7 +615,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html{background:#1B2A9E
 const SERVER_URL = 'https://rhythm-playground-default-rtdb.asia-southeast1.firebasedatabase.app';
 /* ▼ 학교용 주소(GitHub Pages 등). 정해지면 넣는다. 공유하기 QR과 claude.ai 화면의 안내가 이 주소를 가리킨다. */
 const SCHOOL_URL = 'https://dbcjdsla.github.io/rhythm/';
-const BUILD='2026-12-23c'; // 고칠 때마다 바꾼다: 학교 주소에서 열면 새 판이 있는지 보고 저절로 새로 고친다
+const BUILD='2026-12-23d'; // 고칠 때마다 바꾼다: 학교 주소에서 열면 새 판이 있는지 보고 저절로 새로 고친다
 if(/github\.io$/.test(location.hostname))addEventListener('load',()=>{ // 2026-12-23 홈 화면 앱·브라우저가 옛 판을 기억해 고친 것이 안 보이던 문제
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const BUILD='([^']+)'/.exec(t);
     if(m&&m[1]!==BUILD){let n=0;try{n=+sessionStorage.getItem('rl.'+m[1])||0;sessionStorage.setItem('rl.'+m[1],n+1)}catch{}if(n<2)location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})});
@@ -3555,7 +3555,7 @@ try{document.documentElement.style.zoom='';if('zoom' in opt){delete opt.zoom;sto
 /* ===== 🧱 우리 반 담벼락 (2026-12-13) =====
    선생님이 담벼락을 열고, 각 기기에서 방 번호로 들어와 저장한 오스티나토·자유 만들기 작품을 올린다.
    올리기와 지우기(연 사람만)는 모두에게 반영되고, 재생과 카드 위치 옮기기는 그 기기에서만 된다. */
-const WLIFE=6048e5,WTEAM=['1모둠','2모둠','3모둠','4모둠','5모둠','6모둠','7모둠','8모둠','개인'];
+const WLIFE=3156e7,WTEAM=['1모둠','2모둠','3모둠','4모둠','5모둠','6모둠','7모둠','8모둠','개인'];
 let wOk=false; // 담벼락 열기 화면은 선생님 전용에서만 (주소 #wall로 바로 열리지 않게)
 let W={pos:{},drag:null,play:null,pick:null,zoom:null,pending:false,seen:new Set};
 const wMine=()=>store.get('walls',[]).filter(w=>w&&w.at>Date.now()-WLIFE);
@@ -3567,11 +3567,11 @@ function wallHome(){phase='wallhome';wShow(true);$('w-err').textContent='';
   $('w-listh').hidden=!l.length;$('w-lhint').hidden=!l.length}
 async function wallCreate(){$('w-err').textContent='';$('w-new').disabled=true;
   try{await net.ready();const at=net.now(),code=await net.create({at,kind:'wall',act:'wall',status:'lobby',max:60,players:{s0:{id:me,score:0,rd:0,nm:myName}}});
-    store.set('walls',wMine().concat([{c:code,at:Date.now()}]).slice(-10));enter(code,0)}
+    store.set('walls',wMine().concat([{c:code,at:Date.now()}]).slice(-30));enter(code,0)}
   catch{$('w-err').textContent=ERR.net}
   $('w-new').disabled=false}
 async function wallReopen(c){$('w-err').textContent='';
-  try{await net.ready();const g=await net.join(c);if(typeof g==='string'){$('w-err').textContent=g==='none'?'기간(일주일)이 지나 닫힌 담벼락이에요.':ERR[g];if(g==='none'){store.set('walls',wMine().filter(w=>w.c!==c));wallHome()}return}enter(c,g)}
+  try{await net.ready();const g=await net.join(c);if(typeof g==='string'){$('w-err').textContent=g==='none'?'기간(1년)이 지나 닫힌 담벼락이에요.':ERR[g];if(g==='none'){store.set('walls',wMine().filter(w=>w.c!==c));wallHome()}return}enter(c,g)}
   catch{$('w-err').textContent=ERR.net}}
 async function wallDelete(c){ // 꾹 눌러 삭제: 이 기기 목록에서 빼고 서버의 담벼락도 닫는다(올라온 작품도 함께 사라짐)
   store.set('walls',wMine().filter(w=>w.c!==c));store.remove&&0;localStorage.removeItem('rhythm5.wallpos.'+c);
