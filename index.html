@@ -615,6 +615,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html{background:#1B2A9E
 const SERVER_URL = 'https://rhythm-playground-default-rtdb.asia-southeast1.firebasedatabase.app';
 /* ▼ 학교용 주소(GitHub Pages 등). 정해지면 넣는다. 공유하기 QR과 claude.ai 화면의 안내가 이 주소를 가리킨다. */
 const SCHOOL_URL = 'https://dbcjdsla.github.io/rhythm/';
+const BUILD='2026-12-23c'; // 고칠 때마다 바꾼다: 학교 주소에서 열면 새 판이 있는지 보고 저절로 새로 고친다
+if(/github\.io$/.test(location.hostname))addEventListener('load',()=>{ // 2026-12-23 홈 화면 앱·브라우저가 옛 판을 기억해 고친 것이 안 보이던 문제
+  fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const BUILD='([^']+)'/.exec(t);
+    if(m&&m[1]!==BUILD){let n=0;try{n=+sessionStorage.getItem('rl.'+m[1])||0;sessionStorage.setItem('rl.'+m[1],n+1)}catch{}if(n<2)location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})});
 /* claude.ai 아티팩트 안에서는 바깥 서버 접속이 막혀 Firebase를 쓸 수 없다. 학교용 주소(http/https 웹사이트)에서만 Firebase로 만난다. */
 const INCLAUDE = !!window.claude || /claude/.test(location.hostname) || (()=>{try{return window.top!==window.self}catch{return true}})(); // 아티팩트는 claude.ai 안의 틀(iframe)에서 열린다
 const HOSTED = /^https?:$/.test(location.protocol) && !INCLAUDE && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
