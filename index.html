@@ -273,7 +273,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html{background:#1B2A9E
     <h2>🧱 우리 반 담벼락</h2>
     <p>선생님이 담벼락을 열면 네 자리 번호가 생겨요. 학생은 처음 화면 <b>'방 들어가기'</b>에 그 번호를 넣고, <b>📂 불러와 올리기</b>로 자기 기기에 저장한 오스티나토·노래·자유 만들기 작품을 올려요. 담벼락은 1년 동안, 선생님이 지울 때까지 열려 있어요.</p>
     <button class="big" id="w-new">🧱 새 담벼락 열기</button>
-    <p class="wlh" id="w-listh" hidden>이 기기에서 연 담벼락</p><p class="wlhint" id="w-lhint" hidden>꾹 누르면 지울 수 있어요</p><div class="wlist" id="w-list"></div><p class="err" id="w-err"></p>
+    <p class="wlh" id="w-listh" hidden>우리 반 담벼락 목록 (어느 기기에서나 같아요)</p><p class="wlhint" id="w-lhint" hidden>꾹 누르면 지울 수 있어요</p><div class="wlist" id="w-list"></div><p class="err" id="w-err"></p>
   </div></div>
   <div class="wmain" id="w-main" hidden>
     <div class="wtop"><div class="wtt">🧱 방 번호 <b id="w-code"></b><small id="w-host" hidden>· 내가 연 담벼락 (✕로 지울 수 있어요)</small></div>
@@ -615,7 +615,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html{background:#1B2A9E
 const SERVER_URL = 'https://rhythm-playground-default-rtdb.asia-southeast1.firebasedatabase.app';
 /* ▼ 학교용 주소(GitHub Pages 등). 정해지면 넣는다. 공유하기 QR과 claude.ai 화면의 안내가 이 주소를 가리킨다. */
 const SCHOOL_URL = 'https://dbcjdsla.github.io/rhythm/';
-const BUILD='2026-12-23d'; // 고칠 때마다 바꾼다: 학교 주소에서 열면 새 판이 있는지 보고 저절로 새로 고친다
+const BUILD='2026-12-23e'; // 고칠 때마다 바꾼다: 학교 주소에서 열면 새 판이 있는지 보고 저절로 새로 고친다
 if(/github\.io$/.test(location.hostname))addEventListener('load',()=>{ // 2026-12-23 홈 화면 앱·브라우저가 옛 판을 기억해 고친 것이 안 보이던 문제
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const BUILD='([^']+)'/.exec(t);
     if(m&&m[1]!==BUILD){let n=0;try{n=+sessionStorage.getItem('rl.'+m[1])||0;sessionStorage.setItem('rl.'+m[1],n+1)}catch{}if(n<2)location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})});
@@ -3223,7 +3223,7 @@ const GPW='0000',GAMES=['rope','tet','simon','spot','mole','write','boss'];let p
 const XPW='1190'; // 선생님 전용·담벼락 만들기
 let tSolo=false; // 평가하기: 학생은 방 번호로만. 선생님 전용에서 '혼자 평가하기'를 누른 기기만 혼자 평가 단추가 보인다
 function pwAsk(k='test'){pwFor=k;$('pw-h').textContent=k==='chal'?'🔥 리듬 챌린지 · 선생님':k==='game'?'🎮 리듬 게임':k==='tea'?'👩‍🏫 선생님 전용':k==='wall'?'🧱 담벼락 만들기':'📝 리듬 수행평가';$('pw-p').textContent=k==='tea'||k==='wall'||k==='chal'?'선생님 비밀번호를 써요.':'선생님이 알려 준 비밀번호를 써요.';$('pw-in').value='';$('pw-err').textContent='';$('pw').hidden=false;setTimeout(()=>$('pw-in').focus(),50)}
-function pwCheck(){const v=$('pw-in').value.trim();if(pwFor==='tea'&&v===XPW){$('pw').hidden=true;$('teao').hidden=false;return}if(pwFor==='wall'&&v===XPW){$('pw').hidden=true;wOk=true;openAct('wall');return}if(pwFor==='chal'&&v===XPW){$('pw').hidden=true;CH.tea=true;chDraw();if(CH.view)chViewDraw();toast('선생님: ✕로 리듬을 지울 수 있어요');return}if(pwFor==='game'&&v===GPW){$('pw').hidden=true;gOk=true;const n=pwNext;pwNext=null;if(n)openAct(n);else hub('game');return}
+function pwCheck(){const v=$('pw-in').value.trim();if(pwFor==='tea'&&v===XPW){$('pw').hidden=true;$('teao').hidden=false;return}if(pwFor==='wall'&&v===XPW){$('pw').hidden=true;wOk=true;wTea=true;try{sessionStorage.setItem('wtea','1')}catch{}openAct('wall');return}if(pwFor==='chal'&&v===XPW){$('pw').hidden=true;CH.tea=true;chDraw();if(CH.view)chViewDraw();toast('선생님: ✕로 리듬을 지울 수 있어요');return}if(pwFor==='game'&&v===GPW){$('pw').hidden=true;gOk=true;const n=pwNext;pwNext=null;if(n)openAct(n);else hub('game');return}
   if(pwFor==='test'&&v===TPW){$('pw').hidden=true;pwOk=true;openAct('test');pwOk=false}else{$('pw-err').textContent='비밀번호가 달라요';$('pw-in').value='';$('pw-in').focus()}}
 let pwOk=false;
 function openAct(a){if(a==='chal'){chOpen();return}if(GAMES.includes(a)&&!gOk){if(phase!=='hub')hub('top');pwNext=a;pwAsk('game');return}setAct(a);go(a);phase='home';if(a==='ens'){ensOpen();return}if(a==='wall'){if(!wOk){hub();return}wOk=false;wallHome();return}if(COMPACT[a]){compOpen(COMPACT[a]);return}home();hint()}
@@ -3328,11 +3328,11 @@ const takeSlot=(players,max)=>{for(let i=0;i<max;i++){const p=players['s'+i];if(
 const localNet={
   label:INCLAUDE?'claude.ai 화면에서는 태블릿끼리 만날 수 없어요. 학교용 주소(공유하기 QR)로 열면 태블릿끼리 배틀해요. 여기서는 같은 기기의 창 두 개끼리만 만나요.':'지금은 미리보기 연결이에요. 같은 기기에서 이 화면을 창 두 개로 열면 배틀을 볼 수 있어요.',
   key:c=>'rhythm5.room.'+c, read(c){try{return JSON.parse(localStorage.getItem(this.key(c)))}catch{return null}},
-  write(c,v){localStorage.setItem(this.key(c),JSON.stringify(v));this.cb&&this.cb(v)},
+  write(c,v){localStorage.setItem(this.key(c),JSON.stringify(v));if(c===this.wc)this.cb&&this.cb(v)},
   async ready(){},now:()=>Date.now(),async get(c){return this.read(c)},
   async create(data){const c=newCode();this.write(c,data);return c},
   async join(c){const v=this.read(c);if(!v||v.at<Date.now()-(v.kind==='wall'?WLIFE:108e5))return'none';if(v.status!=='lobby'&&v.kind!=='exam'&&v.kind!=='wall')return'busy';const i=takeSlot(v.players,v.max);if(i<0)return'full';v.players['s'+i]={id:me,score:0,rd:0,nm:myName};this.write(c,v);return i},
-  watch(c,cb){this.cb=cb;this.ev=e=>{if(e.key===this.key(c))cb(this.read(c))};addEventListener('storage',this.ev);cb(this.read(c))},
+  watch(c,cb){this.cb=cb;this.wc=c;this.ev=e=>{if(e.key===this.key(c))cb(this.read(c))};addEventListener('storage',this.ev);cb(this.read(c))},
   async patch(c,p,again){const v=this.read(c);if(!v)return;for(const k in p){const a=k.split('/'),l=a.pop();let o=v;for(const s of a)o=o[s]??={};o[l]=p[k]}this.write(c,v);if(!again&&!p.status)setTimeout(()=>this.patch(c,p,1),250+Math.random()*400)}, // 두 창이 동시에 쓰면 한쪽이 지워질 수 있어 한 번 더 쓴다
   async remove(c){localStorage.removeItem(this.key(c))},
   async leave(c,i){removeEventListener('storage',this.ev);this.cb=null;const v=this.read(c);if(v&&v.players['s'+i]){v.players['s'+i].off=true;this.write(c,v)}}
@@ -3559,23 +3559,31 @@ const WLIFE=3156e7,WTEAM=['1모둠','2모둠','3모둠','4모둠','5모둠','6�
 let wOk=false; // 담벼락 열기 화면은 선생님 전용에서만 (주소 #wall로 바로 열리지 않게)
 let W={pos:{},drag:null,play:null,pick:null,zoom:null,pending:false,seen:new Set};
 const wMine=()=>store.get('walls',[]).filter(w=>w&&w.at>Date.now()-WLIFE);
-const wHost=()=>!!room&&wMine().some(w=>w.c===room.code);
+const WREG='0778'; // 2026-12-23 선생님: 담벼락 목록을 기기가 아니라 앱(서버)에 둔다. 방 번호(1000~9999)와 겹치지 않는 고정 자리
+let wTea=(()=>{try{return sessionStorage.getItem('wtea')==='1'}catch{return false}})(); // 선생님 비밀번호를 넣은 뒤(앱을 닫을 때까지) 어느 기기에서든 선생님
+const wHost=()=>!!room&&(wTea&&room.data&&room.data.kind==='wall'||wMine().some(w=>w.c===room.code));
+async function wRegEnsure(){const v=await net.get(WREG);if(v&&v.kind)return v;const d={kind:'wreg',at:net.now(),walls:{}};if(net.write&&!net.db)net.write(WREG,d);else await net.patch(WREG,{kind:'wreg',at:d.at});return d}
+async function wRegList(){ // 서버 목록 + 이 기기에만 있던 옛 목록(한 번 서버로 옮김)
+  await net.ready();const v=await wRegEnsure(),R={...(v.walls||{})},add={};
+  for(const w of store.get('walls',[]))if(w&&w.c&&!R[w.c]&&w.at>Date.now()-WLIFE){R[w.c]={at:w.at};add['walls/'+w.c]={at:w.at}}
+  if(Object.keys(add).length)await net.patch(WREG,add);
+  return Object.entries(R).filter(([,w])=>w&&w.at>net.now()-WLIFE).map(([c,w])=>({c,at:w.at})).sort((a,b)=>a.at-b.at)}
 const wPosts=()=>{const v=room&&room.data,O=W.ordLocal||v&&v.ord||{},big=1e9;return Object.entries(v&&v.posts||{}).filter(([,p])=>p&&Array.isArray(p.items)&&p.items.length).map(([id,p])=>({...p,id})).sort((a,b)=>((O[a.id]??big)-(O[b.id]??big))||(a.at||0)-(b.at||0))}; // 2026-12-23 선생님이 끌어 정한 차례(ord)를 모든 기기가 따른다
 function wShow(start){show('p-home');$('wall').hidden=false;$('app').classList.add('wallon');$('w-start').hidden=!start;$('w-main').hidden=!!start;$('title').textContent=ACT.wall.name;$('quit').hidden=true;$('back').hidden=false}
-function wallHome(){phase='wallhome';wShow(true);$('w-err').textContent='';
-  const l=wMine();$('w-list').innerHTML=l.length?l.slice().reverse().map(w=>`<div class="wli" data-row="${w.c}"><button class="mini" data-wc="${w.c}">🧱 ${w.c} · ${new Date(w.at).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})} 연 담벼락 다시 열기</button><span class="wlx" hidden><button class="mini wdelx" data-wx="${w.c}">🗑 삭제</button><button class="mini" data-wn="${w.c}">취소</button></span></div>`).join(''):'';
+function wallHome(L){phase='wallhome';wShow(true);if(!L){$('w-err').textContent='';wRegList().then(x=>{if(phase==='wallhome')wallHome(x)}).catch(()=>{if(phase==='wallhome')$('w-err').textContent='담벼락 목록을 불러오지 못했어요. '+ERR.net})}
+  const l=L||wMine();$('w-list').innerHTML=l.length?l.slice().reverse().map(w=>`<div class="wli" data-row="${w.c}"><button class="mini" data-wc="${w.c}">🧱 ${w.c} · ${new Date(w.at).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})} 연 담벼락 다시 열기</button><span class="wlx" hidden><button class="mini wdelx" data-wx="${w.c}">🗑 삭제</button><button class="mini" data-wn="${w.c}">취소</button></span></div>`).join(''):'';
   $('w-listh').hidden=!l.length;$('w-lhint').hidden=!l.length}
 async function wallCreate(){$('w-err').textContent='';$('w-new').disabled=true;
   try{await net.ready();const at=net.now(),code=await net.create({at,kind:'wall',act:'wall',status:'lobby',max:60,players:{s0:{id:me,score:0,rd:0,nm:myName}}});
-    store.set('walls',wMine().concat([{c:code,at:Date.now()}]).slice(-30));enter(code,0)}
+    store.set('walls',wMine().concat([{c:code,at:Date.now()}]).slice(-30));try{await wRegEnsure();await net.patch(WREG,{['walls/'+code]:{at}})}catch{}enter(code,0)}
   catch{$('w-err').textContent=ERR.net}
   $('w-new').disabled=false}
 async function wallReopen(c){$('w-err').textContent='';
-  try{await net.ready();const g=await net.join(c);if(typeof g==='string'){$('w-err').textContent=g==='none'?'기간(1년)이 지나 닫힌 담벼락이에요.':ERR[g];if(g==='none'){store.set('walls',wMine().filter(w=>w.c!==c));wallHome()}return}enter(c,g)}
+  try{await net.ready();const g=await net.join(c);if(typeof g==='string'){$('w-err').textContent=g==='none'?'기간(1년)이 지나 닫힌 담벼락이에요.':ERR[g];if(g==='none'){store.set('walls',wMine().filter(w=>w.c!==c));try{await net.patch(WREG,{['walls/'+c]:null})}catch{}wallHome()}return}enter(c,g)}
   catch{$('w-err').textContent=ERR.net}}
 async function wallDelete(c){ // 꾹 눌러 삭제: 이 기기 목록에서 빼고 서버의 담벼락도 닫는다(올라온 작품도 함께 사라짐)
   store.set('walls',wMine().filter(w=>w.c!==c));store.remove&&0;localStorage.removeItem('rhythm5.wallpos.'+c);
-  try{await net.ready();const v=await net.get(c);if(v&&v.kind==='wall')await net.remove(c)}catch{}
+  try{await net.ready();const v=await net.get(c);if(v&&v.kind==='wall')await net.remove(c);await net.patch(WREG,{['walls/'+c]:null})}catch{}
   toast(`${c} 담벼락을 지웠어요`);wallHome()}
 function wallRoom(){ // 방 자료가 바뀔 때마다 부른다
   if(phase!=='wall'){phase='wall';W.pos=store.get('wallpos.'+room.code,{});W.seen=new Set(wPosts().map(p=>p.id));wShow(false)}
