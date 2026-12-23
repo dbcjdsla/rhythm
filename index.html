@@ -38,7 +38,7 @@ h1,h2,p{margin:0}
 <style>
 .over{position:fixed;inset:0;z-index:20;overflow:auto;background:var(--sun);display:grid;align-content:safe center;justify-items:center;padding:20px}
 .over .card{width:min(100%,640px)}
-.olist{display:grid;gap:8px;max-height:56vh;overflow:auto;margin-top:8px}.orow{display:grid;text-align:left;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:8px 10px;border:3px solid transparent}.orow.on{border-color:#2340D9;background:#E8EEFF}.orow b{display:block;font:400 19px/1.2 var(--disp);color:#121B52;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.orow small{color:#4A5384;font-size:13px}.orow .mini{min-height:44px;padding:0 14px;font-size:16px;border:2px solid #121B52}.orow .mini.del{color:#C0392B;border-color:#C0392B}.orow .mini.del.sure{background:#C0392B;color:#fff}.olist .enone{color:#121B52;text-align:center;margin:10px 0}.orow.off{opacity:.5}.olist .ohd{margin:6px 2px 0;text-align:left;font:400 17px var(--disp);color:#121B52}.shc{text-align:center}.shqr{width:min(78vw,62vh,560px);aspect-ratio:1;margin:10px auto;background:#fff;border-radius:16px;padding:10px;box-sizing:border-box;display:grid;place-items:center}.shqr svg{width:100%;height:100%;display:block}.shurl{font-size:clamp(14px,2.4vw,20px);word-break:break-all;font-weight:700;margin:6px 0 12px}
+.olist{display:grid;gap:8px;max-height:56vh;overflow:auto;margin-top:8px}.orow{display:grid;text-align:left;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:8px 10px;border:3px solid transparent}.frow{align-items:start}.frow .fprev{grid-column:1/-1}.frow .fprev svg{display:block;width:100%;max-width:440px;height:auto;max-height:150px;background:#2340D9;border-radius:10px}.orow.on{border-color:#2340D9;background:#E8EEFF}.orow b{display:block;font:400 19px/1.2 var(--disp);color:#121B52;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.orow small{color:#4A5384;font-size:13px}.orow .mini{min-height:44px;padding:0 14px;font-size:16px;border:2px solid #121B52}.orow .mini.del{color:#C0392B;border-color:#C0392B}.orow .mini.del.sure{background:#C0392B;color:#fff}.olist .enone{color:#121B52;text-align:center;margin:10px 0}.orow.off{opacity:.5}.olist .ohd{margin:6px 2px 0;text-align:left;font:400 17px var(--disp);color:#121B52}.shc{text-align:center}.shqr{width:min(78vw,62vh,560px);aspect-ratio:1;margin:10px auto;background:#fff;border-radius:16px;padding:10px;box-sizing:border-box;display:grid;place-items:center}.shqr svg{width:100%;height:100%;display:block}.shurl{font-size:clamp(14px,2.4vw,20px);word-break:break-all;font-weight:700;margin:6px 0 12px}
 #who-in{width:min(100%,420px);margin:14px auto 4px;display:block;font:400 30px/1.2 var(--disp);text-align:center;padding:12px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
 #who-btn{background:var(--sun);max-width:9em;overflow:hidden;text-overflow:ellipsis}
 .rec{width:min(100%,760px);display:grid;gap:10px;margin:10px 0}
@@ -2770,10 +2770,10 @@ function fApply(){const c=comp;if(c.play)compPlay();c.meter=+opt.fmeter||4;
   const cap=c.meter*(+opt.fbars||2);let t=0;c.items=c.items.filter(e=>(t+=e.d)<=cap+1e-9);c.sel=Math.min(c.sel,c.items.length-1);compSave();compStatus();draw()}
 function fSave(){const c=comp;if(!c.items.length){toast('먼저 음표를 놓아요');return}
   const all=store.get('free',[]),mine=all.filter(x=>x.n===myName),rest=all.filter(x=>x.n!==myName);
-  mine.push({n:myName,view:opt.fview,inst:opt.finst,key:opt.fkey||'0',meter:c.meter,bars:+opt.fbars,items:c.items.map(e=>(e.a===1||e.a===-1||e.a===0?{k:e.k,d:e.d,p:e.p,a:e.a}:{k:e.k,d:e.d,p:e.p})),words:c.words||'',t:Date.now()});store.set('free',rest.concat(mine.slice(-8)).slice(-300));c.li=-1;toast(`저장했어요! 내 작품 ${Math.min(8,mine.length)}개`)}
-function fLoad(){const mine=store.get('free',[]).filter(x=>x.n===myName).reverse();if(!mine.length){toast('아직 저장한 작품이 없어요');return}
-  const c=comp;c.li=(c.li+1)%mine.length;const o=mine[c.li];c.words=o.words||'';$('c-fwords').value=c.words;opt.fview=o.view;if(o.inst){opt.finst=o.inst;$('c-finst').value=o.inst}opt.fmeter=o.meter;opt.fbars=o.bars;opt.fkey=KEYSIG[o.key]?o.key:'0';store.set('opt',opt);press('c-fview',FVIEW,'fview');press('c-fkey',FKEY,'fkey');press('c-fmeter',FMETER,'fmeter');press('c-fbars',FBARS,'fbars');
-  c.items=o.items.map(e=>({...e,p:Number.isInteger(e.p)?e.p:-2}));c.meter=o.meter;c.sel=-1;compSave();compStatus();draw();toast(`${c.li+1}/${mine.length} 불러왔어요`)}
+  mine.push({n:myName,view:opt.fview,inst:opt.finst,key:opt.fkey||'0',meter:c.meter,bars:+opt.fbars,items:c.items.map(e=>(e.a===1||e.a===-1||e.a===0?{k:e.k,d:e.d,p:e.p,a:e.a}:{k:e.k,d:e.d,p:e.p})),words:c.words||'',t:Date.now()});store.set('free',rest.concat(mine.slice(-OKEEP)).slice(-300));c.li=-1;toast(`저장했어요! 📂 불러오기 목록에 내 작품 ${Math.min(OKEEP,mine.length)}개`)}
+function fLoad(){if(!store.get('free',[]).length){toast('아직 저장한 작품이 없어요');return}olistOpen('f')} // 2026-12-23 선생님: 차례로 불러오지 말고 목록에서 고르게
+function fSet(o){const c=comp;if(c.play)compPlay();c.words=o.words||'';$('c-fwords').value=c.words;opt.fview=o.view;if(o.inst){opt.finst=o.inst;$('c-finst').value=o.inst}opt.fmeter=o.meter;opt.fbars=o.bars;opt.fkey=KEYSIG[o.key]?o.key:'0';store.set('opt',opt);press('c-fview',FVIEW,'fview');press('c-fkey',FKEY,'fkey');press('c-fmeter',FMETER,'fmeter');press('c-fbars',FBARS,'fbars');
+  c.items=o.items.map(e=>({...e,p:Number.isInteger(e.p)?e.p:-2}));c.meter=o.meter;c.sel=-1;compSave();fKeysShow();sumDraw();compStatus();draw();toast(`${o.n===myName?'내':(o.n||'')+'의'} 작품을 불러왔어요`)}
 
 /* ---------- 13. 리듬 수행평가: 모두에게 같은 문제(고정 씨앗)를 같은 순서로 낸다. 사전·사후를 견주기 위해서다 ---------- */
 const TNAME=[['pre','사전 검사'],['mid','중간 점검'],['post','사후 검사']];
@@ -2976,13 +2976,19 @@ function oSave(){const r=compCheck();if(!r.ok){toast(r.msg);return}const all=sto
 const OKEEP=10;let olMode='o';
 const oEx=j=>({...OEX[j],n:'예시 '+(j+1),t:'ex'+j,ex:true});
 function olistOpen(mode){olMode=mode;olistDraw();$('olist').hidden=false}
-const OSEC={o:[['osti','리듬 오스티나토']],l:[['mel','가락 오스티나토'],['osti','리듬 오스티나토']],e:[['mel','가락 오스티나토'],['osti','리듬 오스티나토']],s:[['song','노래'],['mel','가락 오스티나토'],['osti','리듬 오스티나토']]};
+const OSEC={f:[['free','자유 만들기 작품']],o:[['osti','리듬 오스티나토']],l:[['mel','가락 오스티나토'],['osti','리듬 오스티나토']],e:[['mel','가락 오스티나토'],['osti','리듬 오스티나토']],s:[['song','노래'],['mel','가락 오스티나토'],['osti','리듬 오스티나토']]};
 function olItems(sk){return store.get(sk,[]).map((o,i)=>o&&(sk==='song'?o.slots&&o.slots.a:[2,3,4].includes(o.meter)&&Array.isArray(o.items)&&o.items.length)?{o:{...o,mel:sk==='mel',song:sk==='song'},i}:null).filter(Boolean).reverse().sort((a,b)=>(b.o.n===myName)-(a.o.n===myName))}
 const olIn=o=>olMode==='e'&&ens&&ens.parts.some(p=>ensKey(p)===ensKey(o));
 function olistDraw(){
   const dt=t=>{if(typeof t!=='number')return'';const d=new Date(t);return` · ${d.getMonth()+1}/${d.getDate()}`},
     btn=(a,sk,i,t)=>`<button class="mini" data-a="${a}" data-s="${sk}" data-i="${i}">${t}</button>`,
     row=(o,sk,i,del)=>`<div class="orow${olIn(o)?' on':''}"><div><b>${o.song?'🎼 '+esc(o.words||'(가사 없음)'):(o.mel?'🎵 ':'')+esc(ensLabel(o))}</b><small>${o.meter}/4박자 · ${o.song?esc((SPAT.find(x=>x[0]===o.pat)||SPAT[0])[1])+' · ':''}${esc(o.n||'')}${o.n===myName?' (나)':''}${dt(o.t)}</small></div>${olMode==='s'&&!o.song?btn('a',sk,i,'가에')+btn('b',sk,i,'나에'):btn('use',sk,i,olMode==='e'?(olIn(o)?'빼기':'넣기'):'불러오기')}${del?`<button class="mini del" data-a="del" data-s="${sk}" data-i="${i}">지우기</button>`:''}</div>`;
+  const VW={box:'리듬상자',line:'리듬악보',staff:'오선보'},tm=t=>{if(typeof t!=='number')return'';const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`},
+    frow=(o,i)=>{const mel=o.view==='staff',ins=(FINST.find(x=>x[0]===o.inst)||[0,''])[1],ky=mel&&o.key&&o.key!=='0'?' · '+(FKEY.find(x=>x[0]===o.key)||[0,''])[1].split(' ')[0]:'';
+      return`<div class="orow frow"><div><b>${o.n===myName?'⭐ ':''}${esc(o.n||'')}${o.n===myName?' (나)':''} · ${tm(o.t)}</b><small>${VW[o.view]||''} · ${o.meter}/4박자 ${o.bars||''}마디${ky}${ins?' · '+esc(ins):''}${o.words?' · '+esc(o.words.slice(0,16)):''}</small></div>${btn('use','free',i,'불러오기')}<button class="mini del" data-a="del" data-s="free" data-i="${i}">지우기</button><div class="fprev">${postSvg({meter:o.meter,items:o.items,mel,key:o.key,words:o.words||''},440,-1)}</div></div>`};
+  if(olMode==='f'){$('olist').querySelector('h2').textContent='📂 자유 만들기 작품';$('ol-info').textContent=`불러오기를 누르면 그 작품을 이어서 고칠 수 있어요. 별명마다 최근 ${OKEEP}개까지 남아요. 지우기는 두 번 눌러요.`;
+    const l=olItems('free');$('ol-list').innerHTML=l.length?l.map(({o,i})=>frow(o,i)).join(''):'<p class="enone">아직 저장한 작품이 없어요. 💾 저장을 눌러 남겨요.</p>';return}
+  $('olist').querySelector('h2').textContent='📂 저장한 오스티나토';
   $('ol-info').textContent=(olMode==='e'?'넣기를 누르면 합주 파트가 돼요(최대 4개, 같은 박자끼리). 가락과 리듬을 섞어도 돼요.':olMode==='l'?'가락은 음높이까지, 리듬은 음높이를 모두 \'시\'로 가져와요.':olMode==='s'?'\'가에\'·\'나에\'를 누르면 그 자리에 들어가요. 리듬은 음높이가 모두 \'시\'로 와요. 노래는 통째로 불러와요.':'불러오기를 누르면 만들기 화면으로 가져와요.')+` 별명마다 최근 ${OKEEP}개까지 남아요. 지우기는 두 번 눌러요.`;
   $('ol-list').innerHTML=OSEC[olMode].map(([sk,tt])=>{const l=olItems(sk);return`<p class="ohd">${tt}</p>`+(l.length?l.map(({o,i})=>row(o,sk,i,true)).join(''):`<p class="enone">아직 없어요. ${sk==='song'?'여기서 노래를 만들고 저장해요':sk==='mel'?'13번 가락 오스티나토에서 만들고 저장해요':'12번 리듬 오스티나토에서 만들고 저장해요'}.</p>`)}).join('')
     +'<p class="ohd">예시</p>'+OEX.map((_,j)=>row(oEx(j),'ex',j,false)).join('');
@@ -2993,6 +2999,7 @@ function olistAct(a,sk,i,btn){
     all.splice(i,1);store.set(sk,all);
     if(ens&&ens.add){const k=ens.add.findIndex(x=>x.t===o.t&&x.n===o.n&&!!x.mel===o.mel);if(k>=0){ens.add.splice(k,1);if(phase==='ens')ensRebuild()}}
     toast('지웠어요');olistDraw();return}
+  if(olMode==='f'){if(phase!=='comp'||comp.kind!=='f')return;fSet(raw);$('olist').hidden=true;return}
   if(olMode==='o'){if(phase!=='comp'||comp.kind!=='o')return;oSet(o);$('olist').hidden=true;toast(`${o.n||''}의 오스티나토를 불러왔어요`);return}
   if(olMode==='s'){if(phase!=='comp'||comp.kind!=='s')return;
     if(o.song){sPick(o);$('olist').hidden=true;toast('노래를 불러왔어요');return}
